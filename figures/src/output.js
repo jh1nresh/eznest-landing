@@ -95,7 +95,7 @@ function ezAutoplay(){ const st = ezSt; st.auto = true; if (st.t >= EZ_TOTAL - .
   const go = () => ezPlayTo(EZ_TOTAL, () => { st.loops++; if (st.loops < 2 && st.auto){ const id = st.run; setTimeout(() => { if (st.run === id && st.auto){ st.t = 0; go(); } }, 1200); } else { st.auto = false; ezUI.render(); ezRefresh(); } }); go(); ezRefresh(); }
 function ezStep(i){ const st = ezSt; if (st.auto || i !== ezDone(st.t) + 1) return; if (st.t < EZ_E[0]) st.t = EZ_E[0]; ezPlayTo(EZ_E[i]); }
 window.seek = t => { ezStop(); ezSt.t = ezClamp(+t, 0, EZ_TOTAL); ezUI.render(); ezRefresh(); };
-ezUI = mountFigure({ fig:'02', title:'OUTPUT: shops passing work (pilot, test network)', hint:'your shop, OUTPUT, a nearby shop', buttonsLabel:'Steps',
+ezUI = mountFigure({ credit:false, fig:'02', title:'OUTPUT: shops passing work (pilot, test network)', hint:'your shop, OUTPUT, a nearby shop', buttonsLabel:'Steps',
   size:[ezBoard[2] - ezBoard[0], ezBoard[3] - ezBoard[1], 40], center:[(ezBoard[0] + ezBoard[2])/2, (ezBoard[1] + ezBoard[3])/2], palette:'output', state:ezSt, scene: ezScene3,
   readout: st => EZ_CAP[ezScene(st.t)][0], stats: st => [ { label:'Network', value:'TEST NET', small:true } ],
   buttons: [ { label:'Play', onClick: () => { if (ezSt.auto || ezSt.running){ ezStop(); ezRefresh(); } else { ezSt.loops = 0; ezAutoplay(); } } },

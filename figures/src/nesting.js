@@ -195,7 +195,7 @@ function ezStep(i){ const st = ezSt; if (st.auto) return; const n = ezDoneCount(
 function ezReset(){ ezStop(); ezSt.t = 0; ezSt.loops = 0; ezUI.render(); ezRefresh(); }
 let ezOffscreen = false;
 window.seek = t => { ezStop(); ezSt.t = ezClamp(+t, 0, EZ_TOTAL); ezUI.render(); ezRefresh(); };   // video / test hook
-ezUI = mountFigure({
+ezUI = mountFigure({ credit:false,
   fig:'01', title:'Nesting, with synthetic shapes', hint:'roll, parts, nest, cut lines, hot folder', buttonsLabel:'Steps',
   size:[ezBoard[2] - ezBoard[0], ezBoard[3] - ezBoard[1], 40], center:[(ezBoard[0] + ezBoard[2])/2, (ezBoard[1] + ezBoard[3])/2], palette:'output', state:ezSt,
   scene: ezScene3,
