@@ -4,8 +4,8 @@
 
 The design package now builds into a working static website. It preserves the
 OUTPUT visual style and Colorfigures illustrations, with responsive navigation,
-FAQ, privacy information, and an explicitly closed test list. No signup data is
-collected. Product naming and release approval remain separate decisions.
+FAQ and privacy information. No signup data is collected. Product naming and
+release approval remain separate decisions.
 
 ## Run locally
 

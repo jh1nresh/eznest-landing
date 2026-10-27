@@ -1,7 +1,7 @@
 import asyncio, sys
 from playwright.async_api import async_playwright
 U='file:///workspace/shared/design/2026-10-27-eznest-landing-design/layout/index.html'
-SEC=['.hero','#how','#nesting','#setup','#output','#faq','#join']
+SEC=['.hero','#how','#nesting','#setup','#output','#faq']
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch()
