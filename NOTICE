@@ -1,0 +1,12 @@
+THIRD-PARTY NOTICES
+
+vendor/colorfigures/ (core.js, build.upstream.py, README.upstream.md)
+Colorfigures by April Zhu - https://april-zhu.com/colorfigures
+Licensed under the MIT License; full text in vendor/colorfigures/LICENSE.
+
+Copyright (c) 2026 April Zhu (Colorfigures: colour, hand-drawn style, 3D props, template, examples)
+Copyright (c) 2026 April Zhu (iso-glow, on which Colorfigures is based)
+Copyright (c) 2026 Tolga Cohce (iso-figure, on which iso-glow is based)
+
+tokens/assets/Archivo.ttf
+Archivo typeface; check its own license (SIL OFL) before release.
