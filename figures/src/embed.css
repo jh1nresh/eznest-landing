@@ -9,6 +9,7 @@ header h1,.stat .k,.ctl label,.actions .cap,.made-with,.toast,.chip{font-family:
 header h1{font-size:13px;font-weight:650}
 html body .act,html body .stat .v{font-family:var(--font)!important}
 .act{font-weight:600;font-size:13px;min-height:44px;padding:11px 16px;border-width:1.5px;transition:background-color .15s,opacity .15s}
+html body .act{border-radius:8px}
 .act:hover:not(:disabled){background:var(--blue-wash)}
 .act:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .act.primary{background:var(--blue);color:#fff;border-color:var(--blue)} .act.primary:hover:not(:disabled){background:var(--blue-hover)}
