@@ -57,7 +57,6 @@ def check_files():
     page = (DIST / 'index.html').read_text()
     for forbidden in ('Claim slot', 'maker line', 'gated', 'href="#"', 'Placeholder', '<form', '<input'):
         assert forbidden not in page, forbidden
-    assert 'Registration not yet open' in page
     assert 'noindex' in page
     assert not list(DIST.rglob('*.py')) and not list(DIST.rglob('*.png'))
     assert (DIST / 'tokens/assets/OFL.txt').stat().st_size > 4000
