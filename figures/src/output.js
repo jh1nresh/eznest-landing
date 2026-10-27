@@ -79,25 +79,26 @@ function ezTag(p3, dx, dy, text, on = false){ const k = INK_K * ezTagK(), [X, Y]
    + `<rect x="${f(cx - w/2)}" y="${f(cy - h/2)}" width="${f(w)}" height="${f(h)}" rx="${f(h/2)}" fill="#fff" stroke="${INK}" stroke-width="1.2"/>`
    + `<text x="${f(cx)}" y="${f(cy + fs*.36)}" font-size="${f(fs)}" text-anchor="middle" font-weight="800" fill="${INK}">${text}</text></g>`; }
 
-const ezSt = { pal:'output', t:0, auto:false, run:0, loops:0 };
+const ezSt = { pal:'output', t:0, auto:false, running:false, run:0, loops:0 };
 let ezUI, ezOffscreen = false;
 function ezDone(t){ let n = 0; for (let i = 1; i <= 3; i++) if (t >= EZ_E[i] - 1e-6) n = i; return n; }
 function ezRefresh(){ const st = ezSt, n = ezDone(st.t);
-  document.querySelectorAll('.act').forEach(b => { const m = /^([1-3]) /.exec(b.textContent.trim()); if (m){ const ok = +m[1] === n + 1 && !st.auto; b.disabled = !ok; b.style.opacity = ok ? 1 : .35; }
-    if (b.dataset.role === 'play'){ b.textContent = st.auto ? 'Pause' : (st.t >= EZ_TOTAL - .01 ? 'Replay' : 'Play'); b.classList.toggle('primary', !st.auto); b.setAttribute('aria-pressed', String(st.auto)); } });
+  document.querySelectorAll('.act').forEach(b => { const m = /^([1-3]) /.exec(b.textContent.trim()); if (m){ const ok = +m[1] === n + 1 && !st.auto && !st.running; b.disabled = !ok; b.style.opacity = ok ? 1 : .35; }
+    if (b.dataset.role === 'play'){ b.textContent = (st.auto || st.running) ? 'Pause' : (st.t >= EZ_TOTAL - .01 ? 'Replay' : 'Play'); b.classList.toggle('primary', !st.auto); b.setAttribute('aria-pressed', String(st.auto || st.running)); } });
   const cap = document.getElementById('ezcap'), c = EZ_CAP[ezScene(st.t)], html = `${c[0]}<small>${c[1]}</small>`; if (cap && cap._h !== html){ cap._h = html; cap.innerHTML = html; } }
-function ezStop(){ ezSt.run++; ezSt.auto = false; }
-function ezPlayTo(tEnd, done){ const st = ezSt, id = ++st.run; if (ezRM){ st.t = tEnd; ezUI.render(); ezRefresh(); done && done(); return; }
+function ezStop(){ ezSt.run++; ezSt.auto = false; ezSt.running = false; }
+function ezPlayTo(tEnd, done){ const st = ezSt, id = ++st.run; st.running = true; ezRefresh(); if (ezRM){ st.t = tEnd; st.running = false; ezUI.render(); ezRefresh(); done && done(); return; }
   let last = performance.now(); const loop = () => { if (st.run !== id) return; const now = performance.now(), dt = Math.min(.1, (now - last)/1000); last = now;
-    if (!document.hidden && !ezOffscreen) st.t += dt; if (st.t >= tEnd){ st.t = tEnd; ezUI.render(); ezRefresh(); done && done(); return; } ezUI.render(); ezRefresh(); setTimeout(loop, 33); }; setTimeout(loop, 0); }
+    if (document.hidden || ezOffscreen){ setTimeout(loop, 100); return; }
+    st.t += dt; if (st.t >= tEnd){ st.t = tEnd; st.running = false; ezUI.render(); ezRefresh(); done && done(); return; } ezUI.render(); ezRefresh(); setTimeout(loop, 33); }; setTimeout(loop, 0); }
 function ezAutoplay(){ const st = ezSt; st.auto = true; if (st.t >= EZ_TOTAL - .01) st.t = 0;
-  const go = () => ezPlayTo(EZ_TOTAL, () => { st.loops++; if (st.loops < 2 && st.auto) setTimeout(() => { if (st.auto){ st.t = 0; go(); } }, 1200); else { st.auto = false; ezUI.render(); ezRefresh(); } }); go(); ezRefresh(); }
+  const go = () => ezPlayTo(EZ_TOTAL, () => { st.loops++; if (st.loops < 2 && st.auto){ const id = st.run; setTimeout(() => { if (st.run === id && st.auto){ st.t = 0; go(); } }, 1200); } else { st.auto = false; ezUI.render(); ezRefresh(); } }); go(); ezRefresh(); }
 function ezStep(i){ const st = ezSt; if (st.auto || i !== ezDone(st.t) + 1) return; if (st.t < EZ_E[0]) st.t = EZ_E[0]; ezPlayTo(EZ_E[i]); }
 window.seek = t => { ezStop(); ezSt.t = ezClamp(+t, 0, EZ_TOTAL); ezUI.render(); ezRefresh(); };
 ezUI = mountFigure({ fig:'02', title:'OUTPUT: shops passing work (pilot, test network)', hint:'your shop, OUTPUT, a nearby shop', buttonsLabel:'Steps',
   size:[ezBoard[2] - ezBoard[0], ezBoard[3] - ezBoard[1], 40], center:[(ezBoard[0] + ezBoard[2])/2, (ezBoard[1] + ezBoard[3])/2], palette:'output', state:ezSt, scene: ezScene3,
   readout: st => EZ_CAP[ezScene(st.t)][0], stats: st => [ { label:'Network', value:'TEST NET', small:true } ],
-  buttons: [ { label:'Play', onClick: () => { if (ezSt.auto){ ezStop(); ezRefresh(); } else { ezSt.loops = 0; ezAutoplay(); } } },
+  buttons: [ { label:'Play', onClick: () => { if (ezSt.auto || ezSt.running){ ezStop(); ezRefresh(); } else { ezSt.loops = 0; ezAutoplay(); } } },
     { label:'1 A job', onClick: () => ezStep(1) }, { label:'2 Find a shop', onClick: () => ezStep(2) }, { label:'3 Make it', onClick: () => ezStep(3) },
     { label:'Start over', onClick: () => { ezStop(); ezSt.t = 0; ezSt.loops = 0; ezUI.render(); ezRefresh(); } } ],
   params: (st, q) => { if (q.has('t')) st.t = +q.get('t'); } });
@@ -107,4 +108,10 @@ document.querySelectorAll('.act').forEach((b, i) => { if (i === 0) b.dataset.rol
   const svg = document.getElementById('fig'), vb = svg.getAttribute('viewBox').split(' ').map(Number);
   svg.setAttribute('viewBox', `${(vb[2]*.11).toFixed(1)} 0 ${(vb[2]*.86).toFixed(1)} ${(vb[3]*EZ_VBH).toFixed(1)}`); }
 ezUI.render(); ezRefresh();
-if (ezQ.get('autoplay') === '1' && !ezRM && !ezQ.has('t')){ new IntersectionObserver(es => { ezOffscreen = !es[0].isIntersecting; }, { threshold:.25 }).observe(document.getElementById('fig')); setTimeout(ezAutoplay, 400); }
+new IntersectionObserver(entries => {
+  ezOffscreen = !entries[0].isIntersecting;
+}, { threshold: .25 }).observe(document.getElementById('fig'));
+if (ezQ.get('autoplay') === '1' && !ezRM && !ezQ.has('t')) {
+  const initialRun = ezSt.run;
+  setTimeout(() => { if (ezSt.run === initialRun) ezAutoplay(); }, 400);
+}

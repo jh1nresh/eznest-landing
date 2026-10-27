@@ -9,4 +9,6 @@ Copyright (c) 2026 April Zhu (iso-glow, on which Colorfigures is based)
 Copyright (c) 2026 Tolga Cohce (iso-figure, on which iso-glow is based)
 
 tokens/assets/Archivo.ttf
-Archivo typeface; check its own license (SIL OFL) before release.
+Archivo typeface, SIL Open Font License 1.1. Full text: tokens/assets/OFL.txt.
+Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo).
+License source: https://github.com/google/fonts/blob/main/ofl/archivo/OFL.txt

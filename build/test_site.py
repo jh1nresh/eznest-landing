@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Check the built preview over HTTP. Requires playwright; no external requests."""
+import argparse
+import asyncio
+from functools import partial
+from html.parser import HTMLParser
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import re
+import threading
+from urllib.parse import unquote, urlsplit
+
+from playwright.async_api import async_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / 'dist'
+
+
+class References(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.ids = set()
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if 'id' in attrs:
+            self.ids.add(attrs['id'])
+        for key in ('src', 'href', 'data-src'):
+            if attrs.get(key):
+                self.links.append(attrs[key])
+        if 'srcset' in attrs:
+            self.links.extend(item.strip().split()[0] for item in attrs['srcset'].split(','))
+
+
+def check_files():
+    assert (DIST / 'index.html').exists(), 'Run python3 build/build_site.py first'
+    for page in DIST.rglob('*.html'):
+        parser = References()
+        parser.feed(page.read_text())
+        for link in parser.links:
+            url = urlsplit(link)
+            if url.scheme or url.netloc:
+                continue
+            target = (page.parent / unquote(url.path)).resolve() if url.path else page
+            assert target.is_relative_to(DIST), link
+            assert target.is_file(), f'{page.name}: missing {link}'
+            if url.fragment:
+                dest = References()
+                dest.feed(target.read_text())
+                assert url.fragment in dest.ids, f'{page.name}: missing anchor {link}'
+    for css in DIST.rglob('*.css'):
+        for link in re.findall(r'url\(["\']?([^\)"\']+)', css.read_text()):
+            if not urlsplit(link).scheme:
+                assert (css.parent / link).is_file(), f'{css}: {link}'
+    page = (DIST / 'index.html').read_text()
+    for forbidden in ('Claim slot', 'maker line', 'gated', 'href="#"', 'Placeholder', '<form', '<input'):
+        assert forbidden not in page, forbidden
+    assert 'Registration not yet open' in page
+    assert 'noindex' in page
+    assert not list(DIST.rglob('*.py')) and not list(DIST.rglob('*.png'))
+    assert (DIST / 'tokens/assets/OFL.txt').stat().st_size > 4000
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+async def check_browser(base, channel, screenshots):
+    errors, external, failed = [], [], []
+    async with async_playwright() as playwright:
+        browser = await playwright.chromium.launch(
+            channel=channel, args=['--eznest-landing-qa'])
+        try:
+            async def new_page(**options):
+                context = await browser.new_context(**options)
+                async def route_request(route):
+                    if not route.request.url.startswith(base):
+                        external.append(route.request.url)
+                        await route.abort()
+                    else:
+                        await route.continue_()
+                await context.route('**/*', route_request)
+                page = await context.new_page()
+                page.on('pageerror', lambda error: errors.append(str(error)))
+                page.on('response', lambda response: failed.append(response.url) if response.status >= 400 else None)
+                return page
+
+            for width in (1440, 1024, 768, 390, 320):
+                page = await new_page(viewport={'width': width, 'height': 900})
+                await page.goto(base)
+                await page.keyboard.press('Tab')
+                assert await page.locator('.skip-link').evaluate('(e)=>e === document.activeElement')
+                await page.keyboard.press('Enter')
+                assert await page.locator('#top').evaluate('(e)=>e === document.activeElement')
+                for element in await page.locator('iframe').all():
+                    await element.scroll_into_view_if_needed()
+                    frame = await (await element.element_handle()).content_frame()
+                    await frame.wait_for_selector('#fig')
+                    await page.wait_for_timeout(250)
+                    assert await element.evaluate('''f => {
+                        const buttons = [...f.contentDocument.querySelectorAll('.act')];
+                        return buttons.every(b => b.getBoundingClientRect().bottom <= f.clientHeight
+                          && b.getBoundingClientRect().height >= 43);
+                    }'''), f'Clipped/undersized controls at {width}'
+                    assert await element.evaluate('f => f.contentDocument.documentElement.scrollWidth <= f.clientWidth'), width
+                assert await page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+                if width < 800:
+                    await page.locator('.nav summary').click()
+                    await page.keyboard.press('Escape')
+                    assert not await page.locator('.nav details').evaluate('(e)=>e.open')
+                    await page.locator('.nav summary').click()
+                    await page.locator('.nav details a[href="#faq"]').click()
+                    assert not await page.locator('.nav details').evaluate('(e)=>e.open')
+                await page.locator('.q summary').first.click()
+                assert await page.locator('.q').first.evaluate('(e)=>e.open')
+                if screenshots and width in (1440, 390):
+                    for frame in page.frames[1:]:
+                        await frame.evaluate('window.seek(8.8)')
+                    await page.evaluate('scrollTo(0,0)')
+                    await page.wait_for_timeout(300)
+                    await page.screenshot(path=str(screenshots / f'landing-{width}.png'), full_page=True)
+                await page.context.close()
+
+            # Both fallback modes include all scenes and never load an animation.
+            for options in ({'reduced_motion': 'reduce'}, {'java_script_enabled': False}):
+                page = await new_page(viewport={'width': 390, 'height': 844}, **options)
+                await page.goto(base)
+                assert await page.locator('.stills:visible').count() == 2
+                assert await page.locator('iframe[src]').count() == 0
+                assert await page.locator('#nesting .stills figure').count() == 5
+                await page.locator('.q summary').first.click()
+                assert await page.locator('.q').first.get_attribute('open') is not None
+                await page.context.close()
+
+            page = await new_page(viewport={'width': 390, 'height': 844})
+            await page.goto(base)
+            await page.locator('#nesting iframe').scroll_into_view_if_needed()
+            frame = await (await page.locator('#nesting iframe').element_handle()).content_frame()
+            await frame.wait_for_selector('#fig')
+            await page.emulate_media(reduced_motion='reduce')
+            await page.wait_for_timeout(100)
+            assert await page.locator('iframe[src]').count() == 0
+            assert await page.locator('.stills:visible').count() == 2
+            await page.emulate_media(reduced_motion='no-preference')
+            await page.locator('#nesting iframe').scroll_into_view_if_needed()
+            frame = await (await page.locator('#nesting iframe').element_handle()).content_frame()
+            await frame.wait_for_selector('#fig')
+            await page.locator('.foot a[href="privacy.html"]').click()
+            assert await page.locator('h1').inner_text() == 'Privacy in this preview.'
+            await page.context.close()
+
+            # Exercise real clocks, interruption, manual steps and a stale replay timer.
+            for name in ('nesting', 'output-handoff'):
+                page = await new_page(viewport={'width': 390, 'height': 844})
+                await page.goto(f'{base}prototype/{name}.html?embed=1')
+                play = page.locator('[data-role="play"]')
+                await play.click()
+                await page.wait_for_timeout(500)
+                assert await page.evaluate('ezSt.t') > 0
+                await play.click()
+                paused = await page.evaluate('ezSt.t')
+                await page.wait_for_timeout(200)
+                assert await page.evaluate('ezSt.t') == paused
+                await page.get_by_role('button', name='Start over', exact=True).click()
+                await page.locator('.act').nth(1).click()
+                assert await play.inner_text() == 'Pause'
+                await play.click()
+                assert not await page.evaluate('ezSt.running')
+                await page.evaluate('seek(EZ_TOTAL - 0.05)')
+                await play.click()
+                await page.wait_for_function('ezSt.loops === 1')
+                await play.click()  # Cancel during the loop-end delay.
+                await play.click()  # A fresh run must survive the old timer.
+                await page.wait_for_timeout(1550)
+                assert await page.evaluate('ezSt.t') > 1.2, 'Stale timer restarted playback'
+                await page.get_by_role('button', name='Start over', exact=True).click()
+                assert await page.evaluate('ezSt.t') == 0
+                # Reduced motion advances each step immediately, including the final step.
+                await page.emulate_media(reduced_motion='reduce')
+                await page.reload()
+                count = await page.locator('.act').count()
+                for i in range(1, count - 1):
+                    await page.locator('.act').nth(i).click()
+                assert await page.evaluate('ezSt.t === EZ_TOTAL')
+                await page.context.close()
+        finally:
+            await browser.close()
+    assert not errors, errors
+    assert not failed, failed
+    assert not external, external
+    return {'viewports': [1440, 1024, 768, 390, 320], 'page_errors': errors,
+            'failed_requests': failed, 'external_requests': external,
+            'fallbacks': ['reduced motion', 'no JavaScript', 'live motion preference change'],
+            'interactions': ['keyboard', 'menu', 'FAQ', 'privacy', 'play/pause', 'manual steps', 'reset', 'replay interruption']}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--channel', default=None, help='Use chrome for an installed Google Chrome')
+    parser.add_argument('--screenshots', type=Path)
+    args = parser.parse_args()
+    if args.screenshots:
+        args.screenshots.mkdir(parents=True, exist_ok=True)
+    check_files()
+    server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(DIST)))
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        result = asyncio.run(check_browser(f'http://127.0.0.1:{server.server_port}/', args.channel, args.screenshots))
+        print(json.dumps({'result': 'PASS', **result}, indent=2))
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join()
+
+
+if __name__ == '__main__':
+    main()
