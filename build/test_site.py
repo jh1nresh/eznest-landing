@@ -100,6 +100,7 @@ async def check_browser(base, channel, screenshots):
                     frame = await (await element.element_handle()).content_frame()
                     await frame.wait_for_selector('#fig')
                     await page.wait_for_timeout(250)
+                    assert await element.evaluate('f => f.closest(".live").nextElementSibling.hidden'), 'Duplicate stills beside animation'
                     assert await element.evaluate('''f => {
                         const buttons = [...f.contentDocument.querySelectorAll('.act')];
                         return buttons.every(b => b.getBoundingClientRect().bottom <= f.clientHeight
@@ -151,6 +152,30 @@ async def check_browser(base, channel, screenshots):
             await page.locator('.foot a[href="privacy.html"]').click()
             assert await page.locator('h1').inner_text() == 'Privacy in this preview.'
             await page.context.close()
+
+            # Local HTML previews use opaque file origins, so readiness must not
+            # depend on parent access to the child document (regression coverage).
+            for entry in (ROOT / 'layout/index.html', DIST / 'index.html'):
+                context = await browser.new_context(viewport={'width': 390, 'height': 844})
+                page = await context.new_page()
+                page.on('pageerror', lambda error: errors.append(str(error)))
+                await page.goto(entry.as_uri())
+                for element in await page.locator('iframe').all():
+                    await element.scroll_into_view_if_needed()
+                    await page.wait_for_function('''() => [...document.querySelectorAll('iframe')]
+                      .filter(f => f.getBoundingClientRect().top < innerHeight && f.getBoundingClientRect().bottom > 0)
+                      .every(f => f.closest('.live').nextElementSibling.hidden)''')
+                    assert await element.evaluate('f => f.closest(".live").nextElementSibling.hidden')
+                    frame = await (await element.element_handle()).content_frame()
+                    assert await frame.evaluate('''() => [...document.querySelectorAll('.act')]
+                      .every(b => b.getBoundingClientRect().bottom <= innerHeight)''')
+                if screenshots and entry.parent.name == 'layout':
+                    await page.locator('#nesting').screenshot(path=str(screenshots / 'local-nesting-390.png'))
+                await page.emulate_media(reduced_motion='reduce')
+                await page.wait_for_timeout(100)
+                assert await page.locator('.stills:visible').count() == 2
+                assert await page.locator('iframe[src]').count() == 0
+                await context.close()
 
             # Exercise real clocks, interruption, manual steps and a stale replay timer.
             for name in ('nesting', 'output-handoff'):

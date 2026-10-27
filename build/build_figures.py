@@ -4,6 +4,7 @@ import json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, '..')
 core = open(os.path.join(R, 'vendor/colorfigures/core.js'), encoding='utf-8').read()
 css = open(os.path.join(R, 'figures/src/embed.css'), encoding='utf-8').read()
+embed = open(os.path.join(R, 'figures/src/embed.js'), encoding='utf-8').read()
 NOTICE = """<!--
  Built with Colorfigures - https://april-zhu.com/colorfigures
  Copyright (c) 2026 April Zhu (Colorfigures; iso-glow)   Copyright (c) 2026 Tolga Cohce (iso-figure)   MIT License, see vendor/colorfigures/LICENSE
@@ -25,6 +26,7 @@ def build(src, out, extra=None):
 </script>
 <script>
 {js}
+{embed}
 </script>
 </body></html>
 """

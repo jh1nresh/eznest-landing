@@ -18,24 +18,20 @@ function syncMotion() {
   }
 }
 
-for (const frame of frames) {
-  frame.addEventListener('load', () => {
-    const doc = frame.contentDocument;
-    if (motion.matches || !doc?.querySelector('#fig')) return;
-    frame.closest('.live').nextElementSibling.hidden = true;
-    // Size to the content, including wrapped controls and translated font metrics.
-    const resize = () => {
-      const bottom = Math.max(...[...doc.body.children].map(el =>
-        el.getBoundingClientRect().bottom + frame.contentWindow.scrollY));
-      frame.style.height = `${Math.ceil(bottom + 20)}px`;
-    };
-    frame._resizeObserver?.disconnect();
-    frame._resizeObserver = new ResizeObserver(resize);
-    frame._resizeObserver.observe(doc.body);
-    doc.fonts.ready.then(resize);
-    resize();
-  });
-}
+// A local file preview cannot read an iframe's document. Let the loaded figure
+// report readiness/height instead, accepting only messages from our own frames.
+window.addEventListener('message', event => {
+  const frame = frames.find(item => item.contentWindow === event.source);
+  if (!frame?.hasAttribute('src') || motion.matches) return;
+  const sourceURL = new URL(frame.src);
+  const expectedOrigin = sourceURL.protocol === 'file:' ? 'null' : sourceURL.origin;
+  if (event.origin !== expectedOrigin) return;
+  const data = event.data;
+  if (data?.type !== 'eznest:figure-layout' || !Number.isFinite(data.height)
+      || data.height < 100 || data.height > 5000) return;
+  frame.style.height = `${Math.ceil(data.height)}px`;
+  frame.closest('.live').nextElementSibling.hidden = true;
+});
 motion.addEventListener('change', syncMotion);
 syncMotion();
 
