@@ -172,35 +172,36 @@ function ezSqs(st){ const n = ezRollUsed(st.t); return `<span class="sqs" role="
 function ezDoneCount(t){ let n = 0; for (let i = 1; i <= 4; i++) if (t >= EZ_E[i] - 1e-6) n = i; return n; }
 function ezRefresh(){ const st = ezSt, n = ezDoneCount(st.t), btns = [...document.querySelectorAll('.act')];
   btns.forEach(b => { const m = /^([1-4]) /.exec(b.textContent.trim());
-    if (m){ const ok = +m[1] === n + 1 && !st.auto; b.disabled = !ok; b.style.opacity = ok ? 1 : .35; }
-    if (b.dataset.role === 'play') { b.textContent = st.auto ? 'Pause' : (st.t >= EZ_TOTAL - .01 ? 'Replay' : (st.t > .05 ? 'Play' : 'Play')); b.classList.toggle('primary', !st.auto); b.setAttribute('aria-pressed', String(st.auto)); } });
+    if (m){ const ok = +m[1] === n + 1 && !st.auto && !st.running; b.disabled = !ok; b.style.opacity = ok ? 1 : .35; }
+    if (b.dataset.role === 'play') { b.textContent = (st.auto || st.running) ? 'Pause' : (st.t >= EZ_TOTAL - .01 ? 'Replay' : (st.t > .05 ? 'Play' : 'Play')); b.classList.toggle('primary', !st.auto); b.setAttribute('aria-pressed', String(st.auto || st.running)); } });
   const cap = document.getElementById('ezcap'); const c = EZ_CAP[ezScene(st.t)]; const html = `${c[0]}<small>${c[1]}</small>`;
   if (cap && cap._h !== html){ cap._h = html; cap.innerHTML = html; } }
 function ezStop(){ ezSt.run++; ezSt.auto = false; ezSt.running = false; }
 function ezPlayTo(tEnd, onDone, opts = {}){
-  const st = ezSt, id = ++st.run; st.running = true;
+  const st = ezSt, id = ++st.run; st.running = true; ezRefresh();
   if (ezRM){ st.t = tEnd; st.running = false; ezUI.render(); ezRefresh(); onDone && onDone(); return; }
   let last = performance.now();
   const loop = () => { if (st.run !== id) return; const now = performance.now(), dt = Math.min(.1, (now - last)/1000); last = now;
-    if (!document.hidden && !ezOffscreen) st.t += dt;
+    if (document.hidden || ezOffscreen){ setTimeout(loop, 100); return; }
+    st.t += dt;
     if (st.t >= tEnd){ st.t = tEnd; st.running = false; ezUI.render(); ezRefresh(); onDone && onDone(); return; }
     ezUI.render(); ezRefresh(); setTimeout(loop, 33); };       // ~30 fps budget: the SVG is rebuilt each frame
   setTimeout(loop, 0); }
 function ezAutoplay(){ const st = ezSt; st.auto = true; if (st.t >= EZ_TOTAL - .01) st.t = 0;
-  const go = () => ezPlayTo(EZ_TOTAL, () => { st.loops++; if (st.loops < 2 && st.auto){ const id = st.run; setTimeout(() => { if (st.run === id || st.auto){ st.t = 0; go(); } }, 1200); } else { st.auto = false; ezUI.render(); ezRefresh(); } });
+  const go = () => ezPlayTo(EZ_TOTAL, () => { st.loops++; if (st.loops < 2 && st.auto){ const id = st.run; setTimeout(() => { if (st.run === id && st.auto){ st.t = 0; go(); } }, 1200); } else { st.auto = false; ezUI.render(); ezRefresh(); } });
   go(); ezRefresh(); }
 function ezStep(i){ const st = ezSt; if (st.auto) return; const n = ezDoneCount(st.t); if (i !== n + 1) return;
   if (st.t < EZ_E[0]) st.t = EZ_E[0]; ezPlayTo(EZ_E[i]); }
 function ezReset(){ ezStop(); ezSt.t = 0; ezSt.loops = 0; ezUI.render(); ezRefresh(); }
 let ezOffscreen = false;
 window.seek = t => { ezStop(); ezSt.t = ezClamp(+t, 0, EZ_TOTAL); ezUI.render(); ezRefresh(); };   // video / test hook
-ezUI = mountFigure({
+ezUI = mountFigure({ credit:false,
   fig:'01', title:'Nesting, with synthetic shapes', hint:'roll, parts, nest, cut lines, hot folder', buttonsLabel:'Steps',
   size:[ezBoard[2] - ezBoard[0], ezBoard[3] - ezBoard[1], 40], center:[(ezBoard[0] + ezBoard[2])/2, (ezBoard[1] + ezBoard[3])/2], palette:'output', state:ezSt,
   scene: ezScene3,
   readout: st => EZ_CAP[ezScene(st.t)][0],
   stats: st => [ { label:'Roll used', value: ezSqs(st) }, { label:'Parts', value: String(ezD.parts.length), small:true } ],
-  buttons: [ { label:'Play', onClick: () => { const st = ezSt; if (st.auto) { ezStop(); ezRefresh(); } else { st.loops = 0; ezAutoplay(); } } },
+  buttons: [ { label:'Play', onClick: () => { const st = ezSt; if (st.auto || st.running) { ezStop(); ezRefresh(); } else { st.loops = 0; ezAutoplay(); } } },
              { label:'1 Row layout', onClick: () => ezStep(1) }, { label:'2 Nest', onClick: () => ezStep(2) },
              { label:'3 Cut lines', onClick: () => ezStep(3) }, { label:'4 Hot folder', onClick: () => ezStep(4) },
              { label:'Start over', onClick: () => ezReset() } ],
@@ -214,8 +215,10 @@ document.getElementById('lblctl').hidden = true;
   const svg = document.getElementById('fig'), vb = svg.getAttribute('viewBox').split(' ').map(Number);
   svg.setAttribute('viewBox', `${(vb[2]*.11).toFixed(1)} 0 ${(vb[2]*.86).toFixed(1)} ${(vb[3]*EZ_VBH).toFixed(1)}`); }
 ezUI.render(); ezRefresh();
+new IntersectionObserver(entries => {
+  ezOffscreen = !entries[0].isIntersecting;
+}, { threshold: .25 }).observe(document.getElementById('fig'));
 if (ezQ.get('autoplay') === '1' && !ezRM && !ezQ.has('t')) {
-  ezOffscreen = true;
-  new IntersectionObserver(es => { ezOffscreen = !es[0].isIntersecting; }, { threshold: .25 }).observe(document.getElementById('fig'));
-  ezOffscreen = false; setTimeout(() => ezAutoplay(), 400);
+  const initialRun = ezSt.run;
+  setTimeout(() => { if (ezSt.run === initialRun) ezAutoplay(); }, 400);
 }
