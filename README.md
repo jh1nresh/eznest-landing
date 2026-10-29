@@ -1,11 +1,12 @@
-# EZNest landing preview
+# EZNest landing
 
-**Status: draft. Not approved for release.**
+**Release target: Windows x64 public preview 1.0.0-rc.5.**
 
 The design package now builds into a working static website. It preserves the
 OUTPUT visual style and Colorfigures illustrations, with responsive navigation,
-FAQ and privacy information. No signup data is collected. Product naming and
-release approval remain separate decisions.
+FAQ and privacy information. The landing links to the Windows installer on GitHub
+and the OUTPUT account → shop → host pairing flow. No signup data is collected
+by this static site. Source changes alone do not confirm release or deployment.
 
 ## Run locally
 
@@ -55,14 +56,22 @@ Real iOS/Safari and low-end device performance are not covered by this Chromium 
 
 ## Release boundaries
 
-- Private repo. The product name "Ez Nest" and Ez Designs' consent are still undecided.
-- No download, free, open-source, auto-update-verified, or macOS-support claims may be made from this package.
-- All illustrations use synthetic shapes only ("Illustration with synthetic shapes. Not a measurement."). No customer or private sample data.
-- This implementation does not deploy, create a hosting project, or change DNS.
-- Test registration is deliberately closed until a destination and collection
-  notice are supplied. Do not replace it with a pretend submission success.
-- The preview includes `noindex` and `robots.txt`; these are crawler hints, not
-  access controls. Keep previews local/private until separately approved.
+- Download target: [Windows x64 preview 1.0.0-rc.5](https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.5/eznest-setup.exe).
+  [Release notes and checksums](https://github.com/ezdesigns/eznest/releases/tag/v1.0.0-rc.5)
+  must be publicly accessible before deploying this landing change.
+- This installer is unsigned and uses manual upgrades. No signed automatic-update
+  or Mac installer availability is claimed.
+- [OUTPUT pairing](https://output.jeezlabs.io/outpost/ez-nest) binds the account,
+  shop and host. Pair on the shop PC; activity and capacity sharing remain separate
+  opt-ins. Account pairing does not imply job handoff or automatic inventory sync.
+- All illustrations use synthetic shapes only ("Illustration with synthetic shapes.
+  Not a measurement."). No customer or private sample data or measured performance claims.
+- Actual RIP, printing and cutting compatibility still needs shop validation.
+  OUTPUT's payment pilot uses devnet test tokens, not production printing.
+- The build does not deploy, create a hosting project, or change DNS. Verify the
+  public download checksum, landing links and production pairing separately;
+  local static/browser checks do not prove the installed Windows end-to-end flow.
+- The site retains `noindex` and `robots.txt`; these are crawler hints, not access controls.
 
 See `README.design.md` for the original design package notes (a historical handoff,
 including now-superseded placeholder and environment details),
