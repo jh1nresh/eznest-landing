@@ -1,10 +1,10 @@
 # EZNest landing
 
-**Release target: Windows x64 public preview 1.0.0-rc.5.**
+**Release target: Windows x64 and macOS 26 Apple Silicon public previews 1.0.0-rc.5.**
 
 The design package now builds into a working static website. It preserves the
 OUTPUT visual style and Colorfigures illustrations, with responsive navigation,
-FAQ and privacy information. The landing links to the Windows installer on GitHub
+FAQ and privacy information. The landing links to the Windows and Mac installers on GitHub
 and the OUTPUT account → shop → host pairing flow. No signup data is collected
 by this static site. Source changes alone do not confirm release or deployment.
 
@@ -59,10 +59,11 @@ Real iOS/Safari and low-end device performance are not covered by this Chromium 
 - Download target: [Windows x64 preview 1.0.0-rc.5](https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.5/eznest-setup.exe).
   [Release notes and checksums](https://github.com/ezdesigns/eznest/releases/tag/v1.0.0-rc.5)
   must be publicly accessible before deploying this landing change.
-- This installer is unsigned and uses manual upgrades. No signed automatic-update
-  or Mac installer availability is claimed.
+- Windows is unsigned and uses manual upgrades. The Mac package must be Developer ID signed, notarized and accepted at its exact final checksum before publication.
+- Mac preview is limited to new Apple Silicon/macOS 26 test installations, loopback access and synthetic files, with updates kept off. Reboot/logout, upgrade, rollback, interruption recovery, native updater handoff and normal uninstall remain unverified. The persistent system service is disclosed. The owner approved this reduced preview contract on 2026-10-30; no production-shop readiness is implied.
+- Mac asset: `eznest-shop-arm64-1.0.0-rc.5.pkg` in the same release. Do not deploy a link until that exact reviewed asset is publicly downloadable.
 - [OUTPUT pairing](https://output.jeezlabs.io/outpost/ez-nest) binds the account,
-  shop and host. Pair on the shop PC; activity and capacity sharing remain separate
+  shop and host. Pair on the host computer; activity and capacity sharing remain separate
   opt-ins. Account pairing does not imply job handoff or automatic inventory sync.
 - All illustrations use synthetic shapes only ("Illustration with synthetic shapes.
   Not a measurement."). No customer or private sample data or measured performance claims.
@@ -70,7 +71,7 @@ Real iOS/Safari and low-end device performance are not covered by this Chromium 
   OUTPUT's payment pilot uses devnet test tokens, not production printing.
 - The build does not deploy, create a hosting project, or change DNS. Verify the
   public download checksum, landing links and production pairing separately;
-  local static/browser checks do not prove the installed Windows end-to-end flow.
+  local static/browser checks do not prove the installed end-to-end flow on either platform.
 - The site retains `noindex` and `robots.txt`; these are crawler hints, not access controls.
 
 See `README.design.md` for the original design package notes (a historical handoff,
