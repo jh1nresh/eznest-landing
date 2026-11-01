@@ -5,7 +5,7 @@
 The design package now builds into a working static website. It preserves the
 OUTPUT visual style and Colorfigures illustrations, with responsive navigation,
 FAQ and privacy information. The landing links to the Windows and Mac installers on GitHub
-and the OUTPUT account → shop → host pairing flow. No signup data is collected
+and the optional OUTPUT account → shop → host pairing flow. No signup data is collected
 by this static site. Source changes alone do not confirm release or deployment.
 
 ## Run locally
