@@ -1,6 +1,6 @@
 # EZNest landing
 
-**Release target: Windows x64 and macOS 26 Apple Silicon public previews 1.0.0-rc.5.**
+**Release target: Windows x64 and macOS 26 Apple Silicon public previews 1.0.0-rc.6.**
 
 The design package now builds into a working static website. It preserves the
 OUTPUT visual style and Colorfigures illustrations, with responsive navigation,
@@ -56,12 +56,12 @@ Real iOS/Safari and low-end device performance are not covered by this Chromium 
 
 ## Release boundaries
 
-- Download target: [Windows x64 preview 1.0.0-rc.5](https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.5/eznest-setup.exe).
-  [Release notes and checksums](https://github.com/ezdesigns/eznest/releases/tag/v1.0.0-rc.5)
+- Download target: [Windows x64 preview 1.0.0-rc.6](https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.6/eznest-setup.exe).
+  [Release notes and checksums](https://github.com/ezdesigns/eznest/releases/tag/v1.0.0-rc.6)
   must be publicly accessible before deploying this landing change.
 - Windows is unsigned and uses manual upgrades. The Mac package must be Developer ID signed, notarized and accepted at its exact final checksum before publication.
 - Mac preview is limited to new Apple Silicon/macOS 26 test installations, loopback access and synthetic files, with updates kept off. Reboot/logout, upgrade, rollback, interruption recovery, native updater handoff and normal uninstall remain unverified. The persistent system service is disclosed. The owner approved this reduced preview contract on 2026-10-30; no production-shop readiness is implied.
-- Mac asset: `eznest-shop-arm64-1.0.0-rc.5.pkg` in the same release. Do not deploy a link until that exact reviewed asset is publicly downloadable.
+- Mac asset: `eznest-shop-arm64-1.0.0-rc.6.pkg` in the same release. Do not deploy a link until that exact reviewed asset is publicly downloadable.
 - [OUTPUT account and Connected tools](https://output.jeezlabs.io/workspace?tools=eznest) binds the account,
   shop and host. Pair on the host computer; activity and capacity sharing remain separate
   opt-ins. Account pairing does not imply job handoff or automatic inventory sync.
