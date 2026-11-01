@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EZNest — Mac and Windows nesting previews</title>
-<meta name="description" content="Download an Ez Nest preview for Mac or Windows and connect your shop computer with your OUTPUT account.">
+<meta name="description" content="Download an Ez Nest preview for Mac or Windows. Nest locally, with an optional connection to your OUTPUT account.">
 <!-- Product preview based on the 2026-10-27 design package. Synthetic imagery only.
      Animations built with Colorfigures, https://april-zhu.com/colorfigures. MIT licence, see LICENSE-colorfigures.txt. -->
 <meta name="robots" content="noindex, nofollow">
@@ -20,8 +20,8 @@
   <div>
     <h1>Prepare artwork<br><span>for cutting.</span></h1>
     <p class="lead">Nest artwork, add cut lines, then send the file to a Hot folder.</p>
-    <div class="cta"><a class="ez-btn" href="https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.5/eznest-setup.exe">Download for Windows</a><a class="ez-btn ez-btn--secondary" href="https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.5/eznest-shop-arm64-1.0.0-rc.5.pkg">Download for Mac</a></div>
-    <p class="small">1.0.0-rc.5 previews · Windows x64: unsigned<br>Mac: Apple Silicon, macOS 26 · Signed and notarized<br>Mac is experimental: new test installations only.<br><a href="#download">Setup and preview limits</a>. <a href="https://github.com/ezdesigns/eznest/releases/tag/v1.0.0-rc.5">Release notes &amp; checksums</a></p>
+    <div class="cta"><a class="ez-btn" href="https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.6/eznest-setup.exe">Download for Windows</a><a class="ez-btn ez-btn--secondary" href="https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.6/eznest-shop-arm64-1.0.0-rc.6.pkg">Download for Mac</a></div>
+    <p class="small">1.0.0-rc.6 previews · Windows x64: unsigned<br>Mac: Apple Silicon, macOS 26 · Signed and notarized<br>Mac is experimental: new test installations only.<br><a href="#download">Setup and preview limits</a>. <a href="https://github.com/ezdesigns/eznest/releases/tag/v1.0.0-rc.6">Release notes &amp; checksums</a></p>
   </div>
   <div><div class="frame"><picture><source media="(max-width:520px)" srcset="../prototype/stills/hero-nest-m.webp"><img src="../prototype/stills/hero-nest-d.webp" width="1230" height="752" fetchpriority="high" alt="Isometric drawing of synthetic shapes nested on a roll of material, next to a monitor and a Hot folder box."></picture></div>
     <p class="cap">Illustration with synthetic shapes. Not a measurement.</p></div>
@@ -56,23 +56,23 @@
 </div></section>
 
 <section id="download"><div class="wrap connect-layout">
-  <div class="connect-intro"><p class="k">Get started</p><h2>Connect your shop computer.</h2>
-  <p class="lead">An OUTPUT account connects your shop to this Ez Nest host. Complete these steps on the computer that will run Ez Nest.</p>
+  <div class="connect-intro"><p class="k">Get started</p><h2>Set up your shop computer.</h2>
+  <p class="lead">EZNest works locally without an account. If you connect to OUTPUT, both use your OUTPUT account.</p>
   </div>
   <ol class="steps" role="list">
     <li class="step"><span class="n" aria-hidden="true">01</span><div><h3>Install your preview</h3><p>Run the installer with administrator permission. Python and Git are not needed. Windows is unsigned. The Mac package is Developer ID signed and notarized; use a separate test Mac with no existing Ez Nest installation.</p></div></li>
-    <li class="step"><span class="n" aria-hidden="true">02</span><div><h3>Get your OUTPUT code</h3><p><a href="https://output.jeezlabs.io/outpost/ez-nest">Sign in to OUTPUT</a>, create or select your shop, then generate a one-time pairing code.</p></div></li>
-    <li class="step"><span class="n" aria-hidden="true">03</span><div><h3>Connect on this computer</h3><p>Open Ez Nest on that computer, choose Connect to OUTPUT, and paste the code. Check that OUTPUT lists your host under the correct shop.</p></div></li>
+    <li class="step"><span class="n" aria-hidden="true">02</span><div><h3>Optional: use OUTPUT</h3><p><a href="https://output.jeezlabs.io/outpost/ez-nest">Sign in with OUTPUT</a>. Create or select your shop, then generate a one-time pairing code.</p></div></li>
+    <li class="step"><span class="n" aria-hidden="true">03</span><div><h3>Optional: connect this computer</h3><p>Open Ez Nest on that computer, choose Connect to OUTPUT, and paste the code. Check that OUTPUT lists your host under the correct shop.</p></div></li>
   </ol>
   <div class="connection-note"><p class="small">Mac preview: tested on Apple Silicon with macOS 26. It installs a background service on this Mac; closing the browser does not stop it. Keep update checks off. Upgrades, rollback, reboot/logout behavior and normal uninstallation have not been verified. Use only for evaluation with synthetic files, not production shop work. Intel Macs and earlier macOS versions are not supported by this preview.</p>
-  <p class="small">Once Ez Nest is running, open <a href="http://127.0.0.1:8765/web">Ez Nest on this computer</a>. Pairing must happen on the computer running Ez Nest. Activity and capacity sharing are separate opt-ins and stay off by default.</p></div>
+  <p class="small">Once Ez Nest is running, open <a href="http://127.0.0.1:8765/">Ez Nest on this computer</a>. To connect, pair on the computer running Ez Nest. Activity and capacity sharing are separate opt-ins and stay off by default.</p></div>
 </div></section>
 
 <section id="output"><div class="wrap"><div class="output"><div class="box">
   <div><p class="k">OUTPUT</p><h2>When a job needs another shop.</h2>
-    <p class="lead">Your OUTPUT account binds your shop and Ez Nest host. OUTPUT also has a separate pilot for passing work between print shops; this version of <span data-product>EZNest</span> does not send jobs to OUTPUT or automatically sync inventory.</p>
+    <p class="lead">When connected, your OUTPUT account binds your shop and Ez Nest host. OUTPUT also has a separate pilot for passing work between print shops; this version of <span data-product>EZNest</span> does not send jobs to OUTPUT or automatically sync inventory.</p>
     <p class="sandbox-note">OUTPUT’s payment pilot uses devnet test tokens. Job handoff and production printing are not available through this connection.</p>
-    <div class="cta"><a class="ez-btn ez-btn--secondary" href="https://output.jeezlabs.io/outpost/ez-nest">Connect with OUTPUT</a></div></div>
+    <div class="cta"><a class="ez-btn ez-btn--secondary" href="https://output.jeezlabs.io/workspace">Open OUTPUT workspace</a></div></div>
   <div><div class="live" hidden style="border-radius:var(--r-card)"><iframe title="Animated drawing: a shop has a job it cannot make, OUTPUT looks for a nearby shop with an open machine, that shop makes it" data-src="../prototype/output-handoff.html?embed=1&autoplay=1" loading="lazy"></iframe></div>
     <div class="stills" aria-label="Animation steps as still scenes">
      <figure><img src="../prototype/stills/output-handoff-1-idle-d.webp" width="1470" height="989" alt="Scene 1: your shop, OUTPUT, and a nearby shop." loading="lazy"><figcaption>1. Your shop, a nearby shop, and OUTPUT in between.</figcaption></figure>
@@ -84,16 +84,17 @@
 
 <section id="faq"><div class="wrap two"><div><h2>Before you try it.</h2></div>
  <div>
+  <details class="q"><summary>Do I need a separate Ez Nest account?</summary><p>No. EZNest works locally without an account. To connect it, use your OUTPUT account and a pairing code from OUTPUT.</p></details>
   <details class="q"><summary>Is there a Mac version?</summary><p>Yes. The Mac preview is for Apple Silicon running macOS 26. The installer is signed and notarized. It is for new test installations only; see the setup limits above.</p></details>
   <details class="q"><summary>Does this preview update automatically?</summary><p>No. Update checks are off by default. Keep them off for the Mac preview: its upgrade and recovery flows have not been accepted yet. Windows upgrades are manual. Release notes include checksums for both downloads.</p></details>
   <details class="q"><summary>Is the animation a measurement?</summary><p>No. It is an illustration drawn with synthetic shapes. It does not show how much material any real job would use.</p></details>
   <details class="q"><summary>What is a Hot folder?</summary><p>A folder you choose. <span data-product>EZNest</span> puts the finished file there.</p></details>
-  <details class="q"><summary><span>How does OUTPUT relate to <span data-product>EZNest</span>?</span></summary><p><span data-product>EZNest</span> requires an OUTPUT account connection before nesting. Your account binds the shop and host; activity and capacity sharing are separate opt-ins. This version has no job handoff or automatic inventory sync between them.</p></details>
+  <details class="q"><summary><span>How does OUTPUT relate to <span data-product>EZNest</span>?</span></summary><p><span data-product>EZNest</span> can nest locally without OUTPUT. Connecting your account binds the shop and host; activity and capacity sharing are separate opt-ins. This version has no job handoff or automatic inventory sync between them.</p></details>
  </div></div></section>
 
 </main>
 <footer class="foot">
-  <div><span data-product>EZNest</span> &middot; Mac &amp; Windows previews 1.0.0-rc.5</div>
+  <div><span data-product>EZNest</span> &middot; Mac &amp; Windows previews 1.0.0-rc.6</div>
   <nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="LICENSE-colorfigures.txt">Animation licence</a><a href="../tokens/assets/OFL.txt">Font licence</a></nav>
   <div class="credit">Animations built with <a href="https://april-zhu.com/colorfigures">Colorfigures</a>, april-zhu.com/colorfigures. MIT License. Copyright &copy; 2026 April Zhu (Colorfigures, iso-glow). Copyright &copy; 2026 Tolga Cohce (iso-figure). Full licence text: <a href="LICENSE-colorfigures.txt">LICENSE-colorfigures.txt</a>. Type: Archivo, SIL Open Font License.</div>
 </footer>
