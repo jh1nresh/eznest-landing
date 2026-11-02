@@ -66,6 +66,13 @@ class AgentContent(unittest.TestCase):
                 self.assertIn(f'href="{ORIGIN}/{name}"', html)
                 self.assertNotIn('noindex', html)
         self.assertIn('github.com/ezdesigns/eznest/issues', (DIST / 'contact.md').read_text())
+        markdown = (DIST / 'index.md').read_text()
+        for setting in ('Hot folder: The folder your RIP watches',
+                        'Material width: The width of your roll',
+                        'Minimum gap: Space between cut outlines',
+                        'Cut line colour: Name used for the cut path',
+                        'Units: Millimetres or inches'):
+            self.assertIn('- ' + setting + '\n', markdown)
 
     def test_llms_format_and_local_targets(self):
         text = (DIST / 'llms.txt').read_text()

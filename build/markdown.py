@@ -23,8 +23,10 @@ class Markdown(HTMLParser):
             self.output.append('\n\n' + '#' * int(tag[1]) + ' ')
         elif tag in ('p', 'summary', 'figcaption'):
             self.output.append('\n\n')
-        elif tag == 'li':
+        elif tag in ('li', 'dt'):
             self.output.append('\n\n- ')
+        elif tag == 'dd':
+            self.output.append(': ')
         elif tag == 'br':
             self.output.append(' ')
         elif tag == 'a':
@@ -39,11 +41,11 @@ class Markdown(HTMLParser):
         if tag == 'a' and self.href:
             self.output.append(f']({self.href}) ')
             self.href = None
-        elif tag in ('h1', 'h2', 'h3', 'p', 'li', 'summary', 'figcaption'):
+        elif tag in ('h1', 'h2', 'h3', 'p', 'li', 'dd', 'summary', 'figcaption'):
             self.output.append('\n\n')
 
     def handle_data(self, data):
-        if self.active:
+        if self.active and data.strip():
             self.output.append(re.sub(r'\s+', ' ', data))
 
     def render(self):
