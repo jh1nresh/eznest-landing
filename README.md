@@ -68,7 +68,7 @@ Real iOS/Safari and low-end device performance are not covered by this Chromium 
   [Release notes and checksums](https://github.com/ezdesigns/eznest/releases/tag/v1.0.0-rc.7)
   must be publicly accessible before deploying this landing change.
 - Windows is unsigned and uses manual upgrades. The Mac package must be Developer ID signed, notarized and accepted at its exact final checksum before publication.
-- Mac preview is limited to new Apple Silicon/macOS 26 test installations, loopback access and synthetic files, with updates kept off. Reboot/logout, upgrade, rollback, interruption recovery, native updater handoff and normal uninstall remain unverified. The persistent system service is disclosed. The owner approved this reduced preview contract on 2026-10-30; no production-shop readiness is implied.
+- Mac preview is limited to new Apple Silicon/macOS 26 test installations, loopback access and synthetic files, with updates kept off. Reboot/logout, broader upgrades, rollback, interruption recovery, native updater handoff and normal uninstall remain unverified. The persistent system service is disclosed. The owner approved this reduced preview contract on 2026-10-30; no production-shop readiness is implied.
 - Mac asset: `eznest-shop-arm64-1.0.0-rc.7.pkg` in the same release. Do not deploy a link until that exact reviewed asset is publicly downloadable.
 - [Optional OUTPUT pairing](https://output.jeezlabs.io/outpost/ez-nest) binds the account,
   shop and host. Pair on the host computer; activity and capacity sharing remain separate
