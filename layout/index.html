@@ -20,8 +20,8 @@
   <div>
     <h1>Prepare artwork<br><span>for cutting.</span></h1>
     <p class="lead">Nest artwork, add cut lines, then send the file to a Hot folder.</p>
-    <div class="cta"><a class="ez-btn" href="https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.6/eznest-setup.exe">Download for Windows</a><a class="ez-btn ez-btn--secondary" href="https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.6/eznest-shop-arm64-1.0.0-rc.6.pkg">Download for Mac</a></div>
-    <p class="small">1.0.0-rc.6 previews · Windows x64: unsigned<br>Mac: Apple Silicon, macOS 26 · Signed and notarized<br>Mac is experimental: new test installations only.<br><a href="#download">Setup and preview limits</a>. <a href="https://github.com/ezdesigns/eznest/releases/tag/v1.0.0-rc.6">Release notes &amp; checksums</a></p>
+    <div class="cta"><a class="ez-btn" href="https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.7/eznest-setup.exe">Download for Windows</a><a class="ez-btn ez-btn--secondary" href="https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.7/eznest-shop-arm64-1.0.0-rc.7.pkg">Download for Mac</a></div>
+    <p class="small">1.0.0-rc.7 previews · Windows x64: unsigned<br>Mac: Apple Silicon, macOS 26 · Signed and notarized<br>Mac is experimental: new test installations only.<br><a href="#download">Setup and preview limits</a>. <a href="https://github.com/ezdesigns/eznest/releases/tag/v1.0.0-rc.7">Release notes &amp; checksums</a></p>
   </div>
   <div><div class="frame"><picture><source media="(max-width:520px)" srcset="../prototype/stills/hero-nest-m.webp"><img src="../prototype/stills/hero-nest-d.webp" width="1230" height="752" fetchpriority="high" alt="Isometric drawing of synthetic shapes nested on a roll of material, next to a monitor and a Hot folder box."></picture></div>
     <p class="cap">Illustration with synthetic shapes. Not a measurement.</p></div>
@@ -60,11 +60,11 @@
   <p class="lead">EZNest works locally without an account. If you connect to OUTPUT, both use your OUTPUT account.</p>
   </div>
   <ol class="steps" role="list">
-    <li class="step"><span class="n" aria-hidden="true">01</span><div><h3>Install your preview</h3><p>Run the installer with administrator permission. Python and Git are not needed. Windows is unsigned. The Mac package is Developer ID signed and notarized; use a separate test Mac with no existing Ez Nest installation.</p></div></li>
+    <li class="step"><span class="n" aria-hidden="true">01</span><div><h3>Install your preview</h3><p>Run the installer with administrator permission. Python and Git are not needed. Windows is unsigned. The Mac package is Developer ID signed and notarized; use a separate test Mac with no existing Ez Nest installation. After installing on Mac, open EZNest from Applications for its own desktop window.</p></div></li>
     <li class="step"><span class="n" aria-hidden="true">02</span><div><h3>Optional: use OUTPUT</h3><p><a href="https://output.jeezlabs.io/outpost/ez-nest">Sign in with OUTPUT</a>. Create or select your shop, then generate a one-time pairing code.</p></div></li>
     <li class="step"><span class="n" aria-hidden="true">03</span><div><h3>Optional: connect this computer</h3><p>Open Ez Nest on that computer, choose Connect to OUTPUT, and paste the code. Check that OUTPUT lists your host under the correct shop.</p></div></li>
   </ol>
-  <div class="connection-note"><p class="small">Mac preview: tested on Apple Silicon with macOS 26. It installs a background service on this Mac; closing the browser does not stop it. Keep update checks off. Upgrades, rollback, reboot/logout behavior and normal uninstallation have not been verified. Use only for evaluation with synthetic files, not production shop work. Intel Macs and earlier macOS versions are not supported by this preview.</p>
+  <div class="connection-note"><p class="small">Mac preview: tested on Apple Silicon with macOS 26. It installs a background service on this Mac; closing or quitting the desktop window does not stop that service. Keep update checks off. Upgrades, rollback, reboot/logout behavior and normal uninstallation have not been verified. Use only for evaluation with synthetic files, not production shop work. Intel Macs and earlier macOS versions are not supported by this preview.</p>
   <p class="small">Once Ez Nest is running, open <a href="http://127.0.0.1:8765/">Ez Nest on this computer</a>. To connect, pair on the computer running Ez Nest. Activity and capacity sharing are separate opt-ins and stay off by default.</p></div>
 </div></section>
 
@@ -85,7 +85,7 @@
 <section id="faq"><div class="wrap two"><div><h2>Before you try it.</h2></div>
  <div>
   <details class="q"><summary>Do I need a separate Ez Nest account?</summary><p>No. EZNest works locally without an account. To connect it, use your OUTPUT account and a pairing code from OUTPUT.</p></details>
-  <details class="q"><summary>Is there a Mac version?</summary><p>Yes. The Mac preview is for Apple Silicon running macOS 26. The installer is signed and notarized. It is for new test installations only; see the setup limits above.</p></details>
+  <details class="q"><summary>Is there a Mac version?</summary><p>Yes. The Mac preview is for Apple Silicon running macOS 26. Open EZNest from Applications to use its own desktop window. The installer is signed and notarized. It is for new test installations only; see the setup limits above.</p></details>
   <details class="q"><summary>Does this preview update automatically?</summary><p>No. Update checks are off by default. Keep them off for the Mac preview: its upgrade and recovery flows have not been accepted yet. Windows upgrades are manual. Release notes include checksums for both downloads.</p></details>
   <details class="q"><summary>Is the animation a measurement?</summary><p>No. It is an illustration drawn with synthetic shapes. It does not show how much material any real job would use.</p></details>
   <details class="q"><summary>What is a Hot folder?</summary><p>A folder you choose. <span data-product>EZNest</span> puts the finished file there.</p></details>
@@ -94,7 +94,7 @@
 
 </main>
 <footer class="foot">
-  <div><span data-product>EZNest</span> &middot; Mac &amp; Windows previews 1.0.0-rc.6</div>
+  <div><span data-product>EZNest</span> &middot; Mac &amp; Windows previews 1.0.0-rc.7</div>
   <nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="LICENSE-colorfigures.txt">Animation licence</a><a href="../tokens/assets/OFL.txt">Font licence</a></nav>
   <div class="credit">Animations built with <a href="https://april-zhu.com/colorfigures">Colorfigures</a>, april-zhu.com/colorfigures. MIT License. Copyright &copy; 2026 April Zhu (Colorfigures, iso-glow). Copyright &copy; 2026 Tolga Cohce (iso-figure). Full licence text: <a href="LICENSE-colorfigures.txt">LICENSE-colorfigures.txt</a>. Type: Archivo, SIL Open Font License.</div>
 </footer>
