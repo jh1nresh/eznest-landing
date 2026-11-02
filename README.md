@@ -9,7 +9,7 @@ and the optional OUTPUT account → shop → host pairing flow. No signup data i
 by this static site. Source changes alone do not confirm release or deployment.
 
 The rc.7 Mac shop client opens its own native desktop window from Applications.
-It retains the existing shared background service; quitting the window does not
+It retains the existing shared background service; quitting the app does not
 stop that service. Windows behavior is unchanged.
 
 The Sign in links use the existing OUTPUT workspace and its account. The planned
