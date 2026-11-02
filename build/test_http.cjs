@@ -107,9 +107,26 @@ test('all trust pages, Markdown documents, machine files and assets are reachabl
   }
 });
 
+test('trailing-slash trust-page aliases redirect before resolving relative links', async () => {
+  for (const name of ['about', 'contact', 'privacy']) {
+    const response = await fetch(`${base}/${name}/`, { redirect: 'manual' });
+    assert.equal(response.status, 308);
+    assert.equal(response.headers.get('location'), `/${name}`);
+    const page = await fetch(`${base}/${name}/`);
+    assert.equal(page.url, `${base}/${name}`);
+    const html = await page.text();
+    for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      const url = new URL(match[1], page.url);
+      if (url.origin === base) {
+        assert.equal((await fetch(url)).status, 200, url.href);
+      }
+    }
+  }
+});
+
 test('post-deployment verifier passes the complete local endpoint matrix', async () => {
   const { stdout } = await promisify(execFile)('python3', [resolve(__dirname, 'verify_public.py'), base]);
   const results = JSON.parse(stdout);
-  assert.equal(results.length, 20);
+  assert.equal(results.length, 23);
   assert.ok(results.every(result => result.result === 'PASS'));
 });

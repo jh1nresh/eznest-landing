@@ -33,8 +33,12 @@ function handler(req, res) {
     }
     const expression = new RegExp('^' + route.src + '$');
     if (!expression.test(path)) continue;
-    for (const [key, value] of Object.entries(route.headers || {})) res.setHeader(key, value);
+    for (const [key, value] of Object.entries(route.headers || {})) res.setHeader(key, path.replace(expression, value));
     if (route.continue) continue;
+    if (route.status) {
+      res.statusCode = route.status;
+      return res.end();
+    }
     const dest = path.replace(expression, route.dest);
     if (dest === '/api/index') return home(req, res);
     if (dest === '/api/not-found') return missing(req, res);

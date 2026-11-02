@@ -14,7 +14,7 @@ def main():
     cases += [(p, a, 404, a) for p in ('/__ora-404-probe', '/nested/unknown.md')
               for a in ('text/markdown', 'text/html')]
     cases += [(f'/{p}{suffix}', '*/*', 200, 'text/markdown' if suffix == '.md' else 'text/html')
-              for p in ('about', 'contact', 'privacy') for suffix in ('', '.html', '.md')]
+              for p in ('about', 'contact', 'privacy') for suffix in ('', '/', '.html', '.md')]
     cases += [(p, '*/*', 200, t) for p, t in [('/index.md', 'text/markdown'),
               ('/llms.txt', 'text/plain'), ('/sitemap.xml', 'application/xml'),
               ('/robots.txt', 'text/plain'), ('/social-preview.webp', 'image/webp')]]
