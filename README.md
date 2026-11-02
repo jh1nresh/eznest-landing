@@ -8,6 +8,10 @@ FAQ and privacy information. The landing links to the Windows and Mac installers
 and the optional OUTPUT account → shop → host pairing flow. No signup data is collected
 by this static site. Source changes alone do not confirm release or deployment.
 
+The Sign in links use the existing OUTPUT workspace and its account. The planned
+Connected tools deep-link is deferred until the OUTPUT integration is deployed;
+setup continues to use the existing OUTPUT pairing page.
+
 ## Run locally
 
 Python 3.10+ is the only build requirement; no Node packages or frontend framework
