@@ -43,7 +43,8 @@ def check_files():
             url = urlsplit(link)
             if url.scheme or url.netloc:
                 continue
-            target = (page.parent / unquote(url.path)).resolve() if url.path else page
+            target = ((DIST / unquote(url.path).lstrip('/')) if url.path.startswith('/')
+                      else (page.parent / unquote(url.path))).resolve() if url.path else page
             assert target.is_relative_to(DIST), link
             assert target.is_file(), f'{page.name}: missing {link}'
             if url.fragment:
@@ -57,7 +58,7 @@ def check_files():
     page = (DIST / 'index.html').read_text()
     for forbidden in ('Claim slot', 'maker line', 'gated', 'href="#"', 'Placeholder', '<form', '<input'):
         assert forbidden not in page, forbidden
-    assert 'noindex' in page
+    assert 'noindex' not in page
     assert not list(DIST.rglob('*.py')) and not list(DIST.rglob('*.png'))
     assert (DIST / 'tokens/assets/OFL.txt').stat().st_size > 4000
 
@@ -123,6 +124,17 @@ async def check_browser(base, channel, screenshots):
                     await page.wait_for_timeout(300)
                     await page.screenshot(path=str(screenshots / f'landing-{width}.png'), full_page=True)
                 await page.context.close()
+
+            # Information pages use the existing privacy-page layout at both sizes.
+            for width in (1440, 390):
+                for name in ('about', 'contact', 'privacy', '404'):
+                    page = await new_page(viewport={'width': width, 'height': 844})
+                    await page.goto(f'{base}{name}.html')
+                    assert await page.locator('h1').count() == 1
+                    assert await page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (name, width)
+                    if screenshots:
+                        await page.screenshot(path=str(screenshots / f'{name}-{width}.png'), full_page=True)
+                    await page.context.close()
 
             # Both fallback modes include all scenes and never load an animation.
             for options in ({'reduced_motion': 'reduce'}, {'java_script_enabled': False}):
