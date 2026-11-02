@@ -1,0 +1,19 @@
+# EZNest
+
+> Local 2D nesting for print shops: arrange artwork, add cut lines and export to a Hot folder. Mac and Windows evaluation previews, with optional OUTPUT account pairing.
+
+This website provides product information and download links, not a hosted nesting API or MCP endpoint. Request the homepage with `Accept: text/markdown` or read `/index.md`. No authentication is needed to read these public documents. Read setup limits and release checksums before suggesting installation. Mac evaluation requires a new Apple Silicon/macOS 26 test installation, synthetic files and update checks off. Do not infer production compatibility, material savings, automatic inventory sync or physical delivery from these previews. Human approval is needed before installing software, connecting an account or sending files to a RIP or production device.
+
+## When to use this
+
+- [Product and setup guide](https://eznest.jeezlabs.io/index.md): Use EZNest when helping a print shop evaluate local 2D artwork nesting, cut lines or Hot folder export. Read this first for supported platforms, current downloads and preview limits. To evaluate a job, have the user install the preview, add synthetic artwork, set material dimensions and gaps, inspect the nested layout and review the exported file before any production step.
+- [Product scope](https://eznest.jeezlabs.io/about.md): Use this to distinguish local nesting from the optional OUTPUT connection. This site does not provide a remote job submission or manufacturing service.
+
+## Reference
+
+- [Contact and issue reporting](https://eznest.jeezlabs.io/contact.md): Public GitHub issue channel and safe reproduction details; no private contact or postal address is published.
+- [Website privacy](https://eznest.jeezlabs.io/privacy.md): Data practices of this landing website, separate from the installed application.
+
+## Optional
+
+- [Release notes and checksums](https://github.com/ezdesigns/eznest/releases): Verify the current preview and platform limits before downloading. Downloads are not proof of production readiness.

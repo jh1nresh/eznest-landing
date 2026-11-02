@@ -10,6 +10,8 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+from markdown import Markdown
+from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'dist'
@@ -26,6 +28,10 @@ def main():
     files = {
         'layout/index.html': 'index.html',
         'layout/privacy.html': 'privacy.html',
+        'layout/about.html': 'about.html',
+        'layout/contact.html': 'contact.html',
+        'layout/404.html': '404.html',
+        'layout/llms.txt': 'llms.txt',
         'layout/layout.css': 'layout.css',
         'layout/site.js': 'site.js',
         'layout/LICENSE-colorfigures.txt': 'LICENSE-colorfigures.txt',
@@ -47,8 +53,26 @@ def main():
             out.write_text(text)
         else:
             shutil.copyfile(ROOT / source, out)
-    (DEST / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')
-    print(f'Built {len(files) + 1} static files in {DEST}')
+    shutil.copyfile(ROOT / 'prototype/stills/hero-nest-d.webp', DEST / 'social-preview.webp')
+    for name in ('index', 'about', 'contact', 'privacy', '404'):
+        parser = Markdown()
+        parser.feed((DEST / f'{name}.html').read_text())
+        text = parser.render()
+        if name == 'index':
+            text = '# EZNest — Nesting for print shops\n\n' + text.replace('# ', '## ', 1)
+        (DEST / f'{name}.md').write_text(text)
+    (DEST / 'robots.txt').write_text(
+        'User-agent: *\nDisallow: /prototype/\n\nSitemap: https://eznest.jeezlabs.io/sitemap.xml\n')
+    # This date records the content revision, not the date of each build.
+    ET.register_namespace('', 'http://www.sitemaps.org/schemas/sitemap/0.9')
+    ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+    sitemap = ET.Element(ns + 'urlset')
+    for path in ('/', '/about', '/contact', '/privacy'):
+        entry = ET.SubElement(sitemap, ns + 'url')
+        ET.SubElement(entry, ns + 'loc').text = 'https://eznest.jeezlabs.io' + path
+        ET.SubElement(entry, ns + 'lastmod').text = '2026-11-02'
+    ET.ElementTree(sitemap).write(DEST / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
+    print(f'Built site and agent documents in {DEST}')
 
 
 if __name__ == '__main__':
