@@ -25,23 +25,20 @@ h3{font-size:var(--fs-h3);font-weight:var(--fw-h3);letter-spacing:var(--ls-h3)}
 .nav details{display:none}
 .ez-btn{white-space:nowrap}
 
-/* Direct platform downloads share the hero's center line, above the image. */
+/* One hero surface holds the live demo and centered platform downloads. */
 .hero{padding:48px 0 56px;text-align:center}
-.hero-intro,.hero-visual{min-width:0}
+.hero-download-panel{min-width:0}
 .two>*,.output .box>*,.connect-layout>*{min-width:0}
 .hero h1{font-size:clamp(44px,4.7vw,64px);font-weight:var(--fw-display);line-height:1.02;letter-spacing:-.06em}
 .hero h1 span{color:var(--output-blue)}
-.hero-intro>.small{margin:16px auto 0;max-width:36em}
+.hero-download-panel>.small{margin:16px auto 0;max-width:36em}
 .hero-downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:520px;margin:24px auto 0}
 .hero-downloads .ez-btn{width:100%;padding-inline:12px}
 .hero-downloads .small{margin:8px 0 0;font-size:12px;line-height:1.6}
-.hero-visual{max-width:680px;margin:24px auto 0}
-.frame{background:var(--output-wash);border-radius:var(--r-card);overflow:hidden}
-.frame img{width:100%;border-radius:var(--r-card)}
 .cap{font-size:var(--fs-caption);line-height:1.6;color:var(--output-muted);margin:12px 0 0}
 /* Keep the demo within a readable stage instead of stretching edge to edge. */
 .nest{background:var(--output-wash)}
-.nest .head{margin:0 auto 32px;max-width:820px}
+.hero-demo{max-width:880px;margin:28px auto 0;padding:24px clamp(12px,2vw,20px) 20px;border-radius:var(--r-card)}
 .nest .live,.nest .stills{max-width:880px;margin:0 auto}
 .nest-caption{max-width:700px;margin:16px auto 0;text-align:center}
 .live{background:var(--output-wash);overflow:hidden}
@@ -109,7 +106,6 @@ details.q p{margin:0 0 20px;color:var(--output-muted);max-width:var(--w-measure)
   .two,.output .box,.connect-layout{grid-template-columns:1fr;gap:28px}
   .hero h1{font-size:clamp(40px,7.8vw,56px)}
   .lead{font-size:16px}
-  .nest .head{margin-bottom:24px}
   .live iframe{height:540px}
   #faq{padding-top:0}
   .foot{grid-template-columns:1fr;padding:20px var(--pad-x) 28px}
