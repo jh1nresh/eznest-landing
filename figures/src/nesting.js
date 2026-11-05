@@ -4,7 +4,7 @@
 const ezD = /*PARTS_JSON*/;
 const ezQ = new URLSearchParams(location.search);
 const ezRM = ezQ.get('rm') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (ezQ.get('embed') === '1') document.documentElement.classList.add('embed');
+if (ezQ.get('embed') === '1') document.documentElement.classList.add('embed', 'nesting-embed');
 PALS.output = { l:'#006cf5', m:'#0054c2', d:'#003b8a' };          // tokens: blue / blue-hover / blue-shadow
 const EZP = { out:PALS.output, sheet:{ l:'#ffffff', m:'#f7f7f2', d:'#dce1dd' },
   parts:[ PALS.output, matOf('#c19753'), matOf('#91aaa0'), matOf('#5c6870') ] };   // blue, ochre, sage, slate (live site colours)

@@ -99,6 +99,17 @@ async def check_browser(base, channel, screenshots):
                     await element.scroll_into_view_if_needed()
                     frame = await (await element.element_handle()).content_frame()
                     await frame.wait_for_selector('#fig')
+                    if await element.evaluate('e => Boolean(e.closest("#nesting"))'):
+                        assert await frame.evaluate('''() => [document.documentElement, document.body]
+                          .every(e => getComputedStyle(e).backgroundColor === 'rgba(0, 0, 0, 0)')'''), 'Opaque hero animation background'
+                    if 'output-handoff' in await element.get_attribute('data-src'):
+                        await frame.evaluate('seek(8.8)')
+                        assert await frame.evaluate('''() => {
+                            const label = [...document.querySelectorAll('.tag')]
+                              .find(e => e.textContent.includes('MADE NEARBY')).querySelector('rect');
+                            const r = label.getBoundingClientRect();
+                            return r.left >= 0 && r.right <= innerWidth;
+                        }'''), f'Clipped OUTPUT label at {width}'
                     await page.wait_for_timeout(250)
                     assert await element.evaluate('f => f.closest(".live").nextElementSibling.hidden'), 'Duplicate stills beside animation'
                     assert await element.evaluate('''f => {
@@ -115,6 +126,8 @@ async def check_browser(base, channel, screenshots):
                     await page.locator('.nav summary').click()
                     await page.locator('.nav details a[href="#faq"]').click()
                     assert not await page.locator('.nav details').evaluate('(e)=>e.open')
+                await page.locator('#setup > summary').click()
+                assert await page.locator('#setup').evaluate('(e)=>e.open')
                 await page.locator('.q summary').first.click()
                 assert await page.locator('.q').first.evaluate('(e)=>e.open')
                 if screenshots and width in (1440, 390):
@@ -143,6 +156,8 @@ async def check_browser(base, channel, screenshots):
                 assert await page.locator('.stills:visible').count() == 2
                 assert await page.locator('iframe[src]').count() == 0
                 assert await page.locator('#nesting .stills figure').count() == 5
+                await page.locator('#setup > summary').click()
+                assert await page.locator('#setup').evaluate('(e)=>e.open')
                 await page.locator('.q summary').first.click()
                 assert await page.locator('.q').first.get_attribute('open') is not None
                 await page.context.close()

@@ -42,7 +42,8 @@ def main():
         'prototype/output-handoff.html': 'prototype/output-handoff.html',
     }
     files.update({str(p.relative_to(ROOT)): str(p.relative_to(ROOT))
-                  for p in (ROOT / 'prototype/stills').glob('*.webp')})
+                  for p in (ROOT / 'prototype/stills').iterdir()
+                  if p.suffix in ('.webp', '.svg')})
     for source, target in files.items():
         out = DEST / target
         out.parent.mkdir(parents=True, exist_ok=True)
