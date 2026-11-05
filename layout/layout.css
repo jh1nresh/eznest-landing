@@ -1,11 +1,12 @@
 /* EZNest landing: shared OUTPUT type, colour and controls. */
 *{box-sizing:border-box}
+:root{--w-content:1040px}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--output-paper);color:var(--output-ink);font:var(--fs-body)/var(--lh-body) var(--font-sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img{max-width:100%;height:auto;display:block}
 .wrap{max-width:var(--w-content);margin:0 auto;padding:0 var(--pad-x)}
-section{padding:72px 0}
+section{padding:64px 0}
 h1,h2,h3{margin:0}
 h2{font-size:clamp(28px,2.8vw,36px);font-weight:650;letter-spacing:-.045em;line-height:1.15;max-width:20em;text-wrap:balance}
 h3{font-size:var(--fs-h3);font-weight:var(--fw-h3);letter-spacing:var(--ls-h3)}
@@ -15,7 +16,7 @@ h3{font-size:var(--fs-h3);font-weight:var(--fw-h3);letter-spacing:var(--ls-h3)}
 
 /* Header and page content share the same left and right edges. */
 .nav{background:var(--output-paper);border-bottom:1px solid var(--output-line);position:relative}
-.nav .in{max-width:var(--w-content);min-height:76px;margin:auto;padding:0 var(--pad-x);display:flex;align-items:center;gap:28px}
+.nav .in{max-width:var(--w-content);min-height:72px;margin:auto;padding:0 var(--pad-x);display:flex;align-items:center;gap:28px}
 .brand{font-weight:800;letter-spacing:-1px;font-size:25px;text-decoration:none;display:flex;flex-direction:column;line-height:1.05;min-width:0}
 .brand small{font-weight:500;letter-spacing:.14em;font-size:9px;color:var(--output-muted);margin-top:5px}
 .nav ul{display:flex;align-items:center;gap:26px;list-style:none;margin:0 0 0 auto;padding:0;font-size:13px;color:var(--output-muted)}
@@ -26,19 +27,19 @@ h3{font-size:var(--fs-h3);font-weight:var(--fw-h3);letter-spacing:var(--ls-h3)}
 .ez-btn{white-space:nowrap}
 
 /* One hero surface holds the live demo and centered platform downloads. */
-.hero{padding:48px 0 56px;text-align:center}
+.hero{padding:44px 0 48px;text-align:center}
 .hero-download-panel{min-width:0}
-.two>*,.output .box>*,.connect-layout>*{min-width:0}
+.two>*,.output .box>*{min-width:0}
 .hero h1{font-size:clamp(44px,4.7vw,64px);font-weight:var(--fw-display);line-height:1.02;letter-spacing:-.06em}
 .hero h1 span{color:var(--output-blue)}
 .hero-download-panel>.small{margin:16px auto 0;max-width:36em}
-.hero-downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:520px;margin:24px auto 0}
-.hero-downloads .ez-btn{width:100%;padding-inline:12px}
+.hero-downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:480px;margin:20px auto 0}
+.hero-downloads .ez-btn{width:100%;min-height:48px;padding-inline:12px}
 .hero-downloads .small{margin:8px 0 0;font-size:12px;line-height:1.6}
 .cap{font-size:var(--fs-caption);line-height:1.6;color:var(--output-muted);margin:12px 0 0}
 /* Keep the demo within a readable stage instead of stretching edge to edge. */
-.nest{background:var(--output-wash)}
-.hero-demo{max-width:880px;margin:28px auto 0;padding:24px clamp(12px,2vw,20px) 20px;border-radius:var(--r-card)}
+.nest,.nest .live{background:transparent}
+.hero-demo{max-width:680px;margin:24px auto 0;padding:0 clamp(12px,2vw,20px) 8px}
 .nest .live,.nest .stills{max-width:880px;margin:0 auto}
 .nest-caption{max-width:700px;margin:16px auto 0;text-align:center}
 .live{background:var(--output-wash);overflow:hidden}
@@ -53,17 +54,15 @@ dl.set div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;bo
 dl.set dt{font-weight:650}
 dl.set dd{margin:0;color:var(--output-muted);text-align:right}
 
-/* Installation detail stays available after the visual demonstration. */
-#setup{background:var(--output-blue-wash)}
-.connect-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:0 64px;align-items:start}
-.download-options{min-width:0}
-.download-options details.q{border-top:0}
-
 /* OUTPUT remains a secondary, separate connection. */
-.output{margin:0 auto}
-.output .box{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
-.sandbox-note{font-size:13px;line-height:1.65;color:var(--output-muted);border-left:2px solid var(--fig-ochre-l);padding-left:14px;margin:22px 0 0;max-width:36em}
+#output{padding:40px 0 48px}
+.output{max-width:880px;margin:0 auto}
+.output h2{font-size:clamp(24px,2.5vw,28px)}
+.output .box{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.sandbox-note{font-size:13px;line-height:1.65;color:var(--output-muted);margin:16px 0 0;max-width:36em}
 #faq{padding-top:16px}
+#faq .wrap{max-width:960px}
+details.more{border-top:1px solid var(--output-line);padding-top:12px}
 details.more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:650;list-style:none}
 details.more>summary::-webkit-details-marker{display:none}
 details.more>summary:after{content:"+"}
@@ -90,7 +89,7 @@ details.q p{margin:0 0 20px;color:var(--output-muted);max-width:var(--w-measure)
 .foot .credit{grid-column:1/-1;border-top:1px solid var(--output-line);padding-top:16px}
 
 @media (max-width:1120px){
-  .two,.connect-layout{gap:0 40px}
+  .two{gap:0 40px}
   .output .box{gap:32px}
   .nav ul{gap:20px}
 }
@@ -103,7 +102,7 @@ details.q p{margin:0 0 20px;color:var(--output-muted);max-width:var(--w-measure)
   .nav summary::-webkit-details-marker{display:none}
   .nav details ul{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;right:0;top:48px;background:#fff;border:1px solid var(--output-line);border-radius:var(--r-card);padding:8px 18px;box-shadow:var(--shadow-popover);z-index:5;width:220px}
   .hero{padding:40px 0}
-  .two,.output .box,.connect-layout{grid-template-columns:1fr;gap:28px}
+  .two,.output .box{grid-template-columns:1fr;gap:28px}
   .hero h1{font-size:clamp(40px,7.8vw,56px)}
   .lead{font-size:16px}
   .live iframe{height:540px}

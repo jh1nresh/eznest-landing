@@ -68,7 +68,7 @@ function ezScene3(st){ const t = st.t; let s = board(ezBoard[0], ezBoard[1], ezB
   tg2([(YM[0]+YM[2])/2, YM[1] + 3, ezBH + 22], -10, -36, 'YOUR SHOP', sc === 1);
   if (sc >= 2) tg2([(HB[0]+HB[2])/2, HB[1], ezBH + 19], -4, -42, 'OUTPUT', true);
   if (sc >= 2) tg2([(NM[0]+NM[2])/2, NM[1] + 3, ezBH + 22], 12, -38, t >= EZ_T.open0 ? 'OPEN MACHINE' : 'NEARBY SHOP', sc === 2 && t >= EZ_T.open0);
-  if (sc === 3 && t > EZ_T.sheet0 + .5) tg2([NM[2] + 12, (NM[1]+NM[3])/2, ezBH + 1], 20, 38, 'MADE NEARBY', true);
+  if (sc === 3 && t > EZ_T.sheet0 + .5) tg2([NM[2] + 12, (NM[1]+NM[3])/2, ezBH + 1], -12, 38, 'MADE NEARBY', true);
   if (sc === 0) tg2([(NM[0]+NM[2])/2, NM[1] + 3, ezBH + 22], 12, -38, 'NEARBY SHOP', false);
   s += tg.join('');
   return s.split(SHADOW).join(EZ_SHADOW).split(INK).join(EZ_INK).split('ui-monospace,Menlo,monospace').join('OUTPUT Shop,Arial,sans-serif'); }

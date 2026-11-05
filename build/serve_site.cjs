@@ -9,7 +9,7 @@ const home = require('../api/index');
 const missing = require('../api/not-found');
 const types = { '.html': 'text/html', '.md': 'text/markdown', '.txt': 'text/plain',
   '.xml': 'application/xml', '.css': 'text/css', '.js': 'text/javascript',
-  '.webp': 'image/webp', '.ttf': 'font/ttf' };
+  '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ttf': 'font/ttf' };
 
 function staticFile(path, req, res) {
   const file = resolve(root, '.' + path);

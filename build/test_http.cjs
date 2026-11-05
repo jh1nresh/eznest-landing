@@ -96,7 +96,7 @@ test('all trust pages, Markdown documents, machine files and assets are reachabl
   }
   for (const [path, type] of [['/index.md', 'text/markdown'], ['/llms.txt', 'text/plain'],
     ['/sitemap.xml', 'application/xml'], ['/robots.txt', 'text/plain'],
-    ['/social-preview.webp', 'image/webp'], ['/layout.css', 'text/css'], ['/site.js', 'text/javascript']]) {
+    ['/social-preview.webp', 'image/webp'], ['/prototype/stills/nesting-1-parts.svg', 'image/svg+xml'], ['/layout.css', 'text/css'], ['/site.js', 'text/javascript']]) {
     const response = await fetch(base + path);
     assert.equal(response.status, 200, path);
     assert.ok(response.headers.get('content-type').startsWith(type), path);

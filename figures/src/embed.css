@@ -37,6 +37,9 @@ html body #ezcap{margin-top:0;order:2;align-self:center}
 /* embed mode: the landing page supplies heading, copy, credit footer */
 html.embed header,html.embed .controls{display:none}
 html.embed body{padding:10px 12px 8px}
+/* The hero scene shares the landing canvas; other figures keep their own shell. */
+html.nesting-embed,html.nesting-embed body{background:transparent!important}
+html.nesting-embed body{--paper:#fff}
 html.embed .made-with{margin-top:2px}
 html.embed .stage,html.embed #fig,html.embed #ezcap{max-width:820px}
 html.embed .made-with{max-width:820px}
