@@ -39,13 +39,17 @@
   <details><summary>Menu</summary><ul><li><a class="l" href="#nesting">How it works</a></li><li><a class="l" href="#faq">Details</a></li><li><a class="l nav-start" href="#download">Download <span aria-hidden="true">↓</span></a></li></ul></details>
 </div></header>
 <main id="top" tabindex="-1">
-<section class="hero"><div class="wrap grid">
-  <div>
+<section id="download" class="hero"><div class="wrap">
+  <div class="hero-intro">
     <h1>Prepare artwork<br><span>for cutting.</span></h1>
-    <div class="cta"><a class="ez-btn" href="#download">Download preview</a></div>
-    <p class="small">Mac &amp; Windows · No account needed</p>
+    <p class="small">No account needed · Synthetic files only · Not for production.</p>
+    <div class="hero-downloads">
+      <div><a class="ez-btn" href="https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.8/eznest-setup.exe">Download Windows</a><p class="small">Windows x64 · Unsigned</p></div>
+      <div><a class="ez-btn" href="https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.8/eznest-shop-arm64-1.0.0-rc.8.pkg">Download Mac</a><p class="small">Apple Silicon · macOS 26<br>New test installs only<br>Background service · Keep updates off</p></div>
+    </div>
+    <a class="text-link" href="#setup">Preview setup &amp; limits <span aria-hidden="true">↓</span></a>
   </div>
-  <div><div class="frame"><picture><source media="(max-width:520px)" srcset="../prototype/stills/hero-nest-m.webp"><img src="../prototype/stills/hero-nest-d.webp" width="1230" height="752" fetchpriority="high" alt="Isometric drawing of synthetic shapes nested on a roll of material, next to a monitor and a Hot folder box."></picture></div>
+  <div class="hero-visual"><div class="frame"><picture><source media="(max-width:520px)" srcset="../prototype/stills/hero-nest-m.webp"><img src="../prototype/stills/hero-nest-d.webp" width="1230" height="752" fetchpriority="high" alt="Isometric drawing of synthetic shapes nested on a roll of material, next to a monitor and a Hot folder box."></picture></div>
     <p class="cap">Synthetic illustration, not a measurement.</p></div>
 </div></section>
 
@@ -62,13 +66,9 @@
 
 </div></section>
 
-<section id="download"><div class="wrap connect-layout">
-  <div class="connect-intro"><h2>Download preview.</h2>
-    <p class="small">rc.8 · Synthetic files only.<br>Not for production work.</p>
-  </div>
+<section id="setup"><div class="wrap connect-layout">
+  <div class="connect-intro"><h2>Setup &amp; limits.</h2></div>
   <div class="download-options">
-    <div class="download-option"><p class="small">Windows x64 · Unsigned</p><a class="ez-btn" href="https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.8/eznest-setup.exe">Download for Windows</a></div>
-    <div class="download-option"><p class="small">Apple Silicon · macOS 26<br>Test installs only · Background service · Keep updates off</p><a class="ez-btn ez-btn--secondary" href="https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.8/eznest-shop-arm64-1.0.0-rc.8.pkg">Download for Mac</a></div>
     <details class="q"><summary>Installation and preview limits</summary>
       <p>Run the installer with administrator permission. Python and Git are not needed. The Mac installer is signed and notarized. On Mac, use a separate test computer with no existing EZNest installation, then open EZNest from Applications. Intel Macs and earlier macOS versions are not supported.</p>
       <p>The Mac background service keeps running when you close the window or quit the app. Update checks are off by default; keep them off on Mac. Upgrades, rollback, reboot/logout behavior and normal uninstallation have not been verified. Windows upgrades are manual.</p>
