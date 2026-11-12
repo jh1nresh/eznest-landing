@@ -1,6 +1,6 @@
 # EZNest landing
 
-**Release target: Windows x64 and macOS 26 Apple Silicon public previews 1.0.0-rc.8.**
+**Release target: Windows x64 and macOS 26 Apple Silicon public previews 1.0.0-rc.9.**
 
 The design package now builds into a working static website. It preserves the
 OUTPUT visual style and Colorfigures illustrations, with responsive navigation,
@@ -8,9 +8,11 @@ FAQ and privacy information. The landing links to the Windows and Mac installers
 and the optional OUTPUT account → shop → host pairing flow. No signup data is collected
 by this static site. Source changes alone do not confirm release or deployment.
 
-The rc.8 Mac shop client opens its own native desktop window from Applications.
+The rc.9 Mac shop client opens its own native desktop window from Applications.
 It retains the existing shared background service; quitting the app does not
-stop that service. Windows behavior is unchanged.
+stop that service. Windows rc.9 adds automatic startup after sign-in for new local installs
+and verifies retained shop identity, browser membership, stock and saved uploads
+through installer updates. Windows remains an unsigned manual-install testing preview.
 
 The Sign in links use the existing OUTPUT workspace and its account. The planned
 Connected tools deep-link is deferred until the OUTPUT integration is deployed;
@@ -116,12 +118,12 @@ Format references: [content negotiation](https://acceptmarkdown.com/guides/accep
 
 ## Release boundaries
 
-- Download target: [Windows x64 preview 1.0.0-rc.8](https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.8/eznest-setup.exe).
-  [Release notes and checksums](https://github.com/ezdesigns/eznest/releases/tag/v1.0.0-rc.8)
+- Download target: [Windows x64 preview 1.0.0-rc.9](https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.9/eznest-setup.exe).
+  [Release notes and checksums](https://github.com/ezdesigns/eznest/releases/tag/v1.0.0-rc.9)
   must be publicly accessible before deploying this landing change.
 - Windows is unsigned and uses manual upgrades. The Mac package must be Developer ID signed, notarized and accepted at its exact final checksum before publication.
 - Mac preview is limited to new Apple Silicon/macOS 26 test installations, loopback access and synthetic files, with updates kept off. Reboot/logout, broader upgrades, rollback, interruption recovery, native updater handoff and normal uninstall remain unverified. The persistent system service is disclosed. The owner approved this reduced preview contract on 2026-10-30; no production-shop readiness is implied.
-- Mac asset: `eznest-shop-arm64-1.0.0-rc.8.pkg` in the same release. Do not deploy a link until that exact reviewed asset is publicly downloadable.
+- Mac asset: `eznest-shop-arm64-1.0.0-rc.9.pkg` in the same release. Do not deploy a link until that exact reviewed asset is publicly downloadable.
 - [Optional OUTPUT pairing](https://output.jeezlabs.io/outpost/ez-nest) binds the account,
   shop and host. Pair on the host computer; activity and capacity sharing remain separate
   opt-ins. Account pairing does not imply job handoff or automatic inventory sync.

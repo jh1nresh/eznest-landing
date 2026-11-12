@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "python3 build/build_site.py",
   "outputDirectory": "dist",
-  "git": { "deploymentEnabled": { "codex/agent-readiness": false } },
+  "git": { "deploymentEnabled": { "codex/agent-readiness": false, "codex/release-rc9-downloads": false } },
   "functions": {
     "api/*.js": { "includeFiles": "dist/*.{html,md}" }
   },
