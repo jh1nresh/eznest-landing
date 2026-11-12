@@ -71,7 +71,7 @@ def main():
     for path in ('/', '/about', '/contact', '/privacy'):
         entry = ET.SubElement(sitemap, ns + 'url')
         ET.SubElement(entry, ns + 'loc').text = 'https://eznest.jeezlabs.io' + path
-        ET.SubElement(entry, ns + 'lastmod').text = '2026-11-02'
+        ET.SubElement(entry, ns + 'lastmod').text = '2026-11-12'
     ET.ElementTree(sitemap).write(DEST / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
     print(f'Built site and agent documents in {DEST}')
 
