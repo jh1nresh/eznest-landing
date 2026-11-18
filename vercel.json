@@ -2,47 +2,16 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "python3 build/build_site.py",
   "outputDirectory": "dist",
-  "git": {
-    "deploymentEnabled": {
-      "codex/agent-readiness": false,
-      "codex/release-rc9-downloads": false,
-      "codex/release-rc10-downloads": false
-    }
-  },
+  "git": { "deploymentEnabled": { "codex/agent-readiness": false, "codex/release-rc9-downloads": false, "codex/release-rc10-downloads": false } },
   "functions": {
-    "api/*.js": {
-      "includeFiles": "dist/*.{html,md}"
-    }
+    "api/*.js": { "includeFiles": "dist/*.{html,md}" }
   },
   "routes": [
-    {
-      "src": "/(.*)\\.md",
-      "headers": {
-        "Content-Type": "text/markdown; charset=utf-8"
-      },
-      "continue": true
-    },
-    {
-      "src": "/(?:index\\.html)?",
-      "dest": "/api/index"
-    },
-    {
-      "src": "/(about|contact|privacy)/",
-      "status": 308,
-      "headers": {
-        "Location": "/$1"
-      }
-    },
-    {
-      "src": "/(about|contact|privacy)",
-      "dest": "/$1.html"
-    },
-    {
-      "handle": "filesystem"
-    },
-    {
-      "src": "/.*",
-      "dest": "/api/not-found"
-    }
+    { "src": "/(.*)\\.md", "headers": { "Content-Type": "text/markdown; charset=utf-8" }, "continue": true },
+    { "src": "/(?:index\\.html)?", "dest": "/api/index" },
+    { "src": "/(about|contact|privacy)/", "status": 308, "headers": { "Location": "/$1" } },
+    { "src": "/(about|contact|privacy)", "dest": "/$1.html" },
+    { "handle": "filesystem" },
+    { "src": "/.*", "dest": "/api/not-found" }
   ]
 }
