@@ -18,7 +18,12 @@ DEST = ROOT / 'dist'
 
 
 def main():
-    product = json.loads((ROOT / 'site.json').read_text())['productName']
+    settings = json.loads((ROOT / 'site.json').read_text())
+    product = settings['productName']
+    versions = settings['downloads']
+    import re
+    if set(versions) != {'windows', 'mac'} or any(not isinstance(v, str) or not re.fullmatch(r'\d+\.\d+\.\d+(?:-(?:rc|beta|alpha)\.\d+)?', v) for v in versions.values()):
+        raise ValueError('Pin a valid published version for each platform')
     if not isinstance(product, str) or not product.strip():
         raise ValueError('productName must be a non-empty string')
     # Restrict this build-time label because it is also used inside figure scripts.
@@ -49,6 +54,7 @@ def main():
         out.parent.mkdir(parents=True, exist_ok=True)
         if source.endswith('.html'):
             text = (ROOT / source).read_text().replace('EZNest', html.escape(product))
+            text = text.replace('{{WINDOWS_VERSION}}', versions['windows']).replace('{{MAC_VERSION}}', versions['mac'])
             if source.startswith('layout/'):
                 text = text.replace('../tokens/', 'tokens/').replace('../prototype/', 'prototype/')
             out.write_text(text)
@@ -71,7 +77,7 @@ def main():
     for path in ('/', '/about', '/contact', '/privacy'):
         entry = ET.SubElement(sitemap, ns + 'url')
         ET.SubElement(entry, ns + 'loc').text = 'https://eznest.jeezlabs.io' + path
-        ET.SubElement(entry, ns + 'lastmod').text = '2026-11-18'
+        ET.SubElement(entry, ns + 'lastmod').text = '2026-12-09'
     ET.ElementTree(sitemap).write(DEST / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
     print(f'Built site and agent documents in {DEST}')
 

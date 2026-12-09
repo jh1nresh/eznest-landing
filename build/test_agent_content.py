@@ -26,6 +26,15 @@ class Content(HTMLParser):
 
 
 class AgentContent(unittest.TestCase):
+    def test_release_links_match_the_pinned_platforms(self):
+        versions = json.loads((DIST.parent / 'site.json').read_text())['downloads']
+        page = (DIST / 'index.html').read_text()
+        for platform, asset in [('windows', 'eznest-setup.exe'), ('mac', f"eznest-shop-arm64-{versions['mac']}.pkg")]:
+            self.assertIn(f"https://github.com/ezdesigns/eznest/releases/download/v{versions[platform]}/{asset}", page)
+        self.assertNotIn('{{WINDOWS_VERSION}}', page)
+        self.assertNotIn('{{MAC_VERSION}}', page)
+        self.assertIn('https://output.jeezlabs.io/waitlist', page)
+
     def test_home_metadata_and_schema(self):
         text = (DIST / 'index.html').read_text()
         content = Content(text)
@@ -69,7 +78,7 @@ class AgentContent(unittest.TestCase):
         markdown = (DIST / 'index.md').read_text()
         for setting in ('Hot folder: The folder your RIP watches',
                         'Material width: The width of your roll',
-                        'Minimum gap: Space between cut outlines',
+                        'Minimum gap: Space between pieces, including their existing bleed',
                         'Cut line colour: Name used for the cut path',
                         'Units: Millimetres or inches'):
             self.assertIn('- ' + setting + '\n', markdown)
