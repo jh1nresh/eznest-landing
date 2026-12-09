@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EZNest — Nesting for print shops on Mac and Windows</title>
-<meta name="description" content="Download an Ez Nest preview for Mac or Windows. Nest locally, with an optional connection to your OUTPUT account.">
+<meta name="description" content="Free nesting for print shops. Arrange artwork, save material, and export a print PDF. Windows public beta; Mac evaluation preview.">
 <!-- Product preview based on the 2026-10-27 design package. Synthetic imagery only.
      Animations built with Colorfigures, https://april-zhu.com/colorfigures. MIT licence, see LICENSE-colorfigures.txt. -->
 <meta name="keywords" content="nesting for print shops, cut lines, Hot folder">
@@ -20,7 +20,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://eznest.jeezlabs.io/#software",
   "name": "EZNest",
-  "description": "Local 2D nesting for print shops: nest artwork, add cut lines and export to a Hot folder. Experimental Mac and Windows previews; production compatibility needs shop validation.",
+  "description": "Free local 2D nesting for print shops: arrange artwork and export a print PDF while keeping existing bleed and cut lines. Windows public beta and Mac evaluation preview; validate each shop’s RIP and cutter.",
   "url": "https://eznest.jeezlabs.io/",
   "applicationCategory": "DesignApplication",
   "operatingSystem": ["Windows x64", "macOS 26 on Apple Silicon"],
@@ -40,13 +40,13 @@
 </div></header>
 <main id="top" tabindex="-1">
 <section id="download" class="hero"><div class="wrap">
-    <h1>Prepare artwork<br><span>for cutting.</span></h1>
+    <h1>Waste less.<br><span>Make more.</span></h1>
   <div id="nesting" class="nest hero-demo" role="group" aria-label="EZNest demo and downloads">
     <div class="hero-download-panel">
-    <p class="small">No account needed · Synthetic files only · Not for production.</p>
+    <p class="small">Free for print shops · Windows public beta · No account needed.</p>
     <div class="hero-downloads">
-      <div><a class="ez-btn" href="https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.10/eznest-setup.exe">Download Windows</a><p class="small">Windows x64 · Unsigned<br>Manual install · Windows may warn</p></div>
-      <div><a class="ez-btn" href="https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.10/eznest-shop-arm64-1.0.0-rc.10.pkg">Download Mac</a><p class="small">Apple Silicon · macOS 26<br>New test installs only<br>Background service · Keep updates off</p></div>
+      <div><a class="ez-btn" href="https://github.com/ezdesigns/eznest/releases/download/v{{WINDOWS_VERSION}}/eznest-setup.exe">Download Windows</a><p class="small">Windows x64 · Unsigned<br>Manual install · Windows may warn</p></div>
+      <div><a class="ez-btn" href="https://github.com/ezdesigns/eznest/releases/download/v{{MAC_VERSION}}/eznest-shop-arm64-{{MAC_VERSION}}.pkg">Download Mac</a><p class="small">Apple Silicon · macOS 26<br>New test installs only<br>Background service · Keep updates off</p></div>
     </div>
     <a class="text-link" href="#setup">Questions &amp; setup <span aria-hidden="true">↓</span></a>
     </div>
@@ -62,9 +62,9 @@
 </div></section>
 
 <section id="output"><div class="wrap"><div class="output"><div class="box">
-  <div><h2>Optional: OUTPUT.</h2>
-    <p class="sandbox-note">Account pairing only. No job handoff or inventory sync. Payment pilot uses devnet test tokens.</p>
-    <a class="text-link" href="https://output.jeezlabs.io/outpost/ez-nest">Connect your shop <span aria-hidden="true">↗</span></a></div>
+  <div><h2>Take on more work.</h2>
+    <p class="sandbox-note">Need equipment or capacity you don’t have? OUTPUT is building a print-shop network. Keep the customer and let a partner handle production. Print Elsewhere is coming soon.</p>
+    <a class="text-link" href="https://output.jeezlabs.io/waitlist">Join the Print Elsewhere waitlist <span aria-hidden="true">↗</span></a></div>
   <div><div class="live" hidden style="border-radius:var(--r-card)"><iframe title="Animated drawing: a shop has a job it cannot make, OUTPUT looks for a nearby shop with an open machine, that shop makes it" data-src="../prototype/output-handoff.html?embed=1&autoplay=1" loading="lazy"></iframe></div>
     <div class="stills" aria-label="Animation steps as still scenes">
      <figure><img src="../prototype/stills/output-handoff-1-idle-d.webp" width="1470" height="989" alt="Scene 1: your shop, OUTPUT, and a nearby shop." loading="lazy"><figcaption>1. Your shop, a nearby shop, and OUTPUT in between.</figcaption></figure>
@@ -78,20 +78,23 @@
  <div>
     <details class="q"><summary>Installation and preview limits</summary>
       <p>Run the installer with administrator permission. Python and Git are not needed. The Mac installer is signed and notarized. On Mac, use a separate test computer with no existing EZNest installation, then open EZNest from Applications. Intel Macs and earlier macOS versions are not supported.</p>
-      <p>The Mac background service keeps running when you close the window or quit the app. Update checks are off by default; keep them off on Mac. Upgrades, rollback, reboot/logout behavior and normal uninstallation have not been verified. Windows upgrades are manual.</p>
+      <p>The Mac background service keeps running when you close the window or quit the app. Keep update checks off on this Mac evaluation build. Upgrades, rollback, reboot/logout behavior and normal uninstallation have not been verified. Windows upgrades are manual.</p>
       <p>Once running, you can also open <a href="http://127.0.0.1:8765/">EZNest on this computer</a>. Actual RIP, printing and cutting compatibility still needs shop validation.</p>
     </details>
-    <a class="text-link" href="https://github.com/ezdesigns/eznest/releases/tag/v1.0.0-rc.10">Release notes &amp; checksums <span aria-hidden="true">↗</span></a>
+    <a class="text-link" href="https://github.com/ezdesigns/eznest/releases/tag/v{{WINDOWS_VERSION}}">Release notes &amp; checksums <span aria-hidden="true">↗</span></a>
+  <details class="q"><summary>How do I start?</summary><p>Upload a PDF or PDF-compatible AI file, choose your material and quantity, then click Start nesting. Review the layout and save the print PDF. Check dimensions and cut lines in your RIP before printing.</p></details>
+  <details class="q"><summary>How do updates work?</summary><p>New Windows installs check for releases and show an update notice. The person running the shop host downloads the update and runs the installer after everyone finishes. Keep the same installation and data folder; don’t uninstall first. Designers refresh their browsers and keep their saved jobs and shop access. Existing update opt-outs stay off until enabled in Settings.</p><p>Windows previews currently use manual installation and may show an unknown-publisher warning. Publishing a tested release makes an update available; changing code alone never restarts your shop. If you already have rc.10 or earlier, install this version once to get the new notices.</p></details>
+  <details class="q"><summary>Can my designers share materials?</summary><p>Yes. Install on one Windows shop host, enable access on your trusted shop network, and invite designers to its browser address. Their jobs stay separate; materials and stock are shared. Installing separate hosts creates separate shops.</p></details>
   <details class="q"><summary>Do I need an account?</summary><p>No. EZNest works locally without an account. An OUTPUT account is only needed for the optional shop connection.</p></details>
   <details class="q"><summary>What is a Hot folder?</summary><p>A folder your RIP watches. EZNest exports the finished file there.</p></details>
-  <details class="q"><summary>Artwork and settings</summary><p>PDF and AI files need closed cut strokes and a closed outer boundary before import. Save AI files with “Create PDF Compatible File” enabled. Final settings and RIP compatibility still need shop validation.</p><dl class="set"><div><dt>Hot folder</dt><dd>The folder your RIP watches</dd></div><div><dt>Material width</dt><dd>The width of your roll</dd></div><div><dt>Minimum gap</dt><dd>Space between cut outlines</dd></div><div><dt>Cut line colour</dt><dd>Name used for the cut path</dd></div><div><dt>Units</dt><dd>Millimetres or inches</dd></div></dl></details>
+  <details class="q"><summary>Artwork and settings</summary><p>Start with print-ready artwork and identifiable vector cut lines. Ez Nest preserves existing bleed and original cut names/colors; it does not invent missing trim decisions. Save AI files with “Create PDF Compatible File” enabled. Final settings and RIP compatibility still need shop validation.</p><dl class="set"><div><dt>Hot folder</dt><dd>The folder your RIP watches</dd></div><div><dt>Material width</dt><dd>The width of your roll</dd></div><div><dt>Minimum gap</dt><dd>Space between pieces, including their existing bleed</dd></div><div><dt>Cut line colour</dt><dd>Name used for the cut path</dd></div><div><dt>Units</dt><dd>Millimetres or inches</dd></div></dl></details>
   <details class="q"><summary>How do I connect to OUTPUT?</summary><p><a href="https://output.jeezlabs.io/outpost/ez-nest">Sign in with OUTPUT</a>, choose your shop, and generate a one-time pairing code. On the computer running EZNest, choose Connect to OUTPUT and paste the code. Check that OUTPUT lists the computer under the correct shop.</p><p>Activity and capacity sharing are separate opt-ins and stay off by default. Pairing does not enable job handoff or automatic inventory sync.</p></details>
   <details class="q"><summary>Is the animation a measurement?</summary><p>No. It uses synthetic shapes, not real job data. A nested layout is not always better than a hand layout.</p></details>
  </div></details></div></section>
 
 </main>
 <footer class="foot">
-  <div><span data-product>EZNest</span> &middot; Preview rc.10</div>
+  <div><span data-product>EZNest</span> &middot; Windows beta {{WINDOWS_VERSION}} · Mac preview {{MAC_VERSION}}</div>
   <nav aria-label="Footer"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
   <details class="credit"><summary>Credits &amp; licences</summary><p>Animations built with <a href="https://april-zhu.com/colorfigures">Colorfigures</a>, april-zhu.com/colorfigures. MIT License. Copyright &copy; 2026 April Zhu (Colorfigures, iso-glow). Copyright &copy; 2026 Tolga Cohce (iso-figure). Full licence text: <a href="LICENSE-colorfigures.txt">LICENSE-colorfigures.txt</a>. Type: Archivo, <a href="../tokens/assets/OFL.txt">SIL Open Font License</a>.</p></details>
 </footer>
