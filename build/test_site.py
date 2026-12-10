@@ -139,7 +139,9 @@ async def check_browser(base, channel, screenshots):
                     await page.keyboard.press('Escape')
                     assert not await page.locator('.nav details').evaluate('(e)=>e.open')
                     await page.locator('.nav summary').click()
-                    await page.locator('.nav details a[href="#faq"]').click()
+                    await page.locator('.nav details a[href="about.html"]').click()
+                    await page.wait_for_url('**/about.html')
+                    await page.go_back()
                     assert not await page.locator('.nav details').evaluate('(e)=>e.open')
                 assert await page.locator('#setup').is_visible()
                 await page.locator('.q summary').first.click()
@@ -250,9 +252,9 @@ async def check_browser(base, channel, screenshots):
             assert 'Select and copy' in await page.locator('#copy-status').inner_text()
             await page.locator('.download-trigger').click()
             await page.get_by_role('button', name='Copy instructions for your AI').click()
-            assert 'Read the instructions' in await page.locator('#dialog-copy-status').inner_text()
+            assert 'Select and copy' in await page.locator('#dialog-copy-status').inner_text()
             assert await page.locator('#download-dialog').is_visible()
-            assert await page.locator('#download-dialog').get_by_role('link', name='Read the instructions').is_visible()
+            assert await page.get_by_role('textbox', name='Setup instructions').input_value() == (await page.locator('#setup-prompt').text_content()).strip()
             await page.context.close()
 
             # Continuous hero loops and the OUTPUT story both remain pausable.

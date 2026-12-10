@@ -53,7 +53,7 @@ def main():
                             errors.append('invalid sitemap namespace/root')
                     except ET.ParseError:
                         errors.append('invalid sitemap XML')
-                if path == '/llms.txt' and not text.startswith('# EZNest\n\n> '):
+                if path == '/llms.txt' and not text.startswith('# eznest\n\n> '):
                     errors.append('invalid llms.txt title/summary')
                 if path == '/robots.txt' and 'Sitemap: https://eznest.jeezlabs.io/sitemap.xml' not in text:
                     errors.append('missing Sitemap directive')

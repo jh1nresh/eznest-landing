@@ -50,7 +50,7 @@ h3{font-size:var(--text-body);font-weight:650;letter-spacing:-.02em}
 .platform .ez-btn{width:100%;margin-top:22px}
 .download-options>.text-link{margin-top:12px}
 .how{padding:0 0 72px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;list-style:none;padding:30px 0;margin:0;border-top:1px solid var(--output-line);border-bottom:1px solid var(--output-line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;list-style:none;padding:30px 0;margin:0;border-top:1px solid var(--output-line)}
 .steps li{display:flex;gap:14px;align-items:baseline}
 .step-number{font-size:12px;color:var(--output-blue-text);font-variant-numeric:tabular-nums}
 .steps h2{font-size:17px;line-height:1.4;letter-spacing:-.02em}
@@ -294,3 +294,22 @@ details.q a:hover{color:var(--output-blue)}
 .output-fallback figure{text-align:center;border:0;background:transparent}
 @media(max-width:799px){.output-heading{grid-template-columns:1fr;gap:22px}.output .box{gap:28px}.output .live iframe{height:960px}.output-fallback{grid-template-columns:1fr}}
 @media(max-width:420px){.output-benefits{grid-template-columns:1fr;gap:18px}}
+
+/* From saving material with eznest to making more with OUTPUT. */
+.nav a.feedback-bubble{padding:9px 15px;gap:9px;background:var(--output-blue-wash);border:1px solid #cddff5;border-radius:16px 16px 16px 4px}
+.feedback-bubble svg{width:20px;height:20px;flex-shrink:0}.nav a.feedback-bubble:hover{background:#e0edff}
+.family-note{margin:8px 0 0;font-size:12px;color:var(--output-muted)}.family-note a{text-decoration:none;color:var(--output-blue-text)}
+#output{padding:70px 0 60px}.output .box{gap:48px}
+.output .output-bridge{font-size:clamp(40px,5.7vw,68px);font-weight:750;line-height:1.05;text-align:center;letter-spacing:-.055em;color:#009c46;max-width:900px;margin:0 auto 36px}
+.output-bridge span{display:block;margin-top:14px;color:var(--output-ink);font-size:clamp(27px,3.6vw,43px);font-weight:550;letter-spacing:-.045em;line-height:1.15}
+.output-heading{display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
+.output-brand{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--output-blue)}
+.meet-label{font-size:14px;font-weight:550;color:var(--output-muted)}
+.output-wordmark{font-size:clamp(50px,6.8vw,80px);font-weight:800;letter-spacing:-.065em;line-height:1}
+.output-intro{max-width:46ch;margin:auto;font-size:18px}
+.output-benefits{max-width:650px;gap:52px;margin:28px auto 0;text-align:left}
+.output-benefits dd{max-width:31ch}.output-cta h3{font-size:23px;letter-spacing:-.035em;margin-bottom:20px}
+.output-cta .small{margin:15px auto 0;max-width:44ch;line-height:1.6}
+#faq{padding:150px 0 170px}.copy-fallback{width:100%;padding:14px;border:1px solid var(--output-line);border-radius:8px;font:13px/1.6 var(--font-mono);resize:vertical}
+@media(max-width:799px){#output{padding-top:56px}.output .box{gap:34px}.output .output-bridge{margin-bottom:24px}.output-benefits{gap:26px}.output-intro{font-size:16px}#faq{padding:96px 0 110px}}
+@media(max-width:420px){.output-benefits{gap:18px}.output-benefits dd{max-width:none}.output-cta h3{font-size:21px}}

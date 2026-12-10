@@ -88,7 +88,19 @@ for (const copySetup of document.querySelectorAll('[data-copy-setup]')) {
       status.textContent = 'Copied. Paste it into your AI assistant.';
     } catch {
       if (copySetup.closest('dialog')) {
-        status.textContent = 'Open Read the instructions, then select and copy them.';
+        status.textContent = 'Copy wasn’t available. Select and copy the instructions below.';
+        let fallback = copySetup.closest('dialog').querySelector('.copy-fallback');
+        if (!fallback) {
+          fallback = document.createElement('textarea');
+          fallback.className = 'copy-fallback';
+          fallback.readOnly = true;
+          fallback.rows = 6;
+          fallback.setAttribute('aria-label', 'Setup instructions');
+          status.after(fallback);
+        }
+        fallback.value = document.getElementById('setup-prompt').textContent.trim();
+        fallback.focus();
+        fallback.select();
       } else {
         document.querySelector('.prompt-details').open = true;
         status.textContent = 'Select and copy the prompt below.';

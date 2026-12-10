@@ -77,7 +77,7 @@ class AgentContent(unittest.TestCase):
         schema = json.loads(schema)
         self.assertEqual(schema['@context'], 'https://schema.org')
         self.assertEqual(schema['@type'], 'SoftwareApplication')
-        self.assertEqual(schema['name'], 'EZNest')
+        self.assertEqual(schema['name'], json.loads((ROOT / 'site.json').read_text())['productName'])
         self.assertEqual(schema['url'], ORIGIN + '/')
         self.assertTrue(schema['description'])
         for keyword in schema['keywords']:
@@ -113,7 +113,7 @@ class AgentContent(unittest.TestCase):
 
     def test_llms_format_and_local_targets(self):
         text = (DIST / 'llms.txt').read_text()
-        self.assertTrue(text.startswith('# EZNest\n\n> '))
+        self.assertTrue(text.startswith('# ' + json.loads((ROOT / 'site.json').read_text())['productName'] + '\n\n> '))
         self.assertEqual(len(re.findall(r'^# ', text, re.M)), 1)
         sections = re.split(r'^## ', text, flags=re.M)
         self.assertIn('When to use this\n', text)
