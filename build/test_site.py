@@ -228,6 +228,7 @@ async def check_browser(base, channel, screenshots):
             page = await new_page(permissions=['clipboard-read', 'clipboard-write'])
             await page.goto(base)
             expected_prompt = (await page.locator('#setup-prompt').text_content()).strip()
+            await page.locator('#ai-setup > summary').click()
             await page.get_by_role('button', name='Copy setup prompt').click()
             await page.wait_for_function("document.getElementById('copy-status').textContent.startsWith('Copied.')")
             assert await page.evaluate('navigator.clipboard.readText()') == expected_prompt
@@ -243,6 +244,7 @@ async def check_browser(base, channel, screenshots):
             page = await new_page()
             await page.add_init_script("Object.defineProperty(navigator, 'clipboard', {value: {writeText: async () => {throw new Error('denied')}}})")
             await page.goto(base)
+            await page.locator('#ai-setup > summary').click()
             await page.get_by_role('button', name='Copy setup prompt').click()
             await page.wait_for_function("document.querySelector('.prompt-details').open")
             assert 'Select and copy' in await page.locator('#copy-status').inner_text()
