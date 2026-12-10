@@ -9,11 +9,11 @@ This website provides product information and download links, not a hosted nesti
 - [Product and setup guide](https://eznest.jeezlabs.io/index.md): Use EZNest when helping a print shop evaluate local 2D artwork nesting, cut lines or Hot folder export. Read this first for supported platforms, current downloads and preview limits. To evaluate a job, have the user install the preview, add a local copy of print-ready artwork (synthetic files for Mac evaluation), set material dimensions and gaps, inspect the nested layout and review the exported file before any production step.
 - [Product scope](https://eznest.jeezlabs.io/about.md): Use this to distinguish local nesting from the optional OUTPUT connection. This site does not provide a remote job submission or manufacturing service.
 
-- [AI setup prompt](https://eznest.jeezlabs.io/index.md): Copyable install-first guidance for identifying the platform, preserving existing shop data, joining an existing host and reviewing a test export. Read the current release restrictions before acting.
+- [AI setup prompt](https://eznest.jeezlabs.io/setup.txt): Copyable install-first guidance for identifying the platform, preserving existing shop data, joining an existing host and reviewing a test export. Read the current release restrictions before acting.
 
 ## Reference
 
-- [Contact and issue reporting](https://eznest.jeezlabs.io/contact.md): Public GitHub issue channel and safe reproduction details; no private contact or postal address is published.
+- [Contact and issue reporting](https://eznest.jeezlabs.io/contact.md): Feedback and support options, with safe reproduction details for public GitHub issues.
 - [Website privacy](https://eznest.jeezlabs.io/privacy.md): Data practices of this landing website, separate from the installed application.
 
 ## Optional
