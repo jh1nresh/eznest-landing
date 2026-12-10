@@ -36,20 +36,60 @@ motion.addEventListener('change', syncMotion);
 syncMotion();
 
 const downloads = document.querySelector('.download-picker');
-if (downloads) {
+const downloadDialog = document.getElementById('download-dialog');
+if (downloads && downloadDialog && typeof downloadDialog.showModal === 'function') {
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'ez-btn download-trigger';
+  trigger.innerHTML = downloads.querySelector('summary').innerHTML;
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  downloads.before(trigger);
+  downloadDialog.querySelector('[data-download-body]').append(downloads.querySelector('.download-options'));
+  downloads.hidden = true;
+  let opener = trigger;
+  const openDownload = () => {
+    if (downloadDialog.open) return;
+    opener = document.activeElement;
+    downloadDialog.showModal();
+    document.documentElement.classList.add('modal-open');
+  };
+  trigger.addEventListener('click', openDownload);
   document.addEventListener('click', event => {
-    const anchor = event.target.closest('a');
-    if (anchor?.getAttribute('href') === '#download') {
-      downloads.open = true;
-      downloads.querySelector('summary').focus({ preventScroll: true });
-    } else if (!downloads.contains(event.target) || anchor) {
-      downloads.open = false;
+    if (event.target.closest('a')?.getAttribute('href') === '#download') {
+      event.preventDefault();
+      openDownload();
     }
   });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && downloads.open) {
-      downloads.open = false;
-      downloads.querySelector('summary').focus();
+  downloadDialog.querySelector('.dialog-close').addEventListener('click', () => downloadDialog.close());
+  downloadDialog.addEventListener('click', event => {
+    const anchor = event.target.closest('a');
+    if (anchor?.getAttribute('href')?.startsWith('#')) downloadDialog.close();
+    if (event.target === downloadDialog) {
+      const rect = downloadDialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) downloadDialog.close();
+    }
+  });
+  downloadDialog.addEventListener('close', () => {
+    document.documentElement.classList.remove('modal-open');
+    if (opener?.isConnected) opener.focus({ preventScroll: true });
+  });
+  if (location.hash === '#download') openDownload();
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#download') openDownload();
+  });
+}
+
+const copySetup = document.querySelector('[data-copy-setup]');
+if (copySetup) {
+  copySetup.hidden = false;
+  copySetup.addEventListener('click', async () => {
+    const status = document.getElementById('copy-status');
+    try {
+      await navigator.clipboard.writeText(document.getElementById('setup-prompt').textContent.trim());
+      status.textContent = 'Copied. Paste it into your AI assistant.';
+    } catch {
+      document.querySelector('.prompt-details').open = true;
+      status.textContent = 'Select and copy the prompt below.';
     }
   });
 }

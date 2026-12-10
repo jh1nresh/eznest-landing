@@ -137,7 +137,8 @@ class AgentContent(unittest.TestCase):
             text = path.read_text(encoding='utf-8')
             self.assertIsNone(pct_re.search(text), f'unmeasured percentage in {path.name}')
             self.assertIsNone(finance_re.search(text), f'financial/crypto term in {path.name}')
-        for name in ('index.md', 'about.md'):
+        # The explanation lives on About rather than underneath the landing animation.
+        for name in ('about.md',):
             text = (DIST / name).read_text(encoding='utf-8').lower()
             self.assertIn('synthetic', text, name)
             self.assertRegex(text, r'not (?:a measurement|measured)', name)

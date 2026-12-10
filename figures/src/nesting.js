@@ -3,6 +3,7 @@
    build/pack.py); sizes are abstract units, not millimetres. Own names are prefixed `ez` (core.js owns many short globals). */
 const ezD = /*PARTS_JSON*/;
 const ezQ = new URLSearchParams(location.search);
+const ezPresentation = window.parent !== window && ezQ.get('presentation') === '1';
 const ezRM = ezQ.get('rm') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (ezQ.get('embed') === '1') document.documentElement.classList.add('embed', 'nesting-embed');
 PALS.output = { l:'#006cf5', m:'#0054c2', d:'#003b8a' };          // tokens: blue / blue-hover / blue-shadow
@@ -183,12 +184,12 @@ function ezPlayTo(tEnd, onDone, opts = {}){
   let last = performance.now();
   const loop = () => { if (st.run !== id) return; const now = performance.now(), dt = Math.min(.1, (now - last)/1000); last = now;
     if (document.hidden || ezOffscreen){ setTimeout(loop, 100); return; }
-    st.t += dt;
+    st.t += dt * (ezPresentation ? EZ_TOTAL / 4 : 1);
     if (st.t >= tEnd){ st.t = tEnd; st.running = false; ezUI.render(); ezRefresh(); onDone && onDone(); return; }
     ezUI.render(); ezRefresh(); setTimeout(loop, 33); };       // ~30 fps budget: the SVG is rebuilt each frame
   setTimeout(loop, 0); }
 function ezAutoplay(){ const st = ezSt; st.auto = true; if (st.t >= EZ_TOTAL - .01) st.t = 0;
-  const go = () => ezPlayTo(EZ_TOTAL, () => { st.loops++; if (st.loops < 2 && st.auto){ const id = st.run; setTimeout(() => { if (st.run === id && st.auto){ st.t = 0; go(); } }, 1200); } else { st.auto = false; ezUI.render(); ezRefresh(); } });
+  const go = () => ezPlayTo(EZ_TOTAL, () => { st.loops++; if (!ezPresentation && st.loops < 2 && st.auto){ const id = st.run; setTimeout(() => { if (st.run === id && st.auto){ st.t = 0; go(); } }, 1200); } else { st.auto = false; ezUI.render(); ezRefresh(); } });
   go(); ezRefresh(); }
 function ezStep(i){ const st = ezSt; if (st.auto) return; const n = ezDoneCount(st.t); if (i !== n + 1) return;
   if (st.t < EZ_E[0]) st.t = EZ_E[0]; ezPlayTo(EZ_E[i]); }
@@ -222,3 +223,4 @@ if (ezQ.get('autoplay') === '1' && !ezRM && !ezQ.has('t')) {
   const initialRun = ezSt.run;
   setTimeout(() => { if (ezSt.run === initialRun) ezAutoplay(); }, 400);
 }
+

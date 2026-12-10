@@ -95,19 +95,21 @@ async def check_browser(base, channel, screenshots):
                 assert await page.locator('.skip-link').evaluate('(e)=>e === document.activeElement')
                 await page.keyboard.press('Enter')
                 assert await page.locator('#top').evaluate('(e)=>e === document.activeElement')
-                # Platform requirements stay available without crowding the hero.
-                picker = page.locator('.download-picker')
-                assert not await picker.evaluate('(e)=>e.open')
-                await picker.locator('summary').click()
-                assert await picker.get_by_role('link', name='Download for Windows').is_visible()
-                assert await picker.get_by_role('link', name='Download for Mac').is_visible()
-                assert await page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+                # A native dialog keeps platform instructions prominent and accessible.
+                dialog = page.locator('#download-dialog')
+                trigger = page.locator('.download-trigger')
+                assert not await dialog.is_visible()
+                await trigger.click()
+                assert await dialog.is_visible()
+                assert await dialog.get_by_role('link', name='Download for Windows').is_visible()
+                assert await dialog.get_by_role('link', name='Download for Mac').is_visible()
+                assert await dialog.evaluate('(e)=>e.scrollWidth <= e.clientWidth'), width
                 await page.keyboard.press('Escape')
-                assert not await picker.evaluate('(e)=>e.open')
-                assert await picker.locator('summary').evaluate('(e)=>e === document.activeElement')
-                await picker.locator('summary').click()
-                await page.locator('h1').click()
-                assert not await picker.evaluate('(e)=>e.open')
+                assert not await dialog.is_visible()
+                assert await trigger.evaluate('(e)=>e === document.activeElement')
+                await trigger.click()
+                await dialog.get_by_role('button', name='Close download window').click()
+                assert not await dialog.is_visible()
                 for element in await page.locator('iframe').all():
                     await element.scroll_into_view_if_needed()
                     frame = await (await element.element_handle()).content_frame()
@@ -128,10 +130,8 @@ async def check_browser(base, channel, screenshots):
                     assert await element.evaluate('''f => {
                         const buttons = [...f.contentDocument.querySelectorAll('.act')]
                           .filter(b => b.getBoundingClientRect().height > 0);
-                        return buttons.length === 1 && buttons[0].dataset.role === 'play'
-                          && buttons.every(b => b.getBoundingClientRect().bottom <= f.clientHeight
-                          && b.getBoundingClientRect().height >= 43);
-                    }'''), f'Clipped/undersized controls at {width}'
+                        return buttons.length === 0;
+                    }'''), f'Landing controls should be absent at {width}'
                     assert await element.evaluate('f => f.contentDocument.documentElement.scrollWidth <= f.clientWidth'), width
                 assert await page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
                 if width < 800:
@@ -170,9 +170,14 @@ async def check_browser(base, channel, screenshots):
                 assert await page.locator('.stills:visible').count() == 2
                 assert await page.locator('iframe[src]').count() == 0
                 assert await page.locator('#nesting .stills figure').count() == 5
-                await page.locator('.download-picker > summary').click()
+                if options.get('java_script_enabled') is False:
+                    await page.locator('.download-picker > summary').click()
+                else:
+                    await page.locator('.download-trigger').click()
                 assert await page.get_by_role('link', name='Download for Windows').is_visible()
                 assert await page.get_by_role('link', name='Download for Mac').is_visible()
+                if options.get('java_script_enabled') is not False:
+                    await page.keyboard.press('Escape')
                 assert await page.locator('#setup').is_visible()
                 await page.locator('.q summary').first.click()
                 assert await page.locator('.q').first.get_attribute('open') is not None
@@ -192,7 +197,7 @@ async def check_browser(base, channel, screenshots):
             frame = await (await page.locator('#nesting iframe').element_handle()).content_frame()
             await frame.wait_for_selector('#fig')
             await page.locator('.foot a[href="privacy.html"]').click()
-            assert await page.locator('h1').inner_text() == 'Privacy in this preview.'
+            assert await page.locator('h1').inner_text() == 'Privacy, plainly.'
             await page.context.close()
 
             # Local HTML previews use opaque file origins, so readiness must not
@@ -218,6 +223,33 @@ async def check_browser(base, channel, screenshots):
                 assert await page.locator('.stills:visible').count() == 2
                 assert await page.locator('iframe[src]').count() == 0
                 await context.close()
+
+            # Copy uses the displayed, public setup instructions; denial leaves them selectable.
+            page = await new_page(permissions=['clipboard-read', 'clipboard-write'])
+            await page.goto(base)
+            expected_prompt = (await page.locator('#setup-prompt').text_content()).strip()
+            await page.get_by_role('button', name='Copy setup prompt').click()
+            await page.wait_for_function("document.getElementById('copy-status').textContent.startsWith('Copied.')")
+            assert await page.evaluate('navigator.clipboard.readText()') == expected_prompt
+            await page.context.close()
+
+            page = await new_page()
+            await page.add_init_script("Object.defineProperty(navigator, 'clipboard', {value: {writeText: async () => {throw new Error('denied')}}})")
+            await page.goto(base)
+            await page.get_by_role('button', name='Copy setup prompt').click()
+            await page.wait_for_function("document.querySelector('.prompt-details').open")
+            assert 'Select and copy' in await page.locator('#copy-status').inner_text()
+            await page.context.close()
+
+            # Landing animations run once briefly, so no persistent pause control is needed.
+            page = await new_page(viewport={'width': 1440, 'height': 900})
+            await page.goto(base)
+            for element in await page.locator('iframe').all():
+                await element.scroll_into_view_if_needed()
+                frame = await (await element.element_handle()).content_frame()
+                await frame.wait_for_function('ezSt.loops === 1 && !ezSt.auto && !ezSt.running', timeout=6500)
+                assert await frame.locator('.act:visible').count() == 0
+            await page.context.close()
 
             # Exercise real clocks, interruption, manual steps and a stale replay timer.
             for name in ('nesting', 'output-handoff'):
