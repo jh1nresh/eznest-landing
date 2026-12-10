@@ -53,7 +53,7 @@ def build_all(root=ROOT):
     css += (root / 'figures/output-source/machine-illustration.module.css').read_text(encoding='utf-8')
     css += '''
 html,body{margin:0;background:transparent}.surface{min-height:0;--output-green:#28704b;--output-green-wash:#eaf4ec}
-.demo{padding:12px 6px 0}.scene{min-width:0}.storyControls{margin-top:20px}
+.demo{padding:12px 6px 0}.scene{min-width:0}.storyControls{margin-top:20px;width:284px;max-width:100%}.currentExample{min-width:0;flex:1}
 [data-running=false] *{animation-play-state:paused!important}
 @media(max-width:799px){.contextBubble{visibility:visible;opacity:1}.fleetStage{gap:0}.transfer{margin:0;height:16px}.outputArt{min-height:100px;padding:0}.outputArt>img{width:100px;height:100px}.fleet{min-height:135px}.storyBrief{margin-bottom:16px}}
 '''
