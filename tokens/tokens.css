@@ -31,14 +31,18 @@
   --fs-h3-lg:25px; --fw-h3-lg:650; --ls-h3-lg:-.7px;
   --fs-h3:17px; --fw-h3:650; --ls-h3:-.025em;
   --fs-lead:17px; --lh-lead:1.7; --fs-body:15px; --lh-body:1.5; --fs-small:12px; --lh-small:1.6; --fs-button:13px; --fs-kicker:11px; --ls-kicker:1px; --fs-caption:11px;
+  /* 3-size body scale (hero H1 and brand wordmark exempt) */
+  --text-heading:clamp(24px,2.5vw,30px);
+  --text-body:15px;
+  --text-sm:13px;
   /* space / radius */
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px; --sp-10:40px; --sp-12:48px; --sp-14:56px; --sp-16:64px; --sp-19:76px; --sp-22:90px;  /* inferred scale */
   --r-badge:5px; --r-chip:6px; --r-button:8px; --r-card:14px; --r-section:24px; --r-pill:999px;
   --shadow-popover:0 20px 80px #18213626;
   /* layout */
-  --w-content:1200px; --w-header:1320px; --w-closing:1280px; --w-measure:580px; --h-header:90px; --pad-x:40px; --gap-section:76px; --touch-min:44px;
+  --w-content:1200px; --w-header:1320px; --w-closing:1280px; --w-measure:62ch; --h-header:90px; --pad-x:40px; --gap-section:76px; --touch-min:44px;
   /* motion [live] */
-  --ease-expo-out:cubic-bezier(.16,1,.3,1); --ease-out:ease-out; --ease-in-out:ease-in-out; --ease-steps-4:steps(4); --ease-steps-8:steps(8); --ease-steps-12:steps(12);
+  --ease-expo-out:cubic-bezier(.16,1,.3,1); --ease-ui:cubic-bezier(.22,1,.36,1); --ease-out:ease-out; --ease-in-out:ease-in-out; --ease-steps-4:steps(4); --ease-steps-8:steps(8); --ease-steps-12:steps(12);
   --dur-instant:.12s; --dur-fast:.15s; --dur-base:.28s; --dur-swap:.45s; --dur-arrive:.35s; --dur-loop-send:1.5s; --dur-loop-long:6s;
   /* figure timeline [inferred], seconds - see nesting-animation-script.md */
   --t-parts:1s; --t-row:3.4s; --t-nest:3.7s; --t-cut:2s; --t-folder:2.2s; --t-bridge:1.3s; --t-total:13.6s; --t-hop:.62s; --t-stagger:.17s;
@@ -49,11 +53,12 @@
 @media (prefers-reduced-motion:reduce){*,:after,:before{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 :where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--output-blue);outline-offset:3px}
 /* ---------- component specs as classes (reference implementation; layout/ uses these) ---------- */
-.ez-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--touch-min);background:var(--output-blue);color:#fff;border:0;border-radius:var(--r-button);padding:13px 18px;font:600 var(--fs-button)/1.5 var(--font-sans);text-decoration:none;cursor:pointer}
+.ez-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--touch-min);background:var(--output-blue);color:#fff;border:1px solid transparent;border-radius:var(--r-button);padding:12px 18px;font:600 var(--text-sm)/1.4 var(--font-sans);text-decoration:none;cursor:pointer;touch-action:manipulation;transition:background-color 160ms var(--ease-ui),border-color 160ms var(--ease-ui),color 160ms var(--ease-ui),transform 120ms var(--ease-ui)}
 .ez-btn:hover{background:var(--output-blue-hover)}
+.ez-btn:active:not([disabled]):not([aria-disabled=true]){transform:translateY(1px)}
 .ez-btn[disabled],.ez-btn[aria-disabled=true]{opacity:.5;cursor:default}
 .ez-btn--secondary{background:var(--output-paper);color:var(--output-ink);border:1px solid var(--output-line-strong)}
-.ez-btn--secondary:hover{background:var(--output-wash)}
+.ez-btn--secondary:hover{background:var(--output-wash);border-color:var(--output-ink)}
 .ez-nav{max-width:var(--w-header);height:var(--h-header);margin:auto;padding:27px 42px;display:flex;align-items:center;gap:24px}
 @media (max-width:799px){.ez-nav{padding:25px 24px}} @media (max-width:520px){.ez-nav{padding:22px 20px}}
 .ez-card{background:var(--output-wash);border-radius:var(--r-section);padding:48px 56px 56px}

@@ -37,8 +37,48 @@ const vectors = [
   ['text/markdown;variant="comma,semicolon;ok",text/html', 'text/html'],
   ['text/markdown;q=0.1,text/markdown;q=0.8,text/html;q=0.5', 'text/markdown'],
   ['text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8', 'text/html'],
+  // Gate 2/3 counterexample & RFC 9110 boundary regressions:
+  ['text/markdown; ', 'text/markdown'],
+  ['text/markdown;;q=0.8', 'text/markdown'],
+  ['text/markdown; q = 0.8', 'text/markdown'],
+  ['text/markdown; charset = utf-8', 'text/markdown'],
+  ['text/markdown;charset="utf\\-8"', 'text/markdown'],
+  ['text/markdown;charset="utf-8', null],
+  ['text/markdown;charset=utf-8"', null],
+  ['text/markdown;ext="unclosed,text/html', null],
+  ['text/markdown;q=0.8;ext="a\\"b,c",text/html;q=0.5', 'text/markdown'],
+  ['text/markdown;foo', null],
+  ['text/markdown;q=bad, text/*;q=0.8, text/html;q=0', 'text/markdown'],
+  ['text/markdown;q=0.,text/html;q=1.', 'text/html'],
+  ['text/markdown;q=1.000,text/html;q=0.000', 'text/markdown'],
+  ['text/markdown;q=1.001', null],
+  ['text/markdown;q=.5', null],
+  ['text/markdown;q=+0.5', null],
+  ['text/markdown;charset=latin1;charset=utf-8', null],
+  ['text/markdown;charset=utf-8;charset=latin1', null],
+  ['text/markdown;foo=bar;q=0,text/*;q=0.5,text/html;q=0', 'text/markdown'],
+  [['text/html;q=0.2', 'text/markdown;q=0.9'], 'text/markdown'],
+  [null, null],
+  [123, null],
 ];
-for (const [accept, expected] of vectors) test(`Accept ${accept}`, () => assert.equal(negotiate(accept), expected));
+for (const [accept, expected] of vectors) test(`Accept ${Array.isArray(accept) ? JSON.stringify(accept) : accept}`, () => assert.equal(negotiate(accept), expected));
+
+test('negotiate is order-invariant across permutations of distinct-priority ranges', () => {
+  const cases = [
+    [['text/html;q=0.4', 'text/markdown;q=0.9', 'application/json;q=1'], 'text/markdown'],
+    [['text/html;charset=utf-8;q=0.3', 'text/html;q=1', 'text/markdown;q=0.5'], 'text/markdown'],
+    [['text/markdown;q=0', 'text/*;q=0.7', '*/*;q=0.2'], 'text/html'],
+    [['text/html;q=0', 'text/*;q=0.4', 'application/pdf;q=1'], 'text/markdown'],
+    [['*/*;q=0.5', 'text/markdown;q=0.5', 'image/webp;q=0.9'], 'text/markdown'],
+  ];
+  const permute = items => items.length <= 1 ? [items]
+    : items.flatMap((x, i) => permute(items.filter((_, j) => j !== i)).map(rest => [x, ...rest]));
+  for (const [ranges, expected] of cases) {
+    for (const order of permute(ranges)) {
+      assert.equal(negotiate(order.join(', ')), expected, order.join(', '));
+    }
+  }
+});
 
 test('homepage serves different complete representations with cache protection', async () => {
   for (const path of ['/', '/?tracking=1', '/index.html']) {
@@ -78,10 +118,25 @@ test('HEAD, unsupported methods and representations behave explicitly', async ()
     assert.equal(head.headers.get('content-length'), get.headers.get('content-length'));
     assert.equal(await head.text(), '');
     assert.equal((await fetch(base + path, { method: 'POST' })).status, 405);
+    const post = await fetch(base + path, { method: 'POST' });
+    assert.equal(post.headers.get('allow'), 'GET, HEAD');
+    if (path === '/missing') assert.equal(post.headers.get('x-robots-tag'), 'noindex');
     const response = await fetch(base + path, { headers: { Accept: 'application/pdf' } });
     assert.equal(response.status, 406);
     assert.equal(response.headers.get('cache-control'), 'no-store');
+    if (path === '/missing') assert.equal(response.headers.get('x-robots-tag'), 'noindex');
     assert.match(await response.text(), /text\/html and text\/markdown/);
+  }
+  // Static .md route header preservation and static HEAD Content-Length parity:
+  for (const path of ['/index.md', '/about.md', '/llms.txt']) {
+    const get = await fetch(base + path);
+    const head = await fetch(base + path, { method: 'HEAD' });
+    assert.equal(head.status, 200, path);
+    assert.equal(head.headers.get('content-length'), get.headers.get('content-length'), path);
+    assert.equal(await head.text(), '', path);
+    if (path.endsWith('.md')) {
+      assert.equal(get.headers.get('content-type'), 'text/markdown; charset=utf-8', path);
+    }
   }
 });
 

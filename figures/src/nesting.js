@@ -172,10 +172,10 @@ function ezSqs(st){ const n = ezRollUsed(st.t); return `<span class="sqs" role="
 function ezDoneCount(t){ let n = 0; for (let i = 1; i <= 4; i++) if (t >= EZ_E[i] - 1e-6) n = i; return n; }
 function ezRefresh(){ const st = ezSt, n = ezDoneCount(st.t), btns = [...document.querySelectorAll('.act')];
   btns.forEach(b => { const m = /^([1-4]) /.exec(b.textContent.trim());
-    if (m){ const ok = +m[1] === n + 1 && !st.auto && !st.running; b.disabled = !ok; b.style.opacity = ok ? 1 : .35; }
-    if (b.dataset.role === 'play') { b.textContent = (st.auto || st.running) ? 'Pause' : (st.t >= EZ_TOTAL - .01 ? 'Replay' : (st.t > .05 ? 'Play' : 'Play')); b.classList.toggle('primary', !st.auto); b.setAttribute('aria-pressed', String(st.auto || st.running)); } });
+    if (m){ const ok = +m[1] === n + 1 && !st.auto && !st.running; b.disabled = !ok; }
+    if (b.dataset.role === 'play') { b.textContent = (st.auto || st.running) ? 'Pause' : (st.t >= EZ_TOTAL - .01 ? 'Replay' : 'Play'); b.classList.toggle('primary', !st.auto); b.setAttribute('aria-pressed', String(st.auto || st.running)); } });
   const cap = document.getElementById('ezcap'); const c = EZ_CAP[ezScene(st.t)]; const html = `${c[0]}<small>${c[1]}</small>`;
-  if (cap && cap._h !== html){ cap._h = html; cap.innerHTML = html; } }
+  if (cap){ cap.setAttribute('aria-live', st.auto ? 'off' : 'polite'); if (cap._h !== html){ cap._h = html; cap.innerHTML = html; } } }
 function ezStop(){ ezSt.run++; ezSt.auto = false; ezSt.running = false; }
 function ezPlayTo(tEnd, onDone, opts = {}){
   const st = ezSt, id = ++st.run; st.running = true; ezRefresh();

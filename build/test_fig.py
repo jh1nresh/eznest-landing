@@ -46,4 +46,7 @@ async def main():
         # hidden tab pause
         await b.close()
     print(json.dumps(out,indent=1))
-asyncio.run(main())
+
+
+if __name__ == '__main__':
+    asyncio.run(main())

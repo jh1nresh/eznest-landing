@@ -83,9 +83,9 @@ const ezSt = { pal:'output', t:0, auto:false, running:false, run:0, loops:0 };
 let ezUI, ezOffscreen = false;
 function ezDone(t){ let n = 0; for (let i = 1; i <= 3; i++) if (t >= EZ_E[i] - 1e-6) n = i; return n; }
 function ezRefresh(){ const st = ezSt, n = ezDone(st.t);
-  document.querySelectorAll('.act').forEach(b => { const m = /^([1-3]) /.exec(b.textContent.trim()); if (m){ const ok = +m[1] === n + 1 && !st.auto && !st.running; b.disabled = !ok; b.style.opacity = ok ? 1 : .35; }
+  document.querySelectorAll('.act').forEach(b => { const m = /^([1-3]) /.exec(b.textContent.trim()); if (m){ const ok = +m[1] === n + 1 && !st.auto && !st.running; b.disabled = !ok; }
     if (b.dataset.role === 'play'){ b.textContent = (st.auto || st.running) ? 'Pause' : (st.t >= EZ_TOTAL - .01 ? 'Replay' : 'Play'); b.classList.toggle('primary', !st.auto); b.setAttribute('aria-pressed', String(st.auto || st.running)); } });
-  const cap = document.getElementById('ezcap'), c = EZ_CAP[ezScene(st.t)], html = `${c[0]}<small>${c[1]}</small>`; if (cap && cap._h !== html){ cap._h = html; cap.innerHTML = html; } }
+  const cap = document.getElementById('ezcap'), c = EZ_CAP[ezScene(st.t)], html = `${c[0]}<small>${c[1]}</small>`; if (cap){ cap.setAttribute('aria-live', st.auto ? 'off' : 'polite'); if (cap._h !== html){ cap._h = html; cap.innerHTML = html; } } }
 function ezStop(){ ezSt.run++; ezSt.auto = false; ezSt.running = false; }
 function ezPlayTo(tEnd, done){ const st = ezSt, id = ++st.run; st.running = true; ezRefresh(); if (ezRM){ st.t = tEnd; st.running = false; ezUI.render(); ezRefresh(); done && done(); return; }
   let last = performance.now(); const loop = () => { if (st.run !== id) return; const now = performance.now(), dt = Math.min(.1, (now - last)/1000); last = now;
