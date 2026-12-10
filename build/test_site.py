@@ -11,7 +11,6 @@ import re
 import threading
 from urllib.parse import unquote, urlsplit
 
-from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
@@ -69,6 +68,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 async def check_browser(base, channel, screenshots):
+    from playwright.async_api import async_playwright
     errors, external, failed = [], [], []
     async with async_playwright() as playwright:
         browser = await playwright.chromium.launch(
@@ -126,8 +126,7 @@ async def check_browser(base, channel, screenshots):
                     await page.locator('.nav summary').click()
                     await page.locator('.nav details a[href="#faq"]').click()
                     assert not await page.locator('.nav details').evaluate('(e)=>e.open')
-                await page.locator('#setup > summary').click()
-                assert await page.locator('#setup').evaluate('(e)=>e.open')
+                assert await page.locator('#setup').is_visible()
                 await page.locator('.q summary').first.click()
                 assert await page.locator('.q').first.evaluate('(e)=>e.open')
                 if screenshots and width in (1440, 390):
@@ -156,8 +155,7 @@ async def check_browser(base, channel, screenshots):
                 assert await page.locator('.stills:visible').count() == 2
                 assert await page.locator('iframe[src]').count() == 0
                 assert await page.locator('#nesting .stills figure').count() == 5
-                await page.locator('#setup > summary').click()
-                assert await page.locator('#setup').evaluate('(e)=>e.open')
+                assert await page.locator('#setup').is_visible()
                 await page.locator('.q summary').first.click()
                 assert await page.locator('.q').first.get_attribute('open') is not None
                 await page.context.close()
@@ -270,3 +268,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

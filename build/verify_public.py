@@ -39,7 +39,7 @@ def main():
                 negotiated = path == '/' or status == 404
                 if negotiated and 'accept' not in [v.strip().lower() for v in headers.get('Vary', '').split(',')]:
                     errors.append('Vary missing Accept')
-                text = body.decode('utf-8', errors='replace')
+                text = body.decode('utf-8', errors='replace').replace('\r\n', '\n')
                 if content_type == 'text/markdown' and (not re.search(r'^# ', text, re.M) or '<!doctype' in text.lower()):
                     errors.append('missing Markdown heading or received HTML')
                 if status == 404 and (len(body) < 20 or 'https://eznest.jeezlabs.io/llms.txt' not in text):

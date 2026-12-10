@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import shutil
 import sys
 import tempfile
 import unittest
@@ -272,7 +273,7 @@ class AgentContent(unittest.TestCase):
             bad_root = Path(tmp) / 'bad_root'
             bad_root.mkdir()
             for d in ('tokens', 'prototype'):
-                (bad_root / d).symlink_to(ROOT / d)
+                shutil.copytree(ROOT / d, bad_root / d)
             (bad_root / 'layout').mkdir()
             for item in (ROOT / 'layout').iterdir():
                 if item.is_file():
@@ -290,3 +291,4 @@ class AgentContent(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+

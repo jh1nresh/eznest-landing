@@ -30,16 +30,21 @@ h3{font-size:var(--text-body);font-weight:650;letter-spacing:-.02em}
 .ez-btn{white-space:nowrap}
 
 /* One hero surface holds the headline, downloads, and interactive nesting stage above the fold. */
-.hero{padding:8px 0 36px;text-align:center}
+.hero{padding:32px 0 36px;text-align:center}
 .hero-download-panel{min-width:0}
 .output .box>*{min-width:0}
-.hero h1{font-size:clamp(42px,4vw,56px);font-weight:var(--fw-display);line-height:1.02;letter-spacing:-.04em}
+.hero h1{font-size:clamp(48px,6vw,76px);font-weight:var(--fw-display);line-height:1.02;letter-spacing:-.04em}
 .hero h1 span{color:var(--output-blue)}
 .hero-sub{margin:10px auto 0;max-width:60ch;font-size:var(--text-body);line-height:1.5;color:var(--output-muted)}
 .hero-downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:600px;margin:14px auto 0}
 .hero-downloads .ez-btn{width:100%;min-height:46px;padding-inline:14px}
 .hero-downloads .small{margin:6px 0 0;font-size:var(--text-sm);line-height:1.45}
-.hero-setup-link{margin-top:0}
+.hero-note{margin:6px 0 0;font-size:var(--text-sm);color:var(--output-muted)}
+.steps{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 28px;list-style:none;padding:0;margin:28px auto 12px;font-size:var(--text-sm)}
+.steps li{display:flex;align-items:center;gap:8px}
+.steps span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--output-wash);color:var(--output-blue-text);font-weight:650}
+.eyebrow{margin:0 0 12px;color:var(--output-blue-text);font-size:var(--text-sm);font-weight:650}
+.questions{margin-top:24px}
 .cap{font-size:var(--text-sm);line-height:1.5;color:var(--output-muted);margin:8px 0 0}
 
 /* Keep the hero nesting stage crisp on the shared white canvas so controls fit above the fold. */
@@ -70,13 +75,6 @@ dl.set dd{margin:0;color:var(--output-muted);text-align:right}
 
 #faq{padding:16px 0 56px}
 #faq .wrap{max-width:960px}
-details.more{border-top:1px solid var(--output-line);padding-top:8px}
-details.more>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-size:var(--text-body);font-weight:650;color:var(--output-ink);list-style:none;transition:color 150ms var(--ease-ui)}
-details.more>summary::-webkit-details-marker{display:none}
-details.more>summary:hover{color:var(--output-blue-text)}
-details.more>summary:after{content:"+";font-weight:400}
-details.more[open]>summary:after{content:"\2212"}
-details.more>div{margin-top:12px}
 details.q{border-top:1px solid var(--output-line)}
 details.q:last-of-type{border-bottom:1px solid var(--output-line)}
 details.q summary{cursor:pointer;list-style:none;padding:18px 0;font-size:var(--text-body);font-weight:650;letter-spacing:-.015em;color:var(--output-ink);min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:16px;transition:color 150ms var(--ease-ui)}
@@ -149,3 +147,4 @@ details.q a:hover{color:var(--output-blue)}
   .nav .in{gap:12px}
   .ez-btn{white-space:normal;text-align:center}
 }
+
