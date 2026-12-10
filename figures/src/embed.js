@@ -7,7 +7,7 @@ if (window.parent !== window && document.documentElement.classList.contains('emb
       element.getBoundingClientRect().bottom + window.scrollY));
     window.parent.postMessage({
       type: 'eznest:figure-layout',
-      height: Math.ceil(bottom + 20),
+      height: Math.ceil(bottom + 12),
     }, targetOrigin);
   };
   new ResizeObserver(reportLayout).observe(document.body);

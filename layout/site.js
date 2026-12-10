@@ -36,15 +36,31 @@ motion.addEventListener('change', syncMotion);
 syncMotion();
 
 const menu = document.querySelector('.nav details');
-menu.addEventListener('click', event => {
-  if (event.target.closest('a')) menu.open = false;
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.open) {
-    menu.open = false;
-    menu.querySelector('summary').focus();
-  }
-});
-document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) menu.open = false;
-});
+if (menu) {
+  menu.addEventListener('click', event => {
+    if (event.target.closest('a')) menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) menu.open = false;
+  });
+}
+
+// Open the setup disclosure when visitors follow an explicit #setup anchor.
+const setup = document.getElementById('setup');
+if (setup && setup.tagName === 'DETAILS') {
+  const openSetup = () => {
+    if (location.hash === '#setup') setup.open = true;
+  };
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href="#setup"]');
+    if (link) setup.open = true;
+  });
+  window.addEventListener('hashchange', openSetup);
+  openSetup();
+}

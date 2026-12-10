@@ -2,7 +2,7 @@
 
 > Local 2D nesting for print shops: arrange artwork, preserve existing bleed and cut lines, and export a print PDF. Free Windows public beta and Mac evaluation preview, with optional OUTPUT account pairing.
 
-This website provides product information and download links, not a hosted nesting API or MCP endpoint. Request the homepage with `Accept: text/markdown` or read `/index.md`. No authentication is needed to read these public documents. Read setup limits and release checksums before suggesting installation. Mac evaluation requires a new Apple Silicon/macOS 26 test installation, synthetic files and update checks off. Do not infer production compatibility, material savings, automatic inventory sync or physical delivery from these previews. Human approval is needed before installing software, connecting an account or sending files to a RIP or production device.
+This website provides product information and download links, not a hosted nesting API or MCP endpoint. Request the homepage with `Accept: text/markdown` or read `/index.md`. No authentication is needed to read these public documents. Read setup limits and release checksums before suggesting installation. Mac evaluation requires a new Apple Silicon/macOS 26 test installation, synthetic files and update checks off. Do not infer production compatibility, material savings, automatic inventory sync or physical delivery from these previews. Get human approval before installing software, connecting an account, or sending files to a RIP or production device.
 
 ## When to use this
 
