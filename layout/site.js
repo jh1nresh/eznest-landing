@@ -35,6 +35,25 @@ window.addEventListener('message', event => {
 motion.addEventListener('change', syncMotion);
 syncMotion();
 
+const downloads = document.querySelector('.download-picker');
+if (downloads) {
+  document.addEventListener('click', event => {
+    const anchor = event.target.closest('a');
+    if (anchor?.getAttribute('href') === '#download') {
+      downloads.open = true;
+      downloads.querySelector('summary').focus({ preventScroll: true });
+    } else if (!downloads.contains(event.target) || anchor) {
+      downloads.open = false;
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && downloads.open) {
+      downloads.open = false;
+      downloads.querySelector('summary').focus();
+    }
+  });
+}
+
 const menu = document.querySelector('.nav details');
 if (menu) {
   menu.addEventListener('click', event => {

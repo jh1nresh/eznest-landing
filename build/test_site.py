@@ -95,6 +95,19 @@ async def check_browser(base, channel, screenshots):
                 assert await page.locator('.skip-link').evaluate('(e)=>e === document.activeElement')
                 await page.keyboard.press('Enter')
                 assert await page.locator('#top').evaluate('(e)=>e === document.activeElement')
+                # Platform requirements stay available without crowding the hero.
+                picker = page.locator('.download-picker')
+                assert not await picker.evaluate('(e)=>e.open')
+                await picker.locator('summary').click()
+                assert await picker.get_by_role('link', name='Download for Windows').is_visible()
+                assert await picker.get_by_role('link', name='Download for Mac').is_visible()
+                assert await page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+                await page.keyboard.press('Escape')
+                assert not await picker.evaluate('(e)=>e.open')
+                assert await picker.locator('summary').evaluate('(e)=>e === document.activeElement')
+                await picker.locator('summary').click()
+                await page.locator('h1').click()
+                assert not await picker.evaluate('(e)=>e.open')
                 for element in await page.locator('iframe').all():
                     await element.scroll_into_view_if_needed()
                     frame = await (await element.element_handle()).content_frame()
@@ -113,8 +126,10 @@ async def check_browser(base, channel, screenshots):
                     await page.wait_for_timeout(250)
                     assert await element.evaluate('f => f.closest(".live").nextElementSibling.hidden'), 'Duplicate stills beside animation'
                     assert await element.evaluate('''f => {
-                        const buttons = [...f.contentDocument.querySelectorAll('.act')];
-                        return buttons.every(b => b.getBoundingClientRect().bottom <= f.clientHeight
+                        const buttons = [...f.contentDocument.querySelectorAll('.act')]
+                          .filter(b => b.getBoundingClientRect().height > 0);
+                        return buttons.length === 1 && buttons[0].dataset.role === 'play'
+                          && buttons.every(b => b.getBoundingClientRect().bottom <= f.clientHeight
                           && b.getBoundingClientRect().height >= 43);
                     }'''), f'Clipped/undersized controls at {width}'
                     assert await element.evaluate('f => f.contentDocument.documentElement.scrollWidth <= f.clientWidth'), width
@@ -155,6 +170,9 @@ async def check_browser(base, channel, screenshots):
                 assert await page.locator('.stills:visible').count() == 2
                 assert await page.locator('iframe[src]').count() == 0
                 assert await page.locator('#nesting .stills figure').count() == 5
+                await page.locator('.download-picker > summary').click()
+                assert await page.get_by_role('link', name='Download for Windows').is_visible()
+                assert await page.get_by_role('link', name='Download for Mac').is_visible()
                 assert await page.locator('#setup').is_visible()
                 await page.locator('.q summary').first.click()
                 assert await page.locator('.q').first.get_attribute('open') is not None
