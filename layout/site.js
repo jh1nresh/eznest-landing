@@ -79,17 +79,20 @@ if (downloads && downloadDialog && typeof downloadDialog.showModal === 'function
   });
 }
 
-const copySetup = document.querySelector('[data-copy-setup]');
-if (copySetup) {
+for (const copySetup of document.querySelectorAll('[data-copy-setup]')) {
   copySetup.hidden = false;
   copySetup.addEventListener('click', async () => {
-    const status = document.getElementById('copy-status');
+    const status = document.getElementById(copySetup.dataset.status || 'copy-status');
     try {
       await navigator.clipboard.writeText(document.getElementById('setup-prompt').textContent.trim());
       status.textContent = 'Copied. Paste it into your AI assistant.';
     } catch {
-      document.querySelector('.prompt-details').open = true;
-      status.textContent = 'Select and copy the prompt below.';
+      if (copySetup.closest('dialog')) {
+        status.textContent = 'Open Read the instructions, then select and copy them.';
+      } else {
+        document.querySelector('.prompt-details').open = true;
+        status.textContent = 'Select and copy the prompt below.';
+      }
     }
   });
 }

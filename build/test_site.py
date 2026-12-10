@@ -231,6 +231,13 @@ async def check_browser(base, channel, screenshots):
             await page.get_by_role('button', name='Copy setup prompt').click()
             await page.wait_for_function("document.getElementById('copy-status').textContent.startsWith('Copied.')")
             assert await page.evaluate('navigator.clipboard.readText()') == expected_prompt
+            await page.locator('.download-trigger').click()
+            await page.get_by_role('button', name='Copy instructions for your AI').click()
+            await page.wait_for_function("document.getElementById('dialog-copy-status').textContent.startsWith('Copied.')")
+            assert await page.evaluate('navigator.clipboard.readText()') == expected_prompt
+            guide_response = await page.request.get(base.rstrip('/') + '/setup.txt')
+            assert guide_response.status == 200
+            assert (await guide_response.text()).strip() == expected_prompt
             await page.context.close()
 
             page = await new_page()
@@ -239,6 +246,11 @@ async def check_browser(base, channel, screenshots):
             await page.get_by_role('button', name='Copy setup prompt').click()
             await page.wait_for_function("document.querySelector('.prompt-details').open")
             assert 'Select and copy' in await page.locator('#copy-status').inner_text()
+            await page.locator('.download-trigger').click()
+            await page.get_by_role('button', name='Copy instructions for your AI').click()
+            assert 'Read the instructions' in await page.locator('#dialog-copy-status').inner_text()
+            assert await page.locator('#download-dialog').is_visible()
+            assert await page.locator('#download-dialog').get_by_role('link', name='Read the instructions').is_visible()
             await page.context.close()
 
             # Landing animations run once briefly, so no persistent pause control is needed.

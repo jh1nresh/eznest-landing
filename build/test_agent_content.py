@@ -1,6 +1,7 @@
 """Validate published content formats and consistency, without external calls."""
 from datetime import date
 import gzip
+import html
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -38,6 +39,12 @@ class Content(HTMLParser):
 
 
 class AgentContent(unittest.TestCase):
+    def test_agent_guide_matches_the_copyable_prompt(self):
+        page = (DIST / 'index.html').read_text(encoding='utf-8')
+        prompt, = re.findall(r'<pre id="setup-prompt">(.*?)</pre>', page, re.S)
+        self.assertEqual((DIST / 'setup.txt').read_text(encoding='utf-8').strip(), html.unescape(prompt).strip())
+        self.assertIn('Preserve existing shop data', prompt)
+
     def test_release_links_match_the_pinned_platforms(self):
         versions = json.loads((DIST.parent / 'site.json').read_text())['downloads']
         page = (DIST / 'index.html').read_text()
@@ -185,7 +192,7 @@ class AgentContent(unittest.TestCase):
             'about.html', 'about.md', 'contact.html', 'contact.md',
             'index.html', 'index.md', 'layout.css', 'llms.txt',
             'privacy.html', 'privacy.md', 'robots.txt', 'site.js',
-            'sitemap.xml', 'social-preview.webp',
+            'sitemap.xml', 'social-preview.webp', 'setup.txt',
             'tokens/tokens.css', 'tokens/assets/Archivo.ttf', 'tokens/assets/OFL.txt',
             'prototype/nesting.html', 'prototype/output-handoff.html',
         }

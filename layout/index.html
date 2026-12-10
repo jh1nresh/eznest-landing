@@ -43,22 +43,22 @@
 <main id="top" tabindex="-1">
 <section id="download" class="hero"><div class="wrap">
   <div class="hero-copy">
-    <h1>Waste less.<br><span>Make more.</span></h1>
+    <h1 class="hero-title"><span>Waste</span> <span>less.</span> <span class="gain">Make</span> <span class="gain">more.</span></h1>
     <p class="hero-sub">Fit your print files on less material.</p>
     <details class="download-picker" id="download-options">
-      <summary class="ez-btn">Download Ez Nest <span aria-hidden="true">↓</span></summary>
+      <summary class="ez-btn">Download <span aria-hidden="true">↓</span></summary>
       <div class="download-options">
         <div class="platform">
-          <svg class="platform-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 2h9v9H2zM13 2h9v9h-9zM2 13h9v9H2zM13 13h9v9h-9z"/></svg><h2>Windows <span>x64 · beta {{WINDOWS_VERSION}}</span></h2>
-          <p>Unsigned testing preview. Windows may show an unknown-publisher warning. Install updates manually.</p>
+          <svg class="platform-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 2h9v9H2zM13 2h9v9h-9zM2 13h9v9H2zM13 13h9v9h-9z"/></svg><h2>Windows <span>Windows x64 · testing preview</span></h2>
+          
           <a class="ez-btn" href="https://github.com/ezdesigns/eznest/releases/download/v{{WINDOWS_VERSION}}/eznest-setup.exe">Download for Windows</a>
         </div>
         <div class="platform">
           <svg fill="currentColor" class="platform-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><h2>Mac <span>Apple Silicon · macOS 26</span></h2>
-          <p>Evaluation preview {{MAC_VERSION}}. New test installs only. Runs a background service; keep updates off.</p>
-          <a class="ez-btn ez-btn--secondary" href="https://github.com/ezdesigns/eznest/releases/download/v{{MAC_VERSION}}/eznest-shop-arm64-{{MAC_VERSION}}.pkg">Download for Mac</a>
+          
+          <a class="ez-btn" href="https://github.com/ezdesigns/eznest/releases/download/v{{MAC_VERSION}}/eznest-shop-arm64-{{MAC_VERSION}}.pkg">Download for Mac</a>
         </div>
-        <a class="text-link" href="#setup">Installation details &amp; compatibility →</a>
+        <details class="download-requirements"><summary>Requirements &amp; release notes</summary><p><strong>Windows {{WINDOWS_VERSION}}:</strong> unsigned testing preview. Windows may show an unknown-publisher warning. Install updates manually.</p><p><strong>Mac {{MAC_VERSION}}:</strong> Apple Silicon, macOS 26. New test installs only, using synthetic files. Runs a background service; keep updates off.</p><a class="text-link" href="#setup">Full setup details →</a></details>
       </div>
     </details>
     <p class="hero-note">Free for print shops. No account needed.</p>
@@ -77,18 +77,18 @@
 <section class="how" aria-label="How Ez Nest works"><div class="wrap">
   <ol class="steps">
     <li><span class="step-number">01</span><div><h2>Add your file</h2><p>Print-ready PDF or AI.</p></div></li>
-    <li><span class="step-number">02</span><div><h2>Choose material</h2><p>Your roll. Your quantities.</p></div></li>
-    <li><span class="step-number">03</span><div><h2>Nest and save</h2><p>Review. Export. Ready for your RIP.</p></div></li>
+    <li><span class="step-number">02</span><div><h2>Choose material</h2><p>Save your rolls. Track what’s left.</p></div></li>
+    <li><span class="step-number">03</span><div><h2>Nest and save</h2><p>Review your PDF. Confirm material used.</p></div></li>
   </ol>
 </div></section>
 
 <section id="output"><div class="wrap"><div class="output"><div class="box">
-  <div><a class="eyebrow output-brand" href="https://output.jeezlabs.io/">Meet OUTPUT <span aria-hidden="true">↗</span></a><h2>Say yes to<br><span>more jobs.</span></h2>
-    <dl class="output-benefits">
-      <div><dt>Send work out.</dt><dd>Use another shop’s equipment or capacity. Keep your customer.</dd></div>
-      <div><dt>Bring work in.</dt><dd>Get paid to produce for other shops when your machines have room.</dd></div>
+  <div><a class="eyebrow output-brand" href="https://output.jeezlabs.io/">Meet OUTPUT <span aria-hidden="true">↗</span></a><h2>More work.<br><span>Both ways.</span></h2>
+    <p class="output-intro">Keep your customer. Expand your shop.</p><dl class="output-benefits">
+      <div><dt><span aria-hidden="true">↗</span> Send work out.</dt><dd>Take on jobs beyond your equipment. A print partner makes them; you keep the customer.</dd></div>
+      <div><dt><span aria-hidden="true">↙</span> Bring work in.</dt><dd>Turn spare machine time into paid jobs from other shops.</dd></div>
     </dl>
-    <a class="text-link" href="https://output.jeezlabs.io/waitlist">Join OUTPUT’s waitlist <span aria-hidden="true">↗</span></a><p class="small">The network is in development. Join for launch updates.</p></div>
+    <a class="ez-btn" href="https://output.jeezlabs.io/waitlist">Join OUTPUT’s waitlist <span aria-hidden="true">↗</span></a><p class="small">Get notified when the network opens to your shop.</p></div>
   <div><div class="live" hidden><iframe title="Animated drawing: a shop has a job it cannot make, OUTPUT looks for a nearby shop with an open machine, that shop makes it" data-src="../prototype/output-handoff.html?embed=1&autoplay=1&presentation=1" loading="lazy"></iframe></div>
     <div class="stills" aria-label="Animation steps as still scenes">
      <figure><img src="../prototype/stills/output-handoff-1-idle-d.webp" width="1470" height="989" alt="Scene 1: your shop, OUTPUT, and a nearby shop." loading="lazy"><figcaption>1. Your shop, a nearby shop, and OUTPUT in between.</figcaption></figure>
@@ -99,7 +99,7 @@
 </div></div></div></section>
 
 <section id="ai-setup" class="ai-setup"><div class="wrap">
-  <div><h2>Set up with your AI.</h2><p>Give your assistant the official steps. Let it guide you from install to first nest.</p></div>
+  <div><h2>Set up with your AI.</h2><p>Copy the instructions. Your assistant can help you install, join your shop and make your first nest.</p></div>
   <div class="ai-actions"><button class="ez-btn ez-btn--secondary" type="button" data-copy-setup hidden>Copy setup prompt</button><span id="copy-status" role="status"></span></div>
   <details class="prompt-details"><summary>Read the prompt</summary><pre id="setup-prompt">Help me set up Ez Nest on this computer using the official installer.
 
@@ -110,7 +110,7 @@ Check my operating system and whether Ez Nest is already installed. Ask whether 
 Preserve existing shop data, saved jobs, stock and memberships. Do not uninstall an existing installation or create new empty data over it. Never ask me to paste passwords, keys or pairing codes into chat. Leave OUTPUT, network sharing, printer/RIP settings and hot folders unchanged unless I explicitly ask to configure them.
 
 Help me open Ez Nest, add a local copy of a print-ready file, choose material, nest and save a test PDF. Keep the original artwork and bleed untouched. Do not print or send anything to production. For the Mac evaluation preview, follow its separate-machine and synthetic-file restrictions. Tell me what you verified and what still needs checking.</pre></details>
-  <a class="text-link source-link" href="https://github.com/ezdesigns/eznest">View source on GitHub <span aria-hidden="true">↗</span></a>
+  <a class="text-link source-link" href="setup.txt">Open the agent setup guide <span aria-hidden="true">↗</span></a>
 </div></section>
 
 <section id="faq" aria-labelledby="setup"><div class="wrap"><h2 id="setup">Questions?</h2>
@@ -121,7 +121,7 @@ Help me open Ez Nest, add a local copy of a print-ready file, choose material, n
       <p>Once running, you can also open <a href="http://127.0.0.1:8765/">EZNest on this computer</a>. Actual RIP, printing and cutting compatibility still needs shop validation. <a href="https://github.com/ezdesigns/eznest/releases/tag/v{{WINDOWS_VERSION}}">Release notes &amp; checksums</a>.</p>
     </details>
   <details class="q"><summary>How do updates work?</summary><p>New Windows installs check for releases and show an update notice. The person running the shop host downloads the update and runs the installer after everyone finishes. Keep the same installation and data folder; don’t uninstall first. Designers refresh their browsers and keep their saved jobs and shop access. Existing update opt-outs stay off until enabled in Settings.</p><p>Windows previews currently use manual installation and may show an unknown-publisher warning. Publishing a tested release makes an update available; changing code alone never restarts your shop. If you already have rc.10 or earlier, install this version once to get the new notices.</p></details>
-  <details class="q"><summary>Can my designers share materials?</summary><p>Yes. Install on one Windows shop host, enable access on your trusted shop network, and invite designers to its browser address. Their jobs stay separate; materials and stock are shared. Installing separate hosts creates separate shops.</p></details>
+  <details class="q"><summary>Can my designers share materials?</summary><p>Yes. Install on one Windows shop host, enable access on your trusted shop network, and invite designers to its browser address. Their jobs stay separate; materials and stock are shared. Save your rolls once, reserve material for a job, then confirm its use to subtract it from stock. Uploading or nesting alone does not deduct material. Installing separate hosts creates separate shops.</p></details>
   <details class="q"><summary>What files can I use?</summary><p>Upload a PDF or PDF-compatible AI file with print-ready artwork and identifiable vector cut lines. EZNest preserves existing bleed and original cut names/colors; it does not invent missing trim decisions. Save AI files with “Create PDF Compatible File” enabled. Final settings and RIP compatibility still need shop validation.</p><dl class="set"><div><dt>Hot folder</dt><dd>The folder your RIP watches</dd></div><div><dt>Material width</dt><dd>The width of your roll</dd></div><div><dt>Minimum gap</dt><dd>Space between pieces, including their existing bleed</dd></div><div><dt>Cut line colour</dt><dd>Name used for the cut path</dd></div><div><dt>Units</dt><dd>Millimetres or inches</dd></div></dl></details>
   <details class="q"><summary>How do I connect to OUTPUT?</summary><p><a href="https://output.jeezlabs.io/outpost/ez-nest">Sign in with <span translate="no">OUTPUT</span></a>, choose your shop, and generate a one-time pairing code. On the computer running EZNest, choose Connect to <span translate="no">OUTPUT</span> and paste the code. Check that <span translate="no">OUTPUT</span> lists the computer under the correct shop.</p><p>Activity and capacity sharing are separate opt-ins and stay off by default. Pairing does not enable job handoff or automatic inventory sync.</p></details>
  </div></div></section>
@@ -133,10 +133,10 @@ Help me open Ez Nest, add a local copy of a print-ready file, choose material, n
   <details class="credit"><summary>Credits &amp; licences</summary><p>Animations built with <a href="https://april-zhu.com/colorfigures">Colorfigures</a>, april-zhu.com/colorfigures. MIT License. Copyright &copy; 2026 April Zhu (Colorfigures, iso-glow). Copyright &copy; 2026 Tolga Cohce (iso-figure). Full licence text: <a href="LICENSE-colorfigures.txt">LICENSE-colorfigures.txt</a>. Apple icon: <a href="https://simpleicons.org/">Simple Icons</a>. Type: Archivo, <a href="../tokens/assets/OFL.txt">SIL Open Font License</a>.</p></details>
 </footer>
 <dialog id="download-dialog" class="download-dialog" aria-labelledby="download-title" aria-describedby="download-intro">
-  <div class="dialog-header"><div><p class="eyebrow">Get EZNest</p><h2 id="download-title">Ready for your first nest?</h2></div><button type="button" class="dialog-close" aria-label="Close download window">×</button></div>
-  <p id="download-intro">Choose your computer, run the installer, then open Ez Nest.</p>
+  <div class="dialog-header"><h2 id="download-title">Download EZNest</h2><button type="button" class="dialog-close" aria-label="Close download window">×</button></div>
+  <p id="download-intro">Choose your computer.</p>
   <div data-download-body></div>
-  <a class="text-link" href="#ai-setup">Want help? Set up with your AI <span aria-hidden="true">→</span></a>
+  <div class="download-agent"><p>Or let your AI help.</p><button type="button" class="ez-btn ez-btn--secondary" data-copy-setup data-status="dialog-copy-status" hidden>Copy instructions for your AI</button><span id="dialog-copy-status" role="status"></span><a class="text-link" href="setup.txt">Read the instructions →</a></div>
 </dialog>
 </body></html>
 
