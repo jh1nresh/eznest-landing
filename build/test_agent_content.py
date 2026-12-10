@@ -1,6 +1,7 @@
 """Validate published content formats and consistency, without external calls."""
 from datetime import date
 import gzip
+import hashlib
 import html
 from html.parser import HTMLParser
 import json
@@ -39,6 +40,14 @@ class Content(HTMLParser):
 
 
 class AgentContent(unittest.TestCase):
+    def test_output_uses_unchanged_local_originals(self):
+        assets = json.loads((ROOT / 'figures/output-source/assets.json').read_text())
+        self.assertEqual(len(assets), 11)
+        for asset in assets:
+            data = (DIST / 'prototype/output-art' / asset['path']).read_bytes()
+            self.assertEqual(len(data), asset['bytes'])
+            self.assertEqual(hashlib.sha256(data).hexdigest(), asset['sha256'])
+
     def test_agent_guide_matches_the_copyable_prompt(self):
         page = (DIST / 'index.html').read_text(encoding='utf-8')
         prompt, = re.findall(r'<pre id="setup-prompt">(.*?)</pre>', page, re.S)
@@ -194,13 +203,14 @@ class AgentContent(unittest.TestCase):
             'privacy.html', 'privacy.md', 'robots.txt', 'site.js',
             'sitemap.xml', 'social-preview.webp', 'setup.txt',
             'tokens/tokens.css', 'tokens/assets/Archivo.ttf', 'tokens/assets/OFL.txt',
-            'prototype/nesting.html', 'prototype/output-handoff.html',
+            'prototype/nesting.html', 'prototype/output-handoff.html', 'prototype/output-network.html',
         }
         actual = {p.relative_to(DIST).as_posix() for p in DIST.rglob('*') if p.is_file()}
         unexpected = {
             p for p in actual
             if p not in allowed_roots
             and not (p.startswith('prototype/stills/') and Path(p).suffix in ('.webp', '.svg'))
+            and not (p.startswith('prototype/output-art/') and Path(p).suffix == '.png')
         }
         self.assertEqual(unexpected, set(), f'unexpected files in dist/: {sorted(unexpected)}')
 

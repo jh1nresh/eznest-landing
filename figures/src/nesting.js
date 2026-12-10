@@ -189,7 +189,7 @@ function ezPlayTo(tEnd, onDone, opts = {}){
     ezUI.render(); ezRefresh(); setTimeout(loop, 33); };       // ~30 fps budget: the SVG is rebuilt each frame
   setTimeout(loop, 0); }
 function ezAutoplay(){ const st = ezSt; st.auto = true; if (st.t >= EZ_TOTAL - .01) st.t = 0;
-  const go = () => ezPlayTo(EZ_TOTAL, () => { st.loops++; if (!ezPresentation && st.loops < 2 && st.auto){ const id = st.run; setTimeout(() => { if (st.run === id && st.auto){ st.t = 0; go(); } }, 1200); } else { st.auto = false; ezUI.render(); ezRefresh(); } });
+  const go = () => ezPlayTo(EZ_TOTAL, () => { st.loops++; if ((ezPresentation || st.loops < 2) && st.auto){ const id = st.run; setTimeout(() => { if (st.run === id && st.auto){ st.t = 0; go(); } }, 1200); } else { st.auto = false; ezUI.render(); ezRefresh(); } });
   go(); ezRefresh(); }
 function ezStep(i){ const st = ezSt; if (st.auto) return; const n = ezDoneCount(st.t); if (i !== n + 1) return;
   if (st.t < EZ_E[0]) st.t = EZ_E[0]; ezPlayTo(EZ_E[i]); }

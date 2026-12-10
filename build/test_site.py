@@ -58,7 +58,8 @@ def check_files():
     for forbidden in ('Claim slot', 'maker line', 'gated', 'href="#"', 'Placeholder', '<form', '<input'):
         assert forbidden not in page, forbidden
     assert 'noindex' not in page
-    assert not list(DIST.rglob('*.py')) and not list(DIST.rglob('*.png'))
+    assert not list(DIST.rglob('*.py'))
+    assert all(p.is_relative_to(DIST / 'prototype/output-art') for p in DIST.rglob('*.png'))
     assert (DIST / 'tokens/assets/OFL.txt').stat().st_size > 4000
 
 
@@ -117,14 +118,13 @@ async def check_browser(base, channel, screenshots):
                     if await element.evaluate('e => Boolean(e.closest("#nesting"))'):
                         assert await frame.evaluate('''() => [document.documentElement, document.body]
                           .every(e => getComputedStyle(e).backgroundColor === 'rgba(0, 0, 0, 0)')'''), 'Opaque hero animation background'
-                    if 'output-handoff' in await element.get_attribute('data-src'):
-                        await frame.evaluate('seek(8.8)')
-                        assert await frame.evaluate('''() => {
-                            const label = [...document.querySelectorAll('.tag')]
-                              .find(e => e.textContent.includes('MADE NEARBY')).querySelector('rect');
-                            const r = label.getBoundingClientRect();
-                            return r.left >= 0 && r.right <= innerWidth;
-                        }'''), f'Clipped OUTPUT label at {width}'
+                    if 'output-network' in await element.get_attribute('data-src'):
+                        assert await frame.locator('.fleetStage').is_visible()
+                        assert await frame.locator('.fleetMachine').count() >= 2
+                        await frame.get_by_role('button', name='Next example').click()
+                        assert await frame.locator('.currentExample').inner_text() == 'A bigger job'
+                        await frame.get_by_role('button', name='Previous example').click()
+                        assert await frame.locator('.currentExample').inner_text() == 'A rush order'
                     await page.wait_for_timeout(250)
                     assert await element.evaluate('f => f.closest(".live").nextElementSibling.hidden'), 'Duplicate stills beside animation'
                     assert await element.evaluate('''f => {
@@ -146,7 +146,7 @@ async def check_browser(base, channel, screenshots):
                 assert await page.locator('.q').first.evaluate('(e)=>e.open')
                 if screenshots and width in (1440, 390):
                     for frame in page.frames[1:]:
-                        await frame.evaluate('window.seek(8.8)')
+                        await frame.evaluate('typeof window.seek === "function" && window.seek(8.8)')
                     await page.evaluate('scrollTo(0,0)')
                     await page.wait_for_timeout(300)
                     await page.screenshot(path=str(screenshots / f'landing-{width}.png'), full_page=True)
@@ -255,13 +255,33 @@ async def check_browser(base, channel, screenshots):
             assert await page.locator('#download-dialog').get_by_role('link', name='Read the instructions').is_visible()
             await page.context.close()
 
-            # Landing animations run once briefly, so no persistent pause control is needed.
+            # Continuous hero loops and the OUTPUT story both remain pausable.
             page = await new_page(viewport={'width': 1440, 'height': 900})
             await page.goto(base)
             for element in await page.locator('iframe').all():
                 await element.scroll_into_view_if_needed()
                 frame = await (await element.element_handle()).content_frame()
-                await frame.wait_for_function('ezSt.loops === 1 && !ezSt.auto && !ezSt.running', timeout=6500)
+                if 'nesting' in await element.get_attribute('data-src'):
+                    await frame.wait_for_function('ezSt.loops >= 2 && ezSt.auto', timeout=12500)
+                    motion = frame.get_by_role('button', name='Pause animation', exact=True)
+                    await motion.focus()
+                    await page.keyboard.press('Enter')
+                    paused = await frame.evaluate('ezSt.t')
+                    await page.wait_for_timeout(250)
+                    assert await frame.evaluate('ezSt.t') == paused
+                    await page.keyboard.press('Enter')
+                    assert await frame.evaluate('ezSt.auto')
+                else:
+                    await frame.wait_for_function('document.querySelector(".scene").dataset.phase === "1"', timeout=7500)
+                    motion = frame.get_by_role('button', name='Pause animation', exact=True)
+                    await motion.focus()
+                    await page.keyboard.press('Enter')
+                    assert await frame.locator('#fig').get_attribute('data-running') == 'false'
+                    await page.keyboard.press('Enter')
+                    assert await frame.locator('#fig').get_attribute('data-running') == 'true'
+                    for label in ('A bigger job', 'A distant delivery', 'Your spare capacity', 'A smaller run', 'A merch order', 'A rush order'):
+                        await frame.get_by_role('button', name='Next example').click()
+                        assert await frame.locator('.currentExample').inner_text() == label
                 assert await frame.locator('.act:visible').count() == 0
             await page.context.close()
 

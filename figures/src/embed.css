@@ -70,3 +70,6 @@ html.presentation body .actions{display:none!important}
 html.presentation [data-role="play"]{min-width:88px;background:transparent;border-color:transparent;font-size:12px;color:var(--muted)}
 html.presentation [data-role="play"]:hover{background:#edf4ff;border-color:transparent;color:var(--blue)}
 
+/* Continuous presentation motion can be paused from the keyboard. */
+.motion-control{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0}
+.motion-control:focus-visible{left:12px;top:12px;width:auto;height:auto;clip-path:none;z-index:10;padding:10px 14px;background:white;color:#182136;border:1px solid #006cf5;border-radius:6px;font:14px Arial}

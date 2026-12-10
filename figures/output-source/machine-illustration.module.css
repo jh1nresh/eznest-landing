@@ -1,0 +1,25 @@
+.machine, .computer { display: block; width: 100%; height: 100%; overflow: visible; }
+.paper { animation: paperFeed 2.4s linear infinite; }
+.film { animation: laminate 2.4s linear infinite; }
+.roller { animation: rollerTurn 1.5s linear infinite; }
+.cutterHead { animation: cutPass 3.6s ease-in-out infinite alternate; }
+.pressCard { animation: pressFeed 2.6s ease-in-out infinite; }
+.squeegee { animation: inkPull 2.2s ease-in-out infinite alternate; }
+.machine[data-running=false] * { animation-play-state: paused; }
+.screen { opacity: 0; }
+.computer[data-received=true] .screen { opacity: .3; }
+.computer[data-delayed=true][data-received=true] .screen { animation: receipt 2.8s ease-out both; }
+.computer[data-cycle=true] .screen { animation: screenReceipt 6s linear infinite; }
+.computer[data-running=false] .screen { animation-play-state: paused; }
+@keyframes paperFeed { from { transform: translate(0, -95px); } to { transform: translate(-35px, 95px); } }
+@keyframes laminate { from { transform: translate(15px, -80px); } to { transform: translate(-20px, 150px); } }
+@keyframes rollerTurn { to { transform: translateY(120px); } }
+@keyframes inkPull { 0%, 15% { transform: translate(0,0); } 85%, 100% { transform: translate(-165px,128px); } }
+@keyframes cutPass { 0%, 10% { transform: translate(-170px, -10px); } 45% { transform: translate(180px, 10px); } 70% { transform: translate(65px, 4px); } 100% { transform: translate(-100px, -6px); } }
+@keyframes pressFeed { 0%, 12% { transform: translate(-12px,-3px); opacity: 0; } 22% { opacity: 1; } 78%, 90% { transform: translate(52px,9px); opacity: 1; } 100% { transform: translate(52px,9px); opacity: 0; } }
+@keyframes screenReceipt { 0%, 43%, 100% { opacity: 0; } 48%, 80% { opacity: .3; } 95% { opacity: 0; } }
+@keyframes receipt { 0%, 74% { opacity: 0; } 86%, 100% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) {
+  .machine *, .computer * { animation: none !important; }
+  .computer[data-cycle=true] .screen, .computer[data-received=true] .screen { opacity: .3; }
+}

@@ -279,3 +279,18 @@ details.q a:hover{color:var(--output-blue)}
 .ai-content .prompt-details{margin-top:12px}
 .ai-content .text-link{font-size:12px}
 @media(max-width:799px){.ai-setup{margin-inline:auto;text-align:center}.ai-content{text-align:left}}
+
+/* The OUTPUT walkthrough needs a full horizontal stage. */
+.output .box{display:flex;flex-direction:column;align-items:stretch;gap:36px}
+.output-heading{display:grid;grid-template-columns:1fr 1.35fr;gap:72px;align-items:start}
+.output-intro{margin:0;max-width:47ch}
+.output-benefits{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:24px 0 0}
+.output-benefits>div+div{margin-top:0}
+.output .live{background:transparent;border-radius:0}
+.output .live iframe{height:460px}
+.output-cta{text-align:center}.output-cta .ez-btn{margin-top:0}
+.output-fallback{grid-template-columns:repeat(3,minmax(0,1fr))}
+.output-fallback img{max-width:180px;height:180px;object-fit:contain;margin:auto}
+.output-fallback figure{text-align:center;border:0;background:transparent}
+@media(max-width:799px){.output-heading{grid-template-columns:1fr;gap:22px}.output .box{gap:28px}.output .live iframe{height:960px}.output-fallback{grid-template-columns:1fr}}
+@media(max-width:420px){.output-benefits{grid-template-columns:1fr;gap:18px}}

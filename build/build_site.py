@@ -62,10 +62,13 @@ def build_site(root=ROOT, dest=DEST, settings=None, rebuild_figures=True):
         'tokens/assets/OFL.txt': 'tokens/assets/OFL.txt',
         'prototype/nesting.html': 'prototype/nesting.html',
         'prototype/output-handoff.html': 'prototype/output-handoff.html',
+        'prototype/output-network.html': 'prototype/output-network.html',
     }
     files.update({str(p.relative_to(root)): str(p.relative_to(root))
                   for p in sorted((root / 'prototype/stills').iterdir())
                   if p.suffix in ('.webp', '.svg')})
+    files.update({str(p.relative_to(root)): str(p.relative_to(root))
+                  for p in sorted((root / 'prototype/output-art').rglob('*.png'))})
     written = set()
     for source, target in files.items():
         out = dest / target

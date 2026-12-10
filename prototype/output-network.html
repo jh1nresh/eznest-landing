@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en" class="embed"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How OUTPUT connects print shops</title>
+<link rel="stylesheet" href="../tokens/tokens.css"><style>.surface {
+  --ink: var(--output-ink);
+  --muted: var(--output-muted);
+  --accent: var(--output-blue);
+  --income-accent: var(--output-green);
+  --accent-hover: var(--output-blue-hover);
+  --accent-shadow: var(--output-blue-shadow);
+  min-height: 100svh;
+  color: var(--ink);
+  background: var(--output-paper);
+  font: 15px/1.5 'OUTPUT Shop', 'OUTPUT Shop Fallback', Arial, sans-serif;
+}
+.surface * { box-sizing: border-box; }
+.surface a { color: inherit; text-decoration: none; }
+.surface button { font: inherit; cursor: pointer; }
+.surface a:focus-visible, .surface button:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+.header { max-width: 1320px; height: 90px; padding: 27px 42px; margin: auto; display: flex; align-items: center; }
+.brand { display: inline-block; position: relative; font-size: 25px; font-weight: 800; letter-spacing: -1px; line-height: 1.05; }
+.brand small { display: block; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: max-content; white-space: nowrap; text-align: center; font: 8px/1.3 'OUTPUT Shop', Arial, sans-serif; color: var(--output-muted); letter-spacing: 1.6px; padding-left: 1.6px; margin-top: 7px; }
+.landing { max-width: 1280px; padding: 0 40px; margin: auto; }
+.hero { text-align: center; padding: 65px 0 76px; }
+.hero h1 { font-size: clamp(64px, 10vw, 136px); font-weight: 800; line-height: .98; letter-spacing: -.066em; margin: 0; }
+.sectionHeading h2 span { color: var(--accent); }
+.heroPayoff { display: flex; align-items: center; justify-content: center; gap: .2em; color: var(--accent); }
+.hero > p { color: var(--muted); font-size: 17px; line-height: 1.7; margin: 23px auto 0; max-width: 580px; }
+.heroActions { display: flex; align-items: center; justify-content: center; margin-top: 30px; }
+.heroActions > button, .heroActions > a { border: 0; border-radius: 8px; background: var(--accent); color: #fffdf6; padding: 13px 20px; font-size: 14px; font-weight: 600; box-shadow: 0 4px 0 var(--accent-shadow); transition: transform 140ms var(--ease-out), background-color 150ms ease, box-shadow 140ms var(--ease-out); }
+.heroActions > button:not(:disabled):active, .heroActions > a:active { transform: translateY(2px) scale(.98); box-shadow: 0 2px 0 var(--accent-shadow); }
+@media (hover: hover) and (pointer: fine) { .heroActions > button:hover, .heroActions > a:hover { background: var(--accent-hover); } }
+.heroActions > button:disabled { opacity: .55; cursor: wait; }
+.demo { position: relative; scroll-margin-top: 24px; padding: 34px 0 30px; }
+.sectionHeading { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 35px; padding-bottom: 26px; border-bottom: 1px solid var(--output-line); }
+.sectionHeading h2 { font-size: 29px; font-weight: 650; letter-spacing: -.04em; line-height: 1.2; margin: 0; }
+.storyControls { position: relative; display: flex; align-items: center; justify-content: center; gap: 4px; width: fit-content; max-width: 100%; margin: 32px auto 0; }
+.surface .exampleArrow { border: 0; background: none; color: #3e4855; filter: none; box-shadow: none; }
+.surface .exampleArrow { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 8px; flex-shrink: 0; font-size: 24px; font-weight: 300; transition: transform 140ms var(--ease-out), background-color 150ms ease, color 150ms ease; }
+.surface .exampleArrow span { display: block; line-height: 1; transform: translateY(-1px); }
+.surface .exampleArrow:active { transform: scale(.94); }
+.currentExample { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 200px; min-height: 44px; padding: 4px 8px; color: #3e4855; font-size: 13px; }
+@media (hover: hover) and (pointer: fine) { .surface .exampleArrow:hover { color: var(--accent); background: var(--output-blue-wash); } }
+/* Keyboard/screen-reader motion control, outside the visible scenario row. */
+.motionControl { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.motionControl:focus-visible { width: auto; height: auto; padding: 8px 12px; clip-path: none; z-index: 2; background: #f7f9f8; color: var(--ink); }
+.scene { padding-top: 0; }
+.storyBrief { margin: 0 auto 26px; max-width: 950px; text-align: center; }
+.order { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 88px; margin: 0 auto; }
+.order > img { width: 84px; height: 68px; flex-shrink: 0; object-fit: contain; animation: detailSwap 240ms var(--ease-out) both; }
+.order h3 { font-size: 24px; line-height: 1.9; font-weight: 400; letter-spacing: -.7px; margin: 0; text-wrap: balance; }
+.order mark { display: inline-block; max-width: 100%; color: var(--output-green); background: var(--output-green-wash); border-radius: 6px; padding: 1px 9px; line-height: 1.55; white-space: nowrap; animation: detailSwap 240ms var(--ease-out) both; }
+.order mark[data-kind=when] { color: var(--ink); background: #e9e6dd; }
+.order mark[data-kind=where] { color: var(--ink); background: #e9e6dd; }
+.fleetStage { display: grid; grid-template-columns: minmax(0, 1fr) 40px 180px 40px minmax(0, 1fr); gap: 18px; align-items: center; max-width: 1080px; margin: auto; }
+.shop { min-width: 0; text-align: center; }
+.shop h4, .output h4 { font-size: 14px; line-height: 20px; font-weight: 600; color: #3e4855; margin: 0 0 12px; overflow-wrap: anywhere; }
+.contextBubble { position: relative; display: grid; place-items: center; min-height: 62px; max-width: 250px; padding: 9px 13px; margin: 0 auto 14px; background: var(--output-paper); border: 1px solid var(--output-line); border-radius: 9px; color: #3e4855; font-size: 12px; line-height: 1.5; opacity: 0; visibility: hidden; transition: opacity 200ms var(--ease-out), visibility 200ms; }
+.contextBubble::after { content: ''; position: absolute; bottom: -5px; left: calc(50% - 4px); width: 8px; height: 8px; background: var(--output-paper); border-right: 1px solid var(--output-line); border-bottom: 1px solid var(--output-line); transform: rotate(45deg); }
+.contextBubble[data-active=true] { opacity: 1; visibility: visible; }
+.contextBubble span { animation: detailSwap 200ms var(--ease-out) both; }
+.fleet { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); align-items: center; min-height: 180px; gap: 0 8px; }
+.fleet[data-count='1'] { grid-template-columns: minmax(0, 1fr); max-width: 200px; margin: auto; }
+.fleetMachine { min-width: 0; }
+.shop[data-waiting=true] .equipment { opacity: .7; }
+.machineArt { position: relative; height: 112px; }
+.equipment { display: block; width: 100%; height: 100%; object-fit: contain; }
+.fleetMachine[data-support=true] .equipment { padding-top: 22px; }
+.machineName { display: block; font-size: 12px; margin-top: 6px; color: var(--output-muted); overflow-wrap: anywhere; }
+.machineCaption { display: flex; justify-content: center; align-items: center; gap: 4px; margin-top: 5px; color: var(--output-muted); font: 11px/1.4 'OUTPUT Shop', 'OUTPUT Shop Fallback', Arial, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.machineCaption i { width: 4px; height: 4px; background: #91aaa0; flex-shrink: 0; }
+.machineCaption[data-working=true] { color: #865613; }
+.machineCaption[data-working=true] i { background: #c19753; }
+.machineCaption[data-assigned=true] { color: var(--output-green); }
+.machineCaption[data-assigned=true] i { background: var(--output-green); }
+.output { min-width: 0; text-align: center; }
+.output h4 { letter-spacing: 1px; color: var(--accent); }
+.outputArt { min-height: 180px; display: grid; place-items: center; padding-bottom: 22px; }
+.output[data-awake=false] img { opacity: .75; }
+.outputArt > img { display: block; width: 180px; height: 180px; max-width: 100%; object-fit: contain; }
+/* Keep the original stepped transfer rhythm with flat spot-ink dots. */
+.transfer { display: flex; align-items: center; justify-content: center; gap: 7px; height: 24px; margin-top: 62px; }
+.transfer i { display: block; flex: 0 0 8px; height: 8px; background: var(--accent); border-radius: 1px; opacity: .2; }
+.transfer[data-active=true] i { animation: dialup .9s steps(1, end) infinite; }
+.transfer[data-active=true] i:nth-child(2) { animation-delay: .15s; }
+.transfer[data-active=true] i:nth-child(3) { animation-delay: .3s; }
+.value { margin: 76px 0 0; padding: 48px 56px 56px; border: 1px solid var(--output-line); border-radius: 24px; background: var(--output-paper); scroll-margin-top: 30px; }
+.valueHeading { padding-bottom: 32px; border-bottom: 1px solid var(--output-line); }
+.valueHeading h2 { font-size: clamp(38px,4vw,54px); line-height: 1.08; letter-spacing: -2px; font-weight: 650; margin: 0; }
+.valueHeading h2 span { color: var(--accent); }
+.exchange { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 190px minmax(0,1fr); grid-template-rows: 180px 92px 180px; align-items: center; column-gap: 40px; max-width: 850px; margin: 50px auto 0; }
+.exchangeComputer { position: relative; width: 174px; max-width: 100%; justify-self: center; grid-column: 2; }
+.sendingComputer { grid-row: 1; }
+.receivingComputer { grid-row: 3; }
+.sendBenefit { grid-column: 1; grid-row: 1; }
+.receiveBenefit { grid-column: 3; grid-row: 3; }
+.exchange img { display: block; object-fit: contain; }
+.exchangeComputer > svg { width: 100%; height: auto; }
+.exchangeEarnings { position: absolute; top: -6px; left: 50%; transform: translate(-50%, -14px); color: var(--output-green-bright); font: 800 26px/1 'OUTPUT Shop', Arial, sans-serif; letter-spacing: -1px; white-space: nowrap; text-shadow: 0 2px 0 #e3ffed, 0 0 16px #31e87b40; pointer-events: none; }
+.exchangeEarnings::before, .exchangeEarnings::after { content: ''; position: absolute; top: 10px; width: 4px; height: 4px; background: #39cf77; }
+.exchangeEarnings::before { left: -11px; box-shadow: -4px -8px #83e4a9; }
+.exchangeEarnings::after { right: -11px; box-shadow: 4px -8px #83e4a9; }
+.exchangeFileTrack { position: absolute; top: 136px; bottom: 136px; left: calc(50% + 24px); width: 52px; pointer-events: none; container-type: size; }
+.exchangeFile { position: absolute; width: 52px; height: 52px; top: 0; transform: translate3d(0, calc(50cqh - 50%), 0); }
+.exchange .exchangeTransfer { grid-column: 2; grid-row: 2; flex-direction: column; height: 72px; margin: 0; gap: 10px; }
+.exchange .exchangeTransfer i { flex-basis: 8px; width: 8px; height: 8px; }
+/* File steps downward once, rewards both shops, then resets while invisible. */
+.exchange .exchangeFile { animation: exchangeFile 6s steps(8, end) infinite; }
+.exchange .exchangeEarnings { animation: exchangeEarn 6s cubic-bezier(.16, 1, .3, 1) infinite; }
+.exchange .exchangeTransfer i { animation: exchangeLeft 6s steps(1, end) infinite; }
+.exchange .exchangeTransfer i:nth-child(2) { animation-name: exchangeMiddle; }
+.exchange .exchangeTransfer i:nth-child(3) { animation-name: exchangeRight; }
+.exchange[data-running=false] * { animation-play-state: paused; }
+.valueNumber { font: 11px 'OUTPUT Shop', Arial, sans-serif; letter-spacing: 1px; color: var(--accent); }
+.sendBenefit h3 { color: var(--output-blue-hover); }
+.receiveBenefit h3 { color: var(--output-green); }
+.receiveBenefit .valueNumber { color: var(--accent); }
+.exchange h3 { font-size: 25px; line-height: 1.15; letter-spacing: -.7px; font-weight: 650; margin: 13px 0; }
+.exchange p { color: var(--muted); font-size: 13px; line-height: 1.7; margin: 0; max-width: 250px; }
+.exchange a { display: inline-block; margin-top: 18px; font-size: 12px; color: var(--ink); }
+.exchange a span { margin-left: 8px; }
+.closing { margin-top: 40px; background: var(--output-paper); color: var(--ink); }
+.closingCta { max-width: 1280px; margin: auto; padding: 60px 40px 64px; display: flex; justify-content: space-between; align-items: flex-start; gap: 48px; }
+.closingCta h2 { margin: 0; font: 650 clamp(30px, 3.3vw, 46px)/1.1 'OUTPUT Shop', Arial, sans-serif; letter-spacing: -1.5px; }
+.closingAction { width: 240px; max-width: 100%; padding-top: 4px; flex-shrink: 0; }
+.closingAction p { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
+.closingAction > a, .closingAction > button { display: inline-block; font: 600 13px/1.5 'OUTPUT Shop', Arial, sans-serif; color: var(--output-paper); background: var(--accent); border: 0; border-radius: 8px; padding: 12px 18px; transition: transform 160ms var(--ease-out), background-color 150ms ease; }
+.closingAction > a:active, .closingAction > button:not(:disabled):active { transform: scale(.97); }
+.closingAction > button:disabled { opacity: .55; cursor: wait; }
+.closing button:focus-visible, .closing a:focus-visible { outline-color: var(--accent); }
+.footer { max-width: 1200px; padding: 24px 0 calc(30px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--output-line); margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 18px; font-size: 11px; color: var(--muted); }
+.footerNav { display: flex; flex-wrap: wrap; gap: 14px; }
+.sandboxNote { flex: 1 0 100%; margin: 0; font-size: 12px; line-height: 1.45; color: var(--ink); }
+.forShops { max-width: 760px; margin: 0 auto; padding: 28px 42px 8px; }
+.forShops h2 { margin: 0 0 12px; font: 750 32px/1.1 'OUTPUT Shop', Arial, sans-serif; letter-spacing: -.04em; }
+.forShops ol { margin: 0 0 14px; padding-left: 18px; font-size: 14px; line-height: 1.65; }
+.forShops a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .footer a:hover, .exchange a:hover { text-decoration: underline; text-underline-offset: 4px; } }
+@keyframes exchangeFile {
+  0% { transform: translate3d(0, -50%, 0); opacity: 0; }
+  6% { transform: translate3d(0, -50%, 0); opacity: 1; }
+  42% { transform: translate3d(0, calc(100cqh - 50%), 0); opacity: 1; }
+  46%, 100% { transform: translate3d(0, calc(100cqh - 50%), 0); opacity: 0; }
+}
+@keyframes exchangeEarn {
+  0%, 46% { opacity: 0; transform: translate(-50%, 10px) scale(.85); }
+  51% { opacity: 1; transform: translate(-50%, -17px) scale(1.12); }
+  57%, 76% { opacity: 1; transform: translate(-50%, -14px) scale(1); }
+  90%, 100% { opacity: 0; transform: translate(-50%, -38px) scale(.96); }
+}
+@keyframes exchangeLeft { 0%, 18%, 100% { opacity: .2; } 6% { opacity: 1; } }
+@keyframes exchangeMiddle { 0%, 30%, 100% { opacity: .2; } 18% { opacity: 1; } }
+@keyframes exchangeRight { 0%, 42%, 100% { opacity: .2; } 30% { opacity: 1; } }
+@keyframes dialup { 0%, 70% { opacity: .2; } 15%, 50% { opacity: 1; } }
+@keyframes detailSwap { from { transform: translateY(4px) scale(.98); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+@media (max-width: 1120px) {
+  .fleetStage { gap: 10px; grid-template-columns: minmax(0, 1.4fr) 24px 140px 24px minmax(0, 1fr); }
+  .outputArt > img { width: 150px; height: 150px; }
+  .machineArt { height: 105px; }
+  .machineCaption { font-size: 10px; gap: 3px; }
+  .value { padding: 36px; }
+  .exchange { column-gap: 24px; }
+  .footer { margin: 0 40px; }
+}
+@media (max-width: 799px) {
+  .header { padding: 25px 24px; height: 88px; }
+  .landing { padding: 0 24px; }
+  .hero { padding: 44px 0 54px; }
+  .hero h1 { font-size: clamp(64px, 10.5vw, 84px); }
+  .hero > p { font-size: 15px; }
+  .demo { padding: 27px 0; }
+  .sectionHeading { align-items: flex-start; }
+  .sectionHeading h2 { font-size: 26px; }
+  .fleetStage { grid-template-columns: 1fr; gap: 8px; max-width: 360px; }
+  .shop { width: 100%; }
+  .shop h4, .output h4 { margin-bottom: 10px; }
+  .fleet { min-height: 153px; max-width: 335px; margin: auto; }
+  .machineArt { height: 102px; }
+  .transfer { height: 34px; flex-direction: column; gap: 5px; margin-top: 0; }
+  .transfer i { flex-basis: 7px; width: 7px; height: 7px; }
+  .outputArt { min-height: 118px; padding-bottom: 0; }
+  .outputArt > img { width: 150px; height: 150px; }
+  .contextBubble { min-height: 55px; margin-bottom: 12px; }
+  .order h3 { font-size: 23px; }
+  .storyBrief { margin-bottom: 24px; }
+  .value { margin-top: 54px; padding: 32px; }
+  .valueHeading h2 { font-size: 44px; }
+  .exchange { grid-template-columns: 135px minmax(0,1fr); grid-template-rows: 180px 70px 180px; column-gap: 28px; margin-top: 36px; }
+  .exchangeComputer, .exchange .exchangeTransfer { grid-column: 1; }
+  .sendBenefit, .receiveBenefit { grid-column: 2; }
+  .exchangeFileTrack { left: 77px; }
+  .exchange h3 { font-size: 23px; }
+  .closingCta { flex-direction: column; gap: 30px; padding: 44px 24px; }
+  .footer { margin: 0 24px; }
+}
+@media (max-width: 520px) {
+  .header { padding: 22px 20px; height: 81px; }
+  .brand { font-size: 23px; }
+  .landing { padding: 0 17px; }
+  .hero { padding: 40px 0 50px; }
+  .hero h1 { font-size: clamp(50px, 15.5vw, 72px); }
+  .hero > p { font-size: 14px; margin-top: 19px; }
+  .sectionHeading { display: block; margin-bottom: 25px; padding-bottom: 21px; }
+  .sectionHeading h2 { font-size: 25px; }
+  .demo { padding: 25px 0; }
+  .storyControls { gap: 0; }
+  .currentExample { min-width: 196px; padding: 4px 6px; gap: 6px; }
+  .order { display: block; margin: 0 auto 14px; max-width: 335px; min-height: 140px; }
+  .order > img { width: 80px; height: 64px; display: block; margin: 0 auto 6px; }
+  .order h3 { font-size: 21px; letter-spacing: -.65px; }
+  .order mark { padding: 1px 7px; white-space: normal; overflow-wrap: anywhere; }
+  .forShops { padding: 24px 0 8px; }
+  .exchange { grid-template-columns: 94px minmax(0,1fr); column-gap: 17px; }
+  .exchangeComputer { width: 100px; }
+  .exchangeFileTrack { left: 49px; }
+  .exchange h3 { font-size: 20px; }
+  .exchange p { font-size: 12px; }
+  .exchange a { margin-top: 12px; font-size: 11px; }
+  .valueHeading h2 { font-size: 36px; max-width: 250px; }
+  .value { padding: 28px 20px; border-radius: 20px; }
+  .closingCta { padding: 40px 20px; }
+  .footer { margin: 0 17px; font-size: 9px; flex-wrap: wrap; gap: 14px; }
+}
+@media (max-width: 360px) {
+  .order h3 { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .surface *, .surface *::before, .surface *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* The approved shop flow uses white paper and quiet, off-white groups. */
+.value{background:var(--output-wash)}.closingAction>a{display:inline-block;border:0;border-radius:7px;background:var(--accent);color:white;padding:13px 20px;font-size:13px;font-weight:600;text-decoration:none}@media (hover: hover) and (pointer: fine){.closingAction>a:hover{background:var(--accent-hover)}}.closingCta h2{color:var(--output-ink)}
+
+/* Match the landing account action without changing workspace wallet/status colors. */
+.machine, .computer { display: block; width: 100%; height: 100%; overflow: visible; }
+.paper { animation: paperFeed 2.4s linear infinite; }
+.film { animation: laminate 2.4s linear infinite; }
+.roller { animation: rollerTurn 1.5s linear infinite; }
+.cutterHead { animation: cutPass 3.6s ease-in-out infinite alternate; }
+.pressCard { animation: pressFeed 2.6s ease-in-out infinite; }
+.squeegee { animation: inkPull 2.2s ease-in-out infinite alternate; }
+.machine[data-running=false] * { animation-play-state: paused; }
+.screen { opacity: 0; }
+.computer[data-received=true] .screen { opacity: .3; }
+.computer[data-delayed=true][data-received=true] .screen { animation: receipt 2.8s ease-out both; }
+.computer[data-cycle=true] .screen { animation: screenReceipt 6s linear infinite; }
+.computer[data-running=false] .screen { animation-play-state: paused; }
+@keyframes paperFeed { from { transform: translate(0, -95px); } to { transform: translate(-35px, 95px); } }
+@keyframes laminate { from { transform: translate(15px, -80px); } to { transform: translate(-20px, 150px); } }
+@keyframes rollerTurn { to { transform: translateY(120px); } }
+@keyframes inkPull { 0%, 15% { transform: translate(0,0); } 85%, 100% { transform: translate(-165px,128px); } }
+@keyframes cutPass { 0%, 10% { transform: translate(-170px, -10px); } 45% { transform: translate(180px, 10px); } 70% { transform: translate(65px, 4px); } 100% { transform: translate(-100px, -6px); } }
+@keyframes pressFeed { 0%, 12% { transform: translate(-12px,-3px); opacity: 0; } 22% { opacity: 1; } 78%, 90% { transform: translate(52px,9px); opacity: 1; } 100% { transform: translate(52px,9px); opacity: 0; } }
+@keyframes screenReceipt { 0%, 43%, 100% { opacity: 0; } 48%, 80% { opacity: .3; } 95% { opacity: 0; } }
+@keyframes receipt { 0%, 74% { opacity: 0; } 86%, 100% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) {
+  .machine *, .computer * { animation: none !important; }
+  .computer[data-cycle=true] .screen, .computer[data-received=true] .screen { opacity: .3; }
+}
+
+html,body{margin:0;background:transparent}.surface{min-height:0;--output-green:#28704b;--output-green-wash:#eaf4ec}
+.demo{padding:12px 6px 0}.scene{min-width:0}.storyControls{margin-top:20px}
+[data-running=false] *{animation-play-state:paused!important}
+@media(max-width:799px){.contextBubble{visibility:visible;opacity:1}.fleetStage{gap:0}.transfer{margin:0;height:16px}.outputArt{min-height:100px;padding:0}.outputArt>img{width:100px;height:100px}.fleet{min-height:135px}.storyBrief{margin-bottom:16px}}
+</style></head>
+<body class="surface"><main class="demo" id="fig" aria-label="OUTPUT example jobs">
+<button class="motionControl" type="button" aria-pressed="false">Pause animation</button>
+<div class="scene"></div>
+<div class="storyControls"><button class="exampleArrow" type="button" data-direction="-1" aria-label="Previous example"><span aria-hidden="true">←</span></button><span class="currentExample"></span><button class="exampleArrow" type="button" data-direction="1" aria-label="Next example"><span aria-hidden="true">→</span></button></div>
+<noscript><p>Send work to a partner with the right equipment, or get paid to produce work for other shops.</p></noscript>
+</main><script>// Static rendering of OUTPUT machine illustrations and example jobs. See figures/output-source/README.md.
+const outputDemo = {"demoJobs":[{"id":"rush","tab":"A rush order","icon":"rush-icon","orderIcon":"vinyl-stickers","product":"200 vinyl stickers","destination":"Austin","deadline":"tomorrow","quantity":200,"unit":"stickers","direction":"outgoing","sourceShop":"Your shop","sourceContext":"All three machines are booked for two days.","sourceMachines":[{"id":"printer","kind":"vinyl","state":"busy","note":"Booked 2 days"},{"id":"laminator","kind":"laminator","state":"busy","note":"Booked 2 days"},{"id":"cutter","kind":"cutter","state":"busy","note":"Booked 2 days"}],"outputContext":"OUTPUT finds a shop with time today.","targetShop":"A nearby shop","targetContext":"Your partner makes the stickers by tomorrow.","targetMachines":[{"id":"nearby-printer","kind":"vinyl","state":"ready","allocation":200}]},{"id":"wide","tab":"A bigger job","icon":"size-icon","orderIcon":"event-backdrop","product":"a 10-foot-wide backdrop","destination":"Austin","deadline":"Saturday","quantity":1,"unit":"backdrop","direction":"outgoing","sourceShop":"Your shop","sourceContext":"Your 54-inch printer is too narrow.","sourceMachines":[{"id":"printer","kind":"vinyl","state":"unsuited","note":"Too narrow"},{"id":"laminator","kind":"laminator","state":"ready"},{"id":"cutter","kind":"cutter","state":"ready"}],"outputContext":"OUTPUT finds a wider printer.","targetShop":"A partner shop","targetContext":"Your partner makes the seamless backdrop.","targetMachines":[{"id":"superwide","kind":"superwide","state":"ready","allocation":1}]},{"id":"local","tab":"A distant delivery","icon":"delivery-icon","orderIcon":"event-stickers","product":"200 event stickers","destination":"Los Angeles","deadline":"Friday","quantity":200,"unit":"stickers","direction":"outgoing","sourceShop":"Your shop · Austin","sourceContext":"Your customer’s event is across the country.","sourceMachines":[{"id":"printer","kind":"vinyl","state":"ready","note":"Available here"},{"id":"laminator","kind":"laminator","state":"ready"},{"id":"cutter","kind":"cutter","state":"ready"}],"outputContext":"OUTPUT finds a printer near the event.","targetShop":"A shop · Los Angeles","targetContext":"The LA shop makes and delivers the stickers.","targetMachines":[{"id":"la-printer","kind":"vinyl","state":"ready","allocation":200}]},{"id":"capacity","tab":"Your spare capacity","icon":"earn-icon","orderIcon":"vinyl-stickers","product":"300 vinyl stickers","destination":"Austin","deadline":"tomorrow","quantity":300,"unit":"stickers","direction":"incoming","sourceShop":"Another print shop","sourceContext":"The other shop’s printer is booked.","sourceMachines":[{"id":"busy-printer","kind":"vinyl","state":"busy","note":"Booked 2 days"}],"outputContext":"OUTPUT matches their job to your open time.","targetShop":"Your shop","targetContext":"You fill your idle time with paid work.","targetMachines":[{"id":"printer","kind":"vinyl","state":"ready","note":"Idle","allocation":300},{"id":"laminator","kind":"laminator","state":"ready"},{"id":"cutter","kind":"cutter","state":"ready"}]},{"id":"small","tab":"A smaller run","icon":"cards-icon","orderIcon":"cards-icon","product":"100 business cards","destination":"Austin","deadline":"Friday","quantity":100,"unit":"business cards","direction":"outgoing","sourceShop":"Your shop","sourceContext":"You design the cards and need a print partner.","sourceMachines":[{"id":"design-desk","kind":"design","state":"ready","note":"Artwork ready"}],"outputContext":"OUTPUT finds a digital press in Austin.","targetShop":"A partner shop · Austin","targetContext":"Your partner prints and trims the cards.","targetMachines":[{"id":"digital-press","kind":"sheetfed","state":"ready","allocation":100}]},{"id":"merch","tab":"A merch order","icon":"tshirts","orderIcon":"tshirts","product":"100 printed T-shirts","destination":"Austin","deadline":"Friday","quantity":100,"unit":"T-shirts","direction":"outgoing","sourceShop":"Your shop","sourceContext":"You have the design, but no T-shirt press.","sourceMachines":[{"id":"printer","kind":"vinyl","state":"unsuited","note":"Vinyl only"},{"id":"laminator","kind":"laminator","state":"ready"},{"id":"cutter","kind":"cutter","state":"ready"}],"outputContext":"OUTPUT finds a shop that prints T-shirts.","targetShop":"A screen-print shop","targetContext":"Your partner prints the shirts. You keep the customer.","targetMachines":[{"id":"shirt-press","kind":"screenpress","state":"ready","allocation":100}]}],"machineNames":{"vinyl":"Printer","superwide":"Superwide printer","cutter":"Flatbed cutter","laminator":"Laminator","sheetfed":"Digital press","design":"Design studio","screenpress":"Screen-print press"},"storyDurations":[5200,2500,3000,1000,2200,5000],"drawings":{"vinyl-false":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"vinyl\" data-working=\"false\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M252 440 L704 475 L668 643 L173 596 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v2/printer.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image></svg>","vinyl-true":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"vinyl\" data-working=\"true\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M252 440 L704 475 L668 643 L173 596 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v2/printer.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image><g clip-path=\"url(#«R0»-sheet)\"><path fill=\"#fbf9f0\" d=\"M140 430H750V690H140Z\"></path><g class=\"paper\" fill=\"none\" stroke=\"#28704b\" stroke-width=\"10\"><g transform=\"translate(0 -190)\"><path d=\"M269 488c-66 33-61 99-1 100 66 5 95-87 48-104-16-7-33-3-47 4Z\"></path><path d=\"M427 501c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path><path d=\"M586 514c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path></g><g transform=\"translate(0 0)\"><path d=\"M269 488c-66 33-61 99-1 100 66 5 95-87 48-104-16-7-33-3-47 4Z\"></path><path d=\"M427 501c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path><path d=\"M586 514c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path></g><g transform=\"translate(0 190)\"><path d=\"M269 488c-66 33-61 99-1 100 66 5 95-87 48-104-16-7-33-3-47 4Z\"></path><path d=\"M427 501c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path><path d=\"M586 514c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path></g></g></g></svg>","superwide-false":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"superwide\" data-working=\"false\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M252 440 L704 475 L668 643 L173 596 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v2/printer.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image></svg>","superwide-true":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"superwide\" data-working=\"true\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M252 440 L704 475 L668 643 L173 596 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v2/printer.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image><g clip-path=\"url(#«R0»-sheet)\"><path fill=\"#fbf9f0\" d=\"M140 430H750V690H140Z\"></path><g class=\"paper\" fill=\"none\" stroke=\"#28704b\" stroke-width=\"10\"><g transform=\"translate(0 -190)\"><path d=\"M269 488c-66 33-61 99-1 100 66 5 95-87 48-104-16-7-33-3-47 4Z\"></path><path d=\"M427 501c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path><path d=\"M586 514c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path></g><g transform=\"translate(0 0)\"><path d=\"M269 488c-66 33-61 99-1 100 66 5 95-87 48-104-16-7-33-3-47 4Z\"></path><path d=\"M427 501c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path><path d=\"M586 514c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path></g><g transform=\"translate(0 190)\"><path d=\"M269 488c-66 33-61 99-1 100 66 5 95-87 48-104-16-7-33-3-47 4Z\"></path><path d=\"M427 501c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path><path d=\"M586 514c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path></g></g></g></svg>","cutter-false":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"cutter\" data-working=\"false\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M284 444 L738 484 L654 662 L188 609 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v2/cutter.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image></svg>","cutter-true":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"cutter\" data-working=\"true\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M284 444 L738 484 L654 662 L188 609 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path><path fill=\"black\" d=\"M516 297 Q538 266 573 278 L647 279 L643 382 L580 402 L566 440 L535 438 L526 402 L510 385Z\"></path></mask></defs><g stroke=\"#182136\" stroke-width=\"10\" stroke-linejoin=\"round\"><path fill=\"#fff\" stroke=\"none\" d=\"M505 367L653 382V449H505Z\"></path><path fill=\"#fff\" d=\"M500 290L659 300L659 399L501 388Z\"></path><path d=\"M500 324L660 334M500 363L660 373\" stroke-width=\"22\"></path></g><image href=\"output-art/print-v2/cutter.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image><g class=\"cutterHead\"><image href=\"output-art/print-v2/cutter.png\" width=\"1000\" height=\"1000\" clip-path=\"url(#«R0»-head)\"></image></g></svg>","laminator-false":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"laminator\" data-working=\"false\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M284 444 L738 484 L654 662 L188 609 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v2/laminator.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image></svg>","laminator-true":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"laminator\" data-working=\"true\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M284 444 L738 484 L654 662 L188 609 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v2/laminator.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image><g clip-path=\"url(#«R0»-sheet)\"><path fill=\"#fffef8\" d=\"M140 430H750V690H140Z\"></path><g class=\"paper\" fill=\"none\" stroke=\"#b58d30\" stroke-width=\"10\"><g transform=\"translate(0 -190)\"><path d=\"M269 488c-66 33-61 99-1 100 66 5 95-87 48-104-16-7-33-3-47 4Z\"></path><path d=\"M427 501c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path><path d=\"M586 514c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path></g><g transform=\"translate(0 0)\"><path d=\"M269 488c-66 33-61 99-1 100 66 5 95-87 48-104-16-7-33-3-47 4Z\"></path><path d=\"M427 501c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path><path d=\"M586 514c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path></g><g transform=\"translate(0 190)\"><path d=\"M269 488c-66 33-61 99-1 100 66 5 95-87 48-104-16-7-33-3-47 4Z\"></path><path d=\"M427 501c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path><path d=\"M586 514c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path></g></g><path class=\"film\" d=\"M120 470L775 520L765 554L110 504Z\" fill=\"white\" fill-opacity=\".8\"></path></g><g clip-path=\"url(#«R0»-roller)\"><path class=\"roller\" d=\"M205 300L791 348M205 420L791 468\" fill=\"none\" stroke=\"#725822\" stroke-width=\"7\" opacity=\".55\"></path></g></svg>","sheetfed-false":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"sheetfed\" data-working=\"false\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M284 444 L738 484 L654 662 L188 609 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v2/press.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image></svg>","sheetfed-true":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"sheetfed\" data-working=\"true\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M284 444 L738 484 L654 662 L188 609 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v2/press.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image><g class=\"pressCard\"><path d=\"M798 506L903 509L940 550L835 549Z\" fill=\"#fff\" stroke=\"#182136\" stroke-width=\"6\" stroke-linejoin=\"round\"></path><path d=\"M836 519L890 523M847 534L906 537\" stroke=\"#28704b\" stroke-width=\"6\"></path></g></svg>","design-false":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"design\" data-working=\"false\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M284 444 L738 484 L654 662 L188 609 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v2/computer.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image></svg>","design-true":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"design\" data-working=\"true\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M284 444 L738 484 L654 662 L188 609 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v2/computer.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image></svg>","screenpress-false":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"screenpress\" data-working=\"false\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M284 444 L738 484 L654 662 L188 609 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v3/screenpress.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image></svg>","screenpress-true":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"screenpress\" data-working=\"true\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M284 444 L738 484 L654 662 L188 609 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path><path fill=\"black\" d=\"M446 240L741 268L736 350L421 319Z\"></path></mask></defs><path d=\"M445 237L743 266L738 352L420 322Z\" fill=\"#fffdf7\"></path><image href=\"output-art/print-v3/screenpress.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image><g class=\"squeegee\"><image href=\"output-art/print-v3/screenpress.png\" width=\"1000\" height=\"1000\" clip-path=\"url(#«R0»-squeegee)\"></image></g></svg>"}};
+</script><script>// OUTPUT's horizontal shop-to-shop walkthrough, adapted to a dependency-free iframe.
+(() => {
+  const {demoJobs, machineNames, storyDurations, drawings} = outputDemo;
+  const root = document.querySelector('#fig');
+  const scene = document.querySelector('.scene');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let example = 0, phase = reduced.matches ? 5 : 0, paused = false, visible = false, timer;
+  const playing = () => !paused && !reduced.matches && visible && !document.hidden;
+  const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const productArt = job => `output-art/${job.orderIcon === 'tshirts' ? 'print-v3/tshirts' : job.orderIcon === 'event-backdrop' ? 'print-v2/backdrop' : job.orderIcon === 'cards-icon' ? 'print-v2/cards' : 'print-v3/stickers'}.png`;
+  function fleet(machines, target) {
+    return `<div class="fleet" data-count="${machines.length}">${machines.map((machine, index) => {
+      const assigned = target && phase >= 3 && machine.allocation;
+      const working = machine.state === 'busy' || (assigned && phase < 5);
+      const action = machine.kind === 'cutter' ? 'Cutting' : machine.kind === 'laminator' ? 'Laminating' : machine.kind === 'design' ? 'Designing' : 'Printing';
+      const status = assigned ? `${phase === 5 ? 'Ready' : action} · ${machine.allocation}` : machine.note || (working ? action : 'Available');
+      // React-generated IDs must be unique for each machine in the same scene.
+      const svg = drawings[`${machine.kind}-${Boolean(working)}`].replace(/id="([^"]+)"/g, (_, id) => `id="${target ? 'target' : 'source'}-${index}-${id}"`).replace(/url\(#([^)]+)\)/g, (_, id) => `url(#${target ? 'target' : 'source'}-${index}-${id})`);
+      return `<div class="fleetMachine" data-support="${['laminator','cutter'].includes(machine.kind)}"><div class="machineArt">${svg}</div><span class="machineName">${esc(machineNames[machine.kind])}</span><span class="machineCaption" data-working="${Boolean(working)}" data-assigned="${Boolean(assigned)}"><i aria-hidden="true"></i>${esc(status)}</span></div>`;
+    }).join('')}</div>`;
+  }
+  function bubble(text, active) { return `<p class="contextBubble" data-active="${active}"><span>${esc(text)}</span></p>`; }
+  function dots(active) { return `<div class="transfer" data-active="${active}" aria-hidden="true"><i></i><i></i><i></i></div>`; }
+  function render() {
+    const job = demoJobs[example];
+    scene.dataset.phase = phase;
+    scene.dataset.example = job.id;
+    scene.innerHTML = `<div class="storyBrief"><div class="order"><img src="${productArt(job)}" alt="" width="84" height="68"><h3>A customer needs <mark>${esc(job.product)}</mark> in <mark data-kind="where">${esc(job.destination)}</mark> by <mark data-kind="when">${esc(job.deadline)}</mark>.</h3></div></div><div class="fleetStage"><div class="shop"><h4>${esc(job.sourceShop)}</h4>${bubble(job.sourceContext, phase === 0)}${fleet(job.sourceMachines, false)}</div>${dots(phase === 1)}<div class="output" data-awake="${phase > 0}"><h4>OUTPUT</h4>${bubble(job.outputContext, phase === 1 || phase === 2)}<div class="outputArt"><img src="output-art/print-v3/output-square.png" width="180" height="180" alt=""></div></div>${dots(phase === 2 || phase === 3)}<div class="shop"><h4>${esc(job.targetShop)}</h4>${bubble(job.targetContext, phase >= 3)}${fleet(job.targetMachines, true)}</div></div>`;
+    document.querySelector('.currentExample').textContent = job.tab;
+    syncMotion();
+  }
+  function syncMotion() {
+    root.dataset.running = playing();
+    root.querySelectorAll('.machine').forEach(el => { el.dataset.running = playing(); });
+    clearTimeout(timer);
+    if (playing()) timer = setTimeout(() => {
+      if (phase === 5) { example = (example + 1) % demoJobs.length; phase = 0; }
+      else phase++;
+      render();
+    }, storyDurations[phase]);
+  }
+  document.querySelectorAll('[data-direction]').forEach(button => button.addEventListener('click', () => {
+    example = (example + Number(button.dataset.direction) + demoJobs.length) % demoJobs.length;
+    phase = reduced.matches ? 5 : 0;
+    render();
+  }));
+  const motion = document.querySelector('.motionControl');
+  motion.addEventListener('click', () => {
+    paused = !paused;
+    motion.textContent = paused ? 'Play animation' : 'Pause animation';
+    motion.setAttribute('aria-pressed', String(paused));
+    syncMotion();
+  });
+  document.addEventListener('visibilitychange', syncMotion);
+  reduced.addEventListener('change', () => { phase = reduced.matches ? 5 : 0; render(); });
+  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; syncMotion(); }, {threshold: .15}).observe(root);
+  render();
+})();
+</script><script>// Runs after the figure renders. Only layout information is sent to the parent;
+// file:// previews have opaque origins and cannot use direct document access.
+if (window.parent !== window && document.documentElement.classList.contains('embed')) {
+  if (new URLSearchParams(location.search).get('presentation') === '1') {
+    document.documentElement.classList.add('presentation');
+    // Continuous hero playback remains keyboard-pausable without a toolbar.
+    if (typeof ezSt !== 'undefined') {
+      const pause = document.createElement('button');
+      pause.className = 'motion-control';
+      pause.type = 'button';
+      pause.textContent = 'Pause animation';
+      pause.setAttribute('aria-pressed', 'false');
+      pause.addEventListener('click', () => {
+        if (ezSt.auto || ezSt.running) { ezStop(); ezRefresh(); pause.textContent = 'Play animation'; pause.setAttribute('aria-pressed', 'true'); }
+        else { ezAutoplay(); pause.textContent = 'Pause animation'; pause.setAttribute('aria-pressed', 'false'); }
+      });
+      document.body.append(pause);
+    }
+  }
+  const targetOrigin = location.protocol === 'file:' ? '*' : location.origin;
+  const reportLayout = () => {
+    const bottom = Math.max(...[...document.body.children].map(element =>
+      element.getBoundingClientRect().bottom + window.scrollY));
+    window.parent.postMessage({
+      type: 'eznest:figure-layout',
+      height: Math.ceil(bottom + 12),
+    }, targetOrigin);
+  };
+  new ResizeObserver(reportLayout).observe(document.body);
+  document.fonts.ready.then(reportLayout);
+  window.addEventListener('load', reportLayout);
+  reportLayout();
+}
+
+</script></body></html>
