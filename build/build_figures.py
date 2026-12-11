@@ -46,6 +46,27 @@ def build_all(root=ROOT):
     if (root / 'figures/src/output.js').exists():
         assemble('output.js', 'prototype/output-handoff.html')
 
+    # OUTPUT's real horizontal walkthrough, without a React runtime.
+    network = (root / 'figures/src/output-network.html').read_text(encoding='utf-8')
+    css = (root / 'figures/output-source/landing.module.css').read_text(encoding='utf-8')
+    css = '\n'.join(line for line in css.splitlines() if ':global' not in line and '@font-face' not in line)
+    css += (root / 'figures/output-source/machine-illustration.module.css').read_text(encoding='utf-8')
+    css += '''
+html,body{margin:0;background:transparent}.surface{min-height:0;--output-green:#28704b;--output-green-wash:#eaf4ec}
+.demo{padding:12px 6px 0}.scene{min-width:0}.storyControls{margin-top:20px;width:284px;max-width:100%}.currentExample{min-width:0;flex:1}
+[data-running=false] *{animation-play-state:paused!important}
+@media(max-width:799px){.contextBubble{visibility:visible;opacity:1}.fleetStage{gap:0}.transfer{margin:0;height:16px}.outputArt{min-height:100px;padding:0}.outputArt>img{width:100px;height:100px}.fleet{min-height:135px}.storyBrief{margin-bottom:16px}}
+'''
+    for marker, value in {
+        '/*NETWORK_CSS*/': css,
+        '/*NETWORK_DATA*/': (root / 'figures/src/output-network-data.js').read_text(encoding='utf-8'),
+        '/*NETWORK_JS*/': (root / 'figures/src/output-network.js').read_text(encoding='utf-8'),
+        '/*EMBED_JS*/': embed,
+    }.items():
+        network = network.replace(marker, value)
+    (root / 'prototype/output-network.html').write_text(network, encoding='utf-8')
+
 
 if __name__ == '__main__':
     build_all()
+

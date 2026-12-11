@@ -1,10 +1,13 @@
 """Validate published content formats and consistency, without external calls."""
 from datetime import date
 import gzip
+import hashlib
+import html
 from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import shutil
 import sys
 import tempfile
 import unittest
@@ -37,6 +40,20 @@ class Content(HTMLParser):
 
 
 class AgentContent(unittest.TestCase):
+    def test_output_uses_unchanged_local_originals(self):
+        assets = json.loads((ROOT / 'figures/output-source/assets.json').read_text())
+        self.assertEqual(len(assets), 11)
+        for asset in assets:
+            data = (DIST / 'prototype/output-art' / asset['path']).read_bytes()
+            self.assertEqual(len(data), asset['bytes'])
+            self.assertEqual(hashlib.sha256(data).hexdigest(), asset['sha256'])
+
+    def test_agent_guide_matches_the_copyable_prompt(self):
+        page = (DIST / 'index.html').read_text(encoding='utf-8')
+        prompt, = re.findall(r'<pre id="setup-prompt">(.*?)</pre>', page, re.S)
+        self.assertEqual((DIST / 'setup.txt').read_text(encoding='utf-8').strip(), html.unescape(prompt).strip())
+        self.assertIn('Preserve existing shop data', prompt)
+
     def test_release_links_match_the_pinned_platforms(self):
         versions = json.loads((DIST.parent / 'site.json').read_text())['downloads']
         page = (DIST / 'index.html').read_text()
@@ -60,7 +77,7 @@ class AgentContent(unittest.TestCase):
         schema = json.loads(schema)
         self.assertEqual(schema['@context'], 'https://schema.org')
         self.assertEqual(schema['@type'], 'SoftwareApplication')
-        self.assertEqual(schema['name'], 'EZNest')
+        self.assertEqual(schema['name'], json.loads((ROOT / 'site.json').read_text())['productName'])
         self.assertEqual(schema['url'], ORIGIN + '/')
         self.assertTrue(schema['description'])
         for keyword in schema['keywords']:
@@ -96,7 +113,7 @@ class AgentContent(unittest.TestCase):
 
     def test_llms_format_and_local_targets(self):
         text = (DIST / 'llms.txt').read_text()
-        self.assertTrue(text.startswith('# EZNest\n\n> '))
+        self.assertTrue(text.startswith('# ' + json.loads((ROOT / 'site.json').read_text())['productName'] + '\n\n> '))
         self.assertEqual(len(re.findall(r'^# ', text, re.M)), 1)
         sections = re.split(r'^## ', text, flags=re.M)
         self.assertIn('When to use this\n', text)
@@ -136,7 +153,8 @@ class AgentContent(unittest.TestCase):
             text = path.read_text(encoding='utf-8')
             self.assertIsNone(pct_re.search(text), f'unmeasured percentage in {path.name}')
             self.assertIsNone(finance_re.search(text), f'financial/crypto term in {path.name}')
-        for name in ('index.md', 'about.md'):
+        # The explanation lives on About rather than underneath the landing animation.
+        for name in ('about.md',):
             text = (DIST / name).read_text(encoding='utf-8').lower()
             self.assertIn('synthetic', text, name)
             self.assertRegex(text, r'not (?:a measurement|measured)', name)
@@ -183,15 +201,16 @@ class AgentContent(unittest.TestCase):
             'about.html', 'about.md', 'contact.html', 'contact.md',
             'index.html', 'index.md', 'layout.css', 'llms.txt',
             'privacy.html', 'privacy.md', 'robots.txt', 'site.js',
-            'sitemap.xml', 'social-preview.webp',
+            'sitemap.xml', 'social-preview.webp', 'setup.txt',
             'tokens/tokens.css', 'tokens/assets/Archivo.ttf', 'tokens/assets/OFL.txt',
-            'prototype/nesting.html', 'prototype/output-handoff.html',
+            'prototype/nesting.html', 'prototype/output-handoff.html', 'prototype/output-network.html',
         }
         actual = {p.relative_to(DIST).as_posix() for p in DIST.rglob('*') if p.is_file()}
         unexpected = {
             p for p in actual
             if p not in allowed_roots
             and not (p.startswith('prototype/stills/') and Path(p).suffix in ('.webp', '.svg'))
+            and not (p.startswith('prototype/output-art/') and Path(p).suffix == '.png')
         }
         self.assertEqual(unexpected, set(), f'unexpected files in dist/: {sorted(unexpected)}')
 
@@ -272,7 +291,7 @@ class AgentContent(unittest.TestCase):
             bad_root = Path(tmp) / 'bad_root'
             bad_root.mkdir()
             for d in ('tokens', 'prototype'):
-                (bad_root / d).symlink_to(ROOT / d)
+                shutil.copytree(ROOT / d, bad_root / d)
             (bad_root / 'layout').mkdir()
             for item in (ROOT / 'layout').iterdir():
                 if item.is_file():
@@ -290,3 +309,4 @@ class AgentContent(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+

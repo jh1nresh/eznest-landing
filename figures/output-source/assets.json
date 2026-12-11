@@ -1,0 +1,68 @@
+[
+  {
+    "path": "print-v2/printer.png",
+    "source": "https://output.jeezlabs.io/illustrations/print-v2/printer.png",
+    "bytes": 1277432,
+    "sha256": "e69f8b6b134748a58f82eda2b08ce72e35811971daa578177d7a4f9bd325b957"
+  },
+  {
+    "path": "print-v2/laminator.png",
+    "source": "https://output.jeezlabs.io/illustrations/print-v2/laminator.png",
+    "bytes": 1098951,
+    "sha256": "a9463de333755f0f7c67d0fb3bbc9914bf072c9b37be3fe15d8b293d0efddbea"
+  },
+  {
+    "path": "print-v2/cutter.png",
+    "source": "https://output.jeezlabs.io/illustrations/print-v2/cutter.png",
+    "bytes": 929959,
+    "sha256": "d9bace20aa5b5eb57b97ec4a2eab2fbf60f7fd2be400843fcbbdd7b399006deb"
+  },
+  {
+    "path": "print-v2/press.png",
+    "source": "https://output.jeezlabs.io/illustrations/print-v2/press.png",
+    "bytes": 697919,
+    "sha256": "e89cb77183f262698ad29e0330c3555b7a1561a0c84387a02d95c14b5d5a121c"
+  },
+  {
+    "path": "print-v2/computer.png",
+    "source": "https://output.jeezlabs.io/illustrations/print-v2/computer.png",
+    "bytes": 1555881,
+    "sha256": "52f62fefc0038d333e4836886a099e10b50ff6012d4dc59782fd2a3af5fb7d51"
+  },
+  {
+    "path": "print-v2/backdrop.png",
+    "source": "https://output.jeezlabs.io/illustrations/print-v2/backdrop.png",
+    "bytes": 692740,
+    "sha256": "4b8f36d51f1c9a7b7af5eeee0e3a4ff7d4172208bc14a64c8042323c1fa4e0ae"
+  },
+  {
+    "path": "print-v2/cards.png",
+    "source": "https://output.jeezlabs.io/illustrations/print-v2/cards.png",
+    "bytes": 769975,
+    "sha256": "0733666c566d391283d9a75d6876867f0f4479a0d3b9386f69ccc08b8d49fd08"
+  },
+  {
+    "path": "print-v3/output-square.png",
+    "source": "https://output.jeezlabs.io/illustrations/print-v3/output-square.png",
+    "bytes": 718580,
+    "sha256": "61adc9f3b36aa56c87baab0c78b82365f4c860dffd21fd352427461d5c63f1f3"
+  },
+  {
+    "path": "print-v3/screenpress.png",
+    "source": "https://output.jeezlabs.io/illustrations/print-v3/screenpress.png",
+    "bytes": 1097900,
+    "sha256": "cf40f6a7d111bbc82c61a5646b2ddc772c50ee7d2d654196f89c19b62ed1f8cf"
+  },
+  {
+    "path": "print-v3/stickers.png",
+    "source": "https://output.jeezlabs.io/illustrations/print-v3/stickers.png",
+    "bytes": 1836136,
+    "sha256": "c82d48f9e6bc418dc1ae0d3f685ab5f7c1211c18b45df5e5223a02018e4da0b8"
+  },
+  {
+    "path": "print-v3/tshirts.png",
+    "source": "https://output.jeezlabs.io/illustrations/print-v3/tshirts.png",
+    "bytes": 1057450,
+    "sha256": "485007d9eed3d4703613cadc2037e05a05bdc099332e32cac661cdfe6136dea0"
+  }
+]

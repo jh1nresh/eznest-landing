@@ -11,7 +11,6 @@ import re
 import threading
 from urllib.parse import unquote, urlsplit
 
-from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
@@ -59,7 +58,8 @@ def check_files():
     for forbidden in ('Claim slot', 'maker line', 'gated', 'href="#"', 'Placeholder', '<form', '<input'):
         assert forbidden not in page, forbidden
     assert 'noindex' not in page
-    assert not list(DIST.rglob('*.py')) and not list(DIST.rglob('*.png'))
+    assert not list(DIST.rglob('*.py'))
+    assert all(p.is_relative_to(DIST / 'prototype/output-art') for p in DIST.rglob('*.png'))
     assert (DIST / 'tokens/assets/OFL.txt').stat().st_size > 4000
 
 
@@ -69,6 +69,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 async def check_browser(base, channel, screenshots):
+    from playwright.async_api import async_playwright
     errors, external, failed = [], [], []
     async with async_playwright() as playwright:
         browser = await playwright.chromium.launch(
@@ -95,6 +96,21 @@ async def check_browser(base, channel, screenshots):
                 assert await page.locator('.skip-link').evaluate('(e)=>e === document.activeElement')
                 await page.keyboard.press('Enter')
                 assert await page.locator('#top').evaluate('(e)=>e === document.activeElement')
+                # A native dialog keeps platform instructions prominent and accessible.
+                dialog = page.locator('#download-dialog')
+                trigger = page.locator('.download-trigger')
+                assert not await dialog.is_visible()
+                await trigger.click()
+                assert await dialog.is_visible()
+                assert await dialog.get_by_role('link', name='Download for Windows').is_visible()
+                assert await dialog.get_by_role('link', name='Download for Mac').is_visible()
+                assert await dialog.evaluate('(e)=>e.scrollWidth <= e.clientWidth'), width
+                await page.keyboard.press('Escape')
+                assert not await dialog.is_visible()
+                assert await trigger.evaluate('(e)=>e === document.activeElement')
+                await trigger.click()
+                await dialog.get_by_role('button', name='Close download window').click()
+                assert not await dialog.is_visible()
                 for element in await page.locator('iframe').all():
                     await element.scroll_into_view_if_needed()
                     frame = await (await element.element_handle()).content_frame()
@@ -102,21 +118,20 @@ async def check_browser(base, channel, screenshots):
                     if await element.evaluate('e => Boolean(e.closest("#nesting"))'):
                         assert await frame.evaluate('''() => [document.documentElement, document.body]
                           .every(e => getComputedStyle(e).backgroundColor === 'rgba(0, 0, 0, 0)')'''), 'Opaque hero animation background'
-                    if 'output-handoff' in await element.get_attribute('data-src'):
-                        await frame.evaluate('seek(8.8)')
-                        assert await frame.evaluate('''() => {
-                            const label = [...document.querySelectorAll('.tag')]
-                              .find(e => e.textContent.includes('MADE NEARBY')).querySelector('rect');
-                            const r = label.getBoundingClientRect();
-                            return r.left >= 0 && r.right <= innerWidth;
-                        }'''), f'Clipped OUTPUT label at {width}'
+                    if 'output-network' in await element.get_attribute('data-src'):
+                        assert await frame.locator('.fleetStage').is_visible()
+                        assert await frame.locator('.fleetMachine').count() >= 2
+                        await frame.get_by_role('button', name='Next example').click()
+                        assert await frame.locator('.currentExample').inner_text() == 'A bigger job'
+                        await frame.get_by_role('button', name='Previous example').click()
+                        assert await frame.locator('.currentExample').inner_text() == 'A rush order'
                     await page.wait_for_timeout(250)
                     assert await element.evaluate('f => f.closest(".live").nextElementSibling.hidden'), 'Duplicate stills beside animation'
                     assert await element.evaluate('''f => {
-                        const buttons = [...f.contentDocument.querySelectorAll('.act')];
-                        return buttons.every(b => b.getBoundingClientRect().bottom <= f.clientHeight
-                          && b.getBoundingClientRect().height >= 43);
-                    }'''), f'Clipped/undersized controls at {width}'
+                        const buttons = [...f.contentDocument.querySelectorAll('.act')]
+                          .filter(b => b.getBoundingClientRect().height > 0);
+                        return buttons.length === 0;
+                    }'''), f'Landing controls should be absent at {width}'
                     assert await element.evaluate('f => f.contentDocument.documentElement.scrollWidth <= f.clientWidth'), width
                 assert await page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
                 if width < 800:
@@ -124,15 +139,16 @@ async def check_browser(base, channel, screenshots):
                     await page.keyboard.press('Escape')
                     assert not await page.locator('.nav details').evaluate('(e)=>e.open')
                     await page.locator('.nav summary').click()
-                    await page.locator('.nav details a[href="#faq"]').click()
+                    await page.locator('.nav details a[href="about.html"]').click()
+                    await page.wait_for_url('**/about.html')
+                    await page.go_back()
                     assert not await page.locator('.nav details').evaluate('(e)=>e.open')
-                await page.locator('#setup > summary').click()
-                assert await page.locator('#setup').evaluate('(e)=>e.open')
+                assert await page.locator('#setup').is_visible()
                 await page.locator('.q summary').first.click()
                 assert await page.locator('.q').first.evaluate('(e)=>e.open')
                 if screenshots and width in (1440, 390):
                     for frame in page.frames[1:]:
-                        await frame.evaluate('window.seek(8.8)')
+                        await frame.evaluate('typeof window.seek === "function" && window.seek(8.8)')
                     await page.evaluate('scrollTo(0,0)')
                     await page.wait_for_timeout(300)
                     await page.screenshot(path=str(screenshots / f'landing-{width}.png'), full_page=True)
@@ -156,8 +172,15 @@ async def check_browser(base, channel, screenshots):
                 assert await page.locator('.stills:visible').count() == 2
                 assert await page.locator('iframe[src]').count() == 0
                 assert await page.locator('#nesting .stills figure').count() == 5
-                await page.locator('#setup > summary').click()
-                assert await page.locator('#setup').evaluate('(e)=>e.open')
+                if options.get('java_script_enabled') is False:
+                    await page.locator('.download-picker > summary').click()
+                else:
+                    await page.locator('.download-trigger').click()
+                assert await page.get_by_role('link', name='Download for Windows').is_visible()
+                assert await page.get_by_role('link', name='Download for Mac').is_visible()
+                if options.get('java_script_enabled') is not False:
+                    await page.keyboard.press('Escape')
+                assert await page.locator('#setup').is_visible()
                 await page.locator('.q summary').first.click()
                 assert await page.locator('.q').first.get_attribute('open') is not None
                 await page.context.close()
@@ -176,7 +199,7 @@ async def check_browser(base, channel, screenshots):
             frame = await (await page.locator('#nesting iframe').element_handle()).content_frame()
             await frame.wait_for_selector('#fig')
             await page.locator('.foot a[href="privacy.html"]').click()
-            assert await page.locator('h1').inner_text() == 'Privacy in this preview.'
+            assert await page.locator('h1').inner_text() == 'Privacy, plainly.'
             await page.context.close()
 
             # Local HTML previews use opaque file origins, so readiness must not
@@ -202,6 +225,67 @@ async def check_browser(base, channel, screenshots):
                 assert await page.locator('.stills:visible').count() == 2
                 assert await page.locator('iframe[src]').count() == 0
                 await context.close()
+
+            # Copy uses the displayed, public setup instructions; denial leaves them selectable.
+            page = await new_page(permissions=['clipboard-read', 'clipboard-write'])
+            await page.goto(base)
+            expected_prompt = (await page.locator('#setup-prompt').text_content()).strip()
+            await page.locator('#ai-setup > summary').click()
+            await page.get_by_role('button', name='Copy setup prompt').click()
+            await page.wait_for_function("document.getElementById('copy-status').textContent.startsWith('Copied.')")
+            assert await page.evaluate('navigator.clipboard.readText()') == expected_prompt
+            await page.locator('.download-trigger').click()
+            await page.get_by_role('button', name='Copy instructions for your AI').click()
+            await page.wait_for_function("document.getElementById('dialog-copy-status').textContent.startsWith('Copied.')")
+            assert await page.evaluate('navigator.clipboard.readText()') == expected_prompt
+            guide_response = await page.request.get(base.rstrip('/') + '/setup.txt')
+            assert guide_response.status == 200
+            assert (await guide_response.text()).strip() == expected_prompt
+            await page.context.close()
+
+            page = await new_page()
+            await page.add_init_script("Object.defineProperty(navigator, 'clipboard', {value: {writeText: async () => {throw new Error('denied')}}})")
+            await page.goto(base)
+            await page.locator('#ai-setup > summary').click()
+            await page.get_by_role('button', name='Copy setup prompt').click()
+            await page.wait_for_function("document.querySelector('.prompt-details').open")
+            assert 'Select and copy' in await page.locator('#copy-status').inner_text()
+            await page.locator('.download-trigger').click()
+            await page.get_by_role('button', name='Copy instructions for your AI').click()
+            assert 'Select and copy' in await page.locator('#dialog-copy-status').inner_text()
+            assert await page.locator('#download-dialog').is_visible()
+            assert await page.get_by_role('textbox', name='Setup instructions').input_value() == (await page.locator('#setup-prompt').text_content()).strip()
+            await page.context.close()
+
+            # Continuous hero loops and the OUTPUT story both remain pausable.
+            page = await new_page(viewport={'width': 1440, 'height': 900})
+            await page.goto(base)
+            for element in await page.locator('iframe').all():
+                await element.scroll_into_view_if_needed()
+                frame = await (await element.element_handle()).content_frame()
+                if 'nesting' in await element.get_attribute('data-src'):
+                    await frame.wait_for_function('ezSt.loops >= 2 && ezSt.auto', timeout=12500)
+                    motion = frame.get_by_role('button', name='Pause animation', exact=True)
+                    await motion.focus()
+                    await page.keyboard.press('Enter')
+                    paused = await frame.evaluate('ezSt.t')
+                    await page.wait_for_timeout(250)
+                    assert await frame.evaluate('ezSt.t') == paused
+                    await page.keyboard.press('Enter')
+                    assert await frame.evaluate('ezSt.auto')
+                else:
+                    await frame.wait_for_function('document.querySelector(".scene").dataset.phase === "1"', timeout=7500)
+                    motion = frame.get_by_role('button', name='Pause animation', exact=True)
+                    await motion.focus()
+                    await page.keyboard.press('Enter')
+                    assert await frame.locator('#fig').get_attribute('data-running') == 'false'
+                    await page.keyboard.press('Enter')
+                    assert await frame.locator('#fig').get_attribute('data-running') == 'true'
+                    for label in ('A bigger job', 'A distant delivery', 'Your spare capacity', 'A smaller run', 'A merch order', 'A rush order'):
+                        await frame.get_by_role('button', name='Next example').click()
+                        assert await frame.locator('.currentExample').inner_text() == label
+                assert await frame.locator('.act:visible').count() == 0
+            await page.context.close()
 
             # Exercise real clocks, interruption, manual steps and a stale replay timer.
             for name in ('nesting', 'output-handoff'):
@@ -270,3 +354,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

@@ -39,7 +39,7 @@ def main():
                 negotiated = path == '/' or status == 404
                 if negotiated and 'accept' not in [v.strip().lower() for v in headers.get('Vary', '').split(',')]:
                     errors.append('Vary missing Accept')
-                text = body.decode('utf-8', errors='replace')
+                text = body.decode('utf-8', errors='replace').replace('\r\n', '\n')
                 if content_type == 'text/markdown' and (not re.search(r'^# ', text, re.M) or '<!doctype' in text.lower()):
                     errors.append('missing Markdown heading or received HTML')
                 if status == 404 and (len(body) < 20 or 'https://eznest.jeezlabs.io/llms.txt' not in text):
@@ -53,7 +53,7 @@ def main():
                             errors.append('invalid sitemap namespace/root')
                     except ET.ParseError:
                         errors.append('invalid sitemap XML')
-                if path == '/llms.txt' and not text.startswith('# EZNest\n\n> '):
+                if path == '/llms.txt' and not text.startswith('# eznest\n\n> '):
                     errors.append('invalid llms.txt title/summary')
                 if path == '/robots.txt' and 'Sitemap: https://eznest.jeezlabs.io/sitemap.xml' not in text:
                     errors.append('missing Sitemap directive')

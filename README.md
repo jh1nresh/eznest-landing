@@ -57,6 +57,10 @@ do not serve the repository itself as a public website.
 - `figures/src/`: animation source and shell styling; build regenerates the tracked
   `prototype/*.html` from these files and the unchanged Colorfigures engine.
 - `tokens/` and `prototype/stills/`: self-hosted font, styles, and synthetic images.
+- `figures/output-source/` and `prototype/output-art/`: OUTPUT's horizontal
+  walkthrough source and unchanged original illustrations. The plain-JavaScript
+  adaptation cycles through six example jobs. See its README for provenance and
+  optional regeneration; the normal build needs no React or npm packages.
 
 The build copies only runtime assets into `dist/`. The HTTP handlers only read
 built homepage/error content; they collect no submissions and call no external services.
@@ -84,6 +88,12 @@ server/browser afterward. It checks local assets and anchors, five viewport widt
 keyboard navigation, mobile menu, FAQ, privacy, animation controls and interrupted
 replay, static fallbacks, live motion preferences, and absence of third-party requests.
 Real iOS/Safari and low-end device performance are not covered by this Chromium check.
+
+The top navigation links to Help, About, and Leave feedback. The hero keeps the
+main Download button. The nesting illustration loops while visible; OUTPUT's
+walkthrough cycles and offers previous/next examples. Both have keyboard-accessible
+pause controls and static fallbacks for reduced motion. Illustrations are examples,
+not live shop availability or measured material savings.
 
 ## Agent discovery and public verification
 
@@ -154,3 +164,4 @@ Format references: [content negotiation](https://acceptmarkdown.com/guides/accep
 See `README.design.md` for the original design package notes (a historical handoff,
 including now-superseded placeholder and environment details),
 `nesting-animation-script.md` for the storyboard, and `NOTICE` for third-party licenses.
+

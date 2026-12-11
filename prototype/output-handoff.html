@@ -68,6 +68,19 @@ html.embed .made-with{max-width:820px}
 
 /* Natural height allows the parent to fit every caption and control. */
 html.embed,html.embed body{height:auto;min-height:0}
+
+/* Landing-page presentation keeps the drawing and one accessible motion control.
+   Standalone figures retain the full interactive walkthrough. */
+html.presentation,html.presentation body{background:transparent!important}
+html.presentation .stats,html.presentation #ezcap,html.presentation .made-with{display:none}
+html.presentation .actions .stepwrap:not(:has([data-role="play"])){display:none}
+html.presentation body .actions{display:none!important}
+html.presentation [data-role="play"]{min-width:88px;background:transparent;border-color:transparent;font-size:12px;color:var(--muted)}
+html.presentation [data-role="play"]:hover{background:#edf4ff;border-color:transparent;color:var(--blue)}
+
+/* Continuous presentation motion can be paused from the keyboard. */
+.motion-control{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0}
+.motion-control:focus-visible{left:12px;top:12px;width:auto;height:auto;clip-path:none;z-index:10;padding:10px 14px;background:white;color:#182136;border:1px solid #006cf5;border-radius:6px;font:14px Arial}
 </style></head>
 <body>
 <noscript><p style="font:15px Arial;padding:16px">This animation needs JavaScript. A still of each step is shown on the page around it.</p></noscript>
@@ -461,11 +474,13 @@ function mountFigure(cfg){
   return ui;
 }
 
+
 </script>
 <script>
 /* EZNest -> OUTPUT hand-off figure (DESIGN, 2026-10-27). Built on Colorfigures (April Zhu, MIT). Synthetic shapes only.
    OUTPUT is a SEPARATE pilot network (test network, no production printing); this scene is explanation, not an EZNest feature. */
 const ezQ = new URLSearchParams(location.search);
+const ezPresentation = window.parent !== window && ezQ.get('presentation') === '1';
 const ezRM = ezQ.get('rm') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (ezQ.get('embed') === '1') document.documentElement.classList.add('embed');
 PALS.output = { l:'#006cf5', m:'#0054c2', d:'#003b8a' };          // tokens: blue / blue-hover / blue-shadow
@@ -555,9 +570,9 @@ function ezStop(){ ezSt.run++; ezSt.auto = false; ezSt.running = false; }
 function ezPlayTo(tEnd, done){ const st = ezSt, id = ++st.run; st.running = true; ezRefresh(); if (ezRM){ st.t = tEnd; st.running = false; ezUI.render(); ezRefresh(); done && done(); return; }
   let last = performance.now(); const loop = () => { if (st.run !== id) return; const now = performance.now(), dt = Math.min(.1, (now - last)/1000); last = now;
     if (document.hidden || ezOffscreen){ setTimeout(loop, 100); return; }
-    st.t += dt; if (st.t >= tEnd){ st.t = tEnd; st.running = false; ezUI.render(); ezRefresh(); done && done(); return; } ezUI.render(); ezRefresh(); setTimeout(loop, 33); }; setTimeout(loop, 0); }
+    st.t += dt * (ezPresentation ? EZ_TOTAL / 4 : 1); if (st.t >= tEnd){ st.t = tEnd; st.running = false; ezUI.render(); ezRefresh(); done && done(); return; } ezUI.render(); ezRefresh(); setTimeout(loop, 33); }; setTimeout(loop, 0); }
 function ezAutoplay(){ const st = ezSt; st.auto = true; if (st.t >= EZ_TOTAL - .01) st.t = 0;
-  const go = () => ezPlayTo(EZ_TOTAL, () => { st.loops++; if (st.loops < 2 && st.auto){ const id = st.run; setTimeout(() => { if (st.run === id && st.auto){ st.t = 0; go(); } }, 1200); } else { st.auto = false; ezUI.render(); ezRefresh(); } }); go(); ezRefresh(); }
+  const go = () => ezPlayTo(EZ_TOTAL, () => { st.loops++; if (!ezPresentation && st.loops < 2 && st.auto){ const id = st.run; setTimeout(() => { if (st.run === id && st.auto){ st.t = 0; go(); } }, 1200); } else { st.auto = false; ezUI.render(); ezRefresh(); } }); go(); ezRefresh(); }
 function ezStep(i){ const st = ezSt; if (st.auto || i !== ezDone(st.t) + 1) return; if (st.t < EZ_E[0]) st.t = EZ_E[0]; ezPlayTo(EZ_E[i]); }
 window.seek = t => { ezStop(); ezSt.t = ezClamp(+t, 0, EZ_TOTAL); ezUI.render(); ezRefresh(); };
 ezUI = mountFigure({ credit:false, fig:'02', title:'OUTPUT: shops passing work (pilot, test network)', hint:'your shop, OUTPUT, a nearby shop', buttonsLabel:'Steps',
@@ -581,9 +596,26 @@ if (ezQ.get('autoplay') === '1' && !ezRM && !ezQ.has('t')) {
   setTimeout(() => { if (ezSt.run === initialRun) ezAutoplay(); }, 400);
 }
 
+
 // Runs after the figure renders. Only layout information is sent to the parent;
 // file:// previews have opaque origins and cannot use direct document access.
 if (window.parent !== window && document.documentElement.classList.contains('embed')) {
+  if (new URLSearchParams(location.search).get('presentation') === '1') {
+    document.documentElement.classList.add('presentation');
+    // Continuous hero playback remains keyboard-pausable without a toolbar.
+    if (typeof ezSt !== 'undefined') {
+      const pause = document.createElement('button');
+      pause.className = 'motion-control';
+      pause.type = 'button';
+      pause.textContent = 'Pause animation';
+      pause.setAttribute('aria-pressed', 'false');
+      pause.addEventListener('click', () => {
+        if (ezSt.auto || ezSt.running) { ezStop(); ezRefresh(); pause.textContent = 'Play animation'; pause.setAttribute('aria-pressed', 'true'); }
+        else { ezAutoplay(); pause.textContent = 'Pause animation'; pause.setAttribute('aria-pressed', 'false'); }
+      });
+      document.body.append(pause);
+    }
+  }
   const targetOrigin = location.protocol === 'file:' ? '*' : location.origin;
   const reportLayout = () => {
     const bottom = Math.max(...[...document.body.children].map(element =>
@@ -598,6 +630,7 @@ if (window.parent !== window && document.documentElement.classList.contains('emb
   window.addEventListener('load', reportLayout);
   reportLayout();
 }
+
 
 </script>
 </body></html>

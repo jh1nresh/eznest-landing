@@ -180,8 +180,10 @@ test('trailing-slash trust-page aliases redirect before resolving relative links
 });
 
 test('post-deployment verifier passes the complete local endpoint matrix', async () => {
-  const { stdout } = await promisify(execFile)('python3', [resolve(__dirname, 'verify_public.py'), base]);
+  const python = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+  const { stdout } = await promisify(execFile)(python, [resolve(__dirname, 'verify_public.py'), base]);
   const results = JSON.parse(stdout);
   assert.equal(results.length, 23);
   assert.ok(results.every(result => result.result === 'PASS'));
 });
+

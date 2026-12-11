@@ -62,10 +62,13 @@ def build_site(root=ROOT, dest=DEST, settings=None, rebuild_figures=True):
         'tokens/assets/OFL.txt': 'tokens/assets/OFL.txt',
         'prototype/nesting.html': 'prototype/nesting.html',
         'prototype/output-handoff.html': 'prototype/output-handoff.html',
+        'prototype/output-network.html': 'prototype/output-network.html',
     }
     files.update({str(p.relative_to(root)): str(p.relative_to(root))
                   for p in sorted((root / 'prototype/stills').iterdir())
                   if p.suffix in ('.webp', '.svg')})
+    files.update({str(p.relative_to(root)): str(p.relative_to(root))
+                  for p in sorted((root / 'prototype/output-art').rglob('*.png'))})
     written = set()
     for source, target in files.items():
         out = dest / target
@@ -97,6 +100,10 @@ def build_site(root=ROOT, dest=DEST, settings=None, rebuild_figures=True):
         md_out = dest / f'{name}.md'
         md_out.write_text(text, encoding='utf-8')
         written.add(md_out.resolve())
+    prompt, = re.findall(r'<pre id="setup-prompt">(.*?)</pre>', (dest / 'index.html').read_text(encoding='utf-8'), re.S)
+    setup_out = dest / 'setup.txt'
+    setup_out.write_text(html.unescape(prompt).strip() + '\n', encoding='utf-8')
+    written.add(setup_out.resolve())
     robots_out = dest / 'robots.txt'
     robots_out.write_text(
         'User-agent: *\nDisallow: /prototype/\n\nSitemap: https://eznest.jeezlabs.io/sitemap.xml\n',
@@ -110,7 +117,7 @@ def build_site(root=ROOT, dest=DEST, settings=None, rebuild_figures=True):
     for path in ('/', '/about', '/contact', '/privacy'):
         entry = ET.SubElement(sitemap, ns + 'url')
         ET.SubElement(entry, ns + 'loc').text = 'https://eznest.jeezlabs.io' + path
-        ET.SubElement(entry, ns + 'lastmod').text = '2026-12-09'
+        ET.SubElement(entry, ns + 'lastmod').text = '2026-12-10'
     sitemap_out = dest / 'sitemap.xml'
     ET.ElementTree(sitemap).write(sitemap_out, encoding='utf-8', xml_declaration=True)
     written.add(sitemap_out.resolve())
@@ -130,3 +137,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
