@@ -78,7 +78,10 @@ async def check_browser(base, channel, screenshots):
             async def new_page(**options):
                 context = await browser.new_context(**options)
                 async def route_request(route):
-                    if not route.request.url.startswith(base):
+                    if route.request.url == base + 'api/community-count':
+                        # Fixed synthetic aggregate; never call production from UI tests.
+                        await route.fulfill(status=200, content_type='application/json', body='{"completedNests":1234}')
+                    elif not route.request.url.startswith(base):
                         external.append(route.request.url)
                         await route.abort()
                     else:
@@ -92,6 +95,8 @@ async def check_browser(base, channel, screenshots):
             for width in (1440, 1024, 768, 390, 320):
                 page = await new_page(viewport={'width': width, 'height': 900})
                 await page.goto(base)
+                await page.locator('[data-community-count]').wait_for(state='visible')
+                assert await page.locator('[data-community-total]').inner_text() == '1,234'
                 await page.keyboard.press('Tab')
                 assert await page.locator('.skip-link').evaluate('(e)=>e === document.activeElement')
                 await page.keyboard.press('Enter')
