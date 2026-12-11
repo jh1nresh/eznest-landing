@@ -313,6 +313,4 @@ details.q a:hover{color:var(--output-blue)}
 #faq{padding:150px 0 170px}.copy-fallback{width:100%;padding:14px;border:1px solid var(--output-line);border-radius:8px;font:13px/1.6 var(--font-mono);resize:vertical}
 @media(max-width:799px){#output{padding-top:56px}.output .box{gap:34px}.output .output-bridge{margin-bottom:24px}.output-benefits{gap:26px}.output-intro{font-size:16px}#faq{padding:96px 0 110px}}
 @media(max-width:420px){.output-benefits{gap:18px}.output-benefits dd{max-width:none}.output-cta h3{font-size:21px}}
-.community-count { margin: 18px 0; line-height: 1.5; }
-.community-count strong { font-variant-numeric: tabular-nums; color: #167544; }
-.community-count small { color: #637083; font-size: .8rem; }
+.community-count { margin: 14px 0 0; text-align: right; color: #637083; font-size: 12px; line-height: 1.5; font-variant-numeric: tabular-nums; }
