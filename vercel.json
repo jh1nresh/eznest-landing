@@ -7,6 +7,7 @@
     "api/*.js": { "includeFiles": "dist/*.{html,md}" }
   },
   "routes": [
+    { "src": "/api/community-count", "dest": "/api/community-count" },
     { "src": "/(.*)\\.md", "headers": { "Content-Type": "text/markdown; charset=utf-8" }, "continue": true },
     { "src": "/(?:index\\.html)?", "dest": "/api/index" },
     { "src": "/(about|contact|privacy)/", "status": 308, "headers": { "Location": "/$1" } },
@@ -15,3 +16,4 @@
     { "src": "/.*", "dest": "/api/not-found" }
   ]
 }
+

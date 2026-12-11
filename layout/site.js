@@ -1,4 +1,19 @@
 // Progressive enhancement: readable stills remain the default without JavaScript.
+// Aggregate only. Visitors never submit usage and get no tracking identifier.
+async function refreshCommunityCount() {
+  const box = document.querySelector('[data-community-count]');
+  if (!box || document.hidden) return;
+  try {
+    const response = await fetch('/api/community-count', { credentials: 'omit', signal: AbortSignal.timeout(6000) });
+    if (!response.ok) throw Error('Unavailable');
+    const result = await response.json();
+    if (!Number.isSafeInteger(result.completedNests) || result.completedNests < 0) throw Error('Invalid count');
+    box.querySelector('[data-community-total]').textContent = result.completedNests.toLocaleString();
+    box.hidden = false;
+  } catch { box.hidden = true; }
+}
+refreshCommunityCount();
+setInterval(refreshCommunityCount, 60000);
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const frames = [...document.querySelectorAll('iframe[data-src]')];
 
