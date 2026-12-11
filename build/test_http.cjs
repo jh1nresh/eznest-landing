@@ -187,3 +187,4 @@ test('post-deployment verifier passes the complete local endpoint matrix', async
   assert.ok(results.every(result => result.result === 'PASS'));
 });
 
+require('./test_community_count.cjs');
