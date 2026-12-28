@@ -63,7 +63,13 @@ class AgentContent(unittest.TestCase):
         self.assertIn('href="eznest-first-nest.pdf" download', page)
         self.assertIn('Code signing policy', page)
         contact = (DIST / 'contact.html').read_text(encoding='utf-8')
-        self.assertIn('/issues/new/choose', contact)
+        self.assertIn('GitHub sign-in required', contact)
+        feedback = contact.split('<h2>Send feedback.</h2>', 1)[1].split('</section>', 1)[0]
+        self.assertIn('/issues/new/choose', feedback)
+        self.assertNotIn('eznest-first-nest.pdf', feedback)
+        versions = json.loads((ROOT / 'site.json').read_text(encoding='utf-8'))['downloads']
+        for platform, label in [('windows', 'Windows'), ('mac', 'Mac')]:
+            self.assertIn(f"<h2>{label} <span>v{versions[platform]} ·", page)
         self.assertNotIn('support inbox is being set up', contact)
 
     def test_release_links_match_the_pinned_platforms(self):
