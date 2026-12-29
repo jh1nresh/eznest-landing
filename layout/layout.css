@@ -261,9 +261,9 @@ details.q a:hover{color:var(--output-blue)}
 .family-note{margin:8px 0 0;font-size:12px;color:var(--output-muted)}.family-note a{text-decoration:none;color:var(--output-blue-text)}
 #faq{padding:150px 0 170px}.copy-fallback{width:100%;padding:14px;border:1px solid var(--output-line);border-radius:8px;font:13px/1.6 var(--font-mono);resize:vertical}
 #output{padding:42px 0 30px}
-.output-heading{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:clamp(34px,5vw,68px);margin-bottom:36px}
-.output-heading h2{font-size:clamp(42px,5.6vw,64px);line-height:1.04;letter-spacing:-.058em;font-weight:760;color:#008941}
-.output-heading h2 span{display:block;font-size:clamp(23px,2.65vw,31px);letter-spacing:-.04em;font-weight:550;color:var(--output-ink);line-height:1.16;margin-top:10px}
+.output-heading{display:grid;grid-template-columns:1.45fr 1fr;align-items:center;gap:clamp(34px,5vw,68px);margin-bottom:32px}
+.output-heading h2{font-size:clamp(41px,5.2vw,57px);line-height:1.04;letter-spacing:-.058em;font-weight:760;color:#008941}
+.output-heading h2 span{display:block;font-size:clamp(23px,2.5vw,28px);letter-spacing:-.04em;font-weight:550;color:var(--output-ink);line-height:1.16;margin-top:10px}
 .output-brand{display:inline-flex;align-items:baseline;gap:.25em;text-decoration:none;font-size:24px;letter-spacing:-.04em;font-weight:550;line-height:1.2}
 .output-brand strong{font-size:1.24em;font-weight:800;letter-spacing:-.055em;color:var(--output-blue)}
 .output-brand span{font-size:.78em;color:var(--output-blue-text);align-self:center}
@@ -273,37 +273,37 @@ details.q a:hover{color:var(--output-blue)}
 /* The two shop roles and the example they control form one panel. */
 .output-walkthrough{border:1px solid var(--output-line);border-bottom:0;border-radius:18px 18px 0 0;overflow:hidden}
 .output-walkthrough .live{background:transparent}
-.output-walkthrough iframe{height:560px}
+.output-walkthrough iframe{height:415px}
 .output-fallback{grid-template-columns:repeat(3,minmax(0,1fr));padding:24px}
 .output-fallback img{max-width:150px;height:145px;object-fit:contain;margin:auto}
 .output-fallback figure{border:0;text-align:center}
 .output-fallback strong{display:block;margin-bottom:5px;color:var(--output-ink);font-size:16px}
 
-.output-cta{border:1px solid #cddff5;border-radius:0 0 18px 18px;background:#eff6ff;padding:26px 32px}
+.output-cta{border:1px solid #cddff5;border-radius:0 0 18px 18px;background:#eff6ff;padding:21px 28px}
 .output-cta>div{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:28px;row-gap:4px}
-.output-cta h3{font-size:23px;line-height:1.25;letter-spacing:-.035em}
+.output-cta h3{font-size:21px;line-height:1.25;letter-spacing:-.035em}
 .output-cta p{margin:0;color:var(--output-x-body);font-size:14px;line-height:1.55;text-wrap:pretty}
 .output-cta .ez-btn{grid-column:2;grid-row:1/3;gap:18px;background:var(--output-blue-text);padding:14px 24px;font-size:16px}
 .output-cta .ez-btn:hover{background:var(--output-blue-shadow)}
 .output-cta .ez-btn span{font-size:19px;line-height:1}
 @media(max-width:881px){
-  .output-walkthrough iframe{height:920px}
+  .output-walkthrough iframe{height:470px}
 }
 @media(max-width:799px){
   #output{padding:30px 0 12px}
-  .output-heading{grid-template-columns:1fr;gap:24px;margin-bottom:24px}
+  .output-heading{grid-template-columns:1fr;gap:18px;margin-bottom:18px}
   .output-heading h2{font-size:clamp(34px,9.8vw,52px)}
   .output-heading h2 span{font-size:clamp(21px,5.7vw,27px);margin-top:6px}
   .output-brand{font-size:19px}
-  .output-heading p{font-size:15px;margin-top:5px}
+  .output-heading p{font-size:14px;margin-top:3px}
   .output-cta{padding:22px}
   .output-cta h3{font-size:20px}
   #faq{padding:96px 0 110px}
 }
 @media(max-width:620px){
-  .output-cta{padding:21px 18px}
+  .output-cta{padding:17px 18px}
   .output-cta>div{display:block}
-  .output-cta p{margin:8px 0 16px;font-size:13px}
+  .output-cta p{margin:4px 0 12px;font-size:13px}
   .output-cta .ez-btn{width:100%;gap:10px;padding:12px 16px}
   .output-fallback{grid-template-columns:1fr;gap:4px;padding:12px}
   .output-fallback figure{display:flex;align-items:center;gap:12px;text-align:left;padding:6px}

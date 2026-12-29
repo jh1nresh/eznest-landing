@@ -146,7 +146,12 @@ async def check_browser(base, channel, screenshots):
                         send = frame.get_by_role('button', name=re.compile('Send work out'))
                         earn = frame.get_by_role('button', name=re.compile('Bring work in'))
                         assert await send.get_attribute('aria-pressed') == 'true'
+                        assert await frame.locator('.order h3').inner_text() == '200 stickers due tomorrow'
+                        assert await frame.locator('.order p').inner_text() == 'A partner prints. You keep the customer.'
+                        assert await frame.locator('.machineCaption, .machineName, .contextBubble').count() == 0
                         await earn.click()
+                        assert await frame.locator('.order h3').inner_text() == '300 stickers'
+                        assert await frame.locator('.order p').inner_text() == 'Get paid to print for another shop.'
                         assert await earn.get_attribute('aria-pressed') == 'true'
                         assert await frame.locator('.currentExample').inner_text() == 'Your spare capacity'
                         assert await frame.locator('.shop h4').last.inner_text() == 'Your shop'
@@ -317,6 +322,9 @@ async def check_browser(base, channel, screenshots):
                     for label in ('Your spare capacity', 'A bigger job', 'A distant delivery', 'A smaller run', 'A merch order', 'A rush order'):
                         await frame.get_by_role('button', name='Next example').click()
                         assert await frame.locator('.currentExample').inner_text() == label
+                        assert await frame.locator('.position i[data-current]').count() == 1
+                        assert await frame.locator('.order p').is_visible()
+                        assert await frame.locator('.scene').evaluate('(e) => e.scrollWidth <= e.clientWidth')
                 assert await frame.locator('.act:visible').count() == 0
             await page.context.close()
 
