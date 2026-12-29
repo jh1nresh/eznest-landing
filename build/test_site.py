@@ -147,7 +147,7 @@ async def check_browser(base, channel, screenshots):
                         earn = frame.get_by_role('button', name=re.compile('Bring work in'))
                         assert await send.get_attribute('aria-pressed') == 'true'
                         assert await frame.locator('.order h3').inner_text() == '200 stickers due tomorrow'
-                        assert await frame.locator('.order p').inner_text() == 'Your printer is booked for two days.'
+                        assert await frame.locator('.order p').inner_text() == 'Your next opening is in two days.'
                         assert await frame.locator('.handoff p').all_inner_texts() == [
                             'You take the order and share the job details.',
                             'Finds a shop that can print today.',
@@ -157,7 +157,7 @@ async def check_browser(base, channel, screenshots):
                         assert await frame.locator('.machineCaption, .machineName, .contextBubble').count() == 0
                         await earn.click()
                         assert await frame.locator('.order h3').inner_text() == '300 stickers due tomorrow'
-                        assert await frame.locator('.order p').inner_text() == 'Another shop is booked. Your printer is free.'
+                        assert await frame.locator('.order p').inner_text() == 'Another shop needs a printer today.'
                         assert await frame.locator('.handoff p').last.inner_text() == 'You print the stickers and get paid.'
                         assert await earn.get_attribute('aria-pressed') == 'true'
                         assert await frame.locator('.currentExample').inner_text() == 'Your spare capacity'
@@ -320,8 +320,8 @@ async def check_browser(base, channel, screenshots):
                     assert await frame.evaluate('ezSt.auto')
                 else:
                     await frame.locator('[data-role-example="outgoing"]').click()
-                    assert await frame.locator('[data-work="busy"] .effort').count() == 3
-                    assert await frame.locator('[data-work="ready"] .workMark').count() == 0
+                    assert await frame.locator('.schedule').all_inner_texts() == ['Fully booked', '1 slot open']
+                    assert await frame.locator('.shop').first.locator('[data-work="busy"]').count() == 3
                     roller = await frame.locator('[data-work="busy"] .machineArt').first.element_handle()
                     await frame.wait_for_function('document.querySelector(".scene").dataset.phase === "1"', timeout=7500)
                     assert await roller.evaluate('(e) => e.isConnected')
@@ -331,13 +331,20 @@ async def check_browser(base, channel, screenshots):
                     assert await frame.locator('#fig').get_attribute('data-running') == 'false'
                     await page.keyboard.press('Enter')
                     assert await frame.locator('#fig').get_attribute('data-running') == 'true'
-                    await frame.locator('[data-work="printing"] .effort').wait_for(state='visible', timeout=9000)
-                    await frame.locator('[data-work="done"] .finished').wait_for(state='visible', timeout=6000)
+                    await frame.locator('.schedule[data-state="printing"]').wait_for(state='visible', timeout=9000)
+                    assert await frame.locator('.schedule').last.inner_text() == 'Printing 200'
+                    assert await frame.locator('[data-work="printing"]').count() == 1
+                    await frame.locator('.schedule[data-state="done"]').wait_for(state='visible', timeout=6000)
+                    assert await frame.locator('.schedule').last.inner_text() == '200 printed'
+                    assert await frame.locator('[data-work="done"]').count() == 1
                     for label in ('Your spare capacity', 'A bigger job', 'A distant delivery', 'A smaller run', 'A merch order', 'A rush order'):
                         await frame.get_by_role('button', name='Next example').click()
                         assert await frame.locator('.currentExample').inner_text() == label
                         if label not in ('Your spare capacity', 'A rush order'):
                             assert await frame.locator('[data-work="busy"]').count() == 0
+                            assert await frame.locator('.schedule').count() == 0
+                        else:
+                            assert await frame.locator('.schedule').all_inner_texts() == ['Fully booked', '1 slot open']
                         assert await frame.locator('.position i[data-current]').count() == 1
                         assert await frame.locator('.order p').is_visible()
                         assert await frame.locator('.handoff p:visible').count() == 3

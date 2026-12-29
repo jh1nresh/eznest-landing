@@ -28,10 +28,8 @@
     const id = `${target ? 'target' : 'source'}-${index}-`;
     // Keep mask references local to this machine in the same scene.
     const svg = drawings[`${machine.kind}-${working}`].replace(/id="([^"]+)"/g, `id="${id}$1"`).replace(/url\(#([^)]+)\)/g, `url(#${id}$1)`);
-    const mark = work === 'done' ? 'finished' : working ? (index ? 'hustle' : 'power') : null;
     const state = {busy:'busy', printing:'printing', done:'finished', ready:'idle', unsuited:'unsuitable'}[work];
-    return `<div class="machineArt" role="img" aria-label="${esc(machineNames[machine.kind])}, ${state}">${svg}</div>` +
-      (mark ? document.getElementById(mark).innerHTML : '');
+    return `<div class="machineArt" role="img" aria-label="${esc(machineNames[machine.kind])}, ${state}">${svg}</div>`;
   }
   function fleet(machines, target) {
     return `<div class="fleet" data-count="${machines.length}">${machines.map((machine, index) => {
@@ -42,13 +40,13 @@
   // Keep each handoff readable even if someone arrives halfway through a cycle.
   const stories = {
     rush: {
-      problem: 'Your printer is booked for two days.',
+      problem: 'Your next opening is in two days.',
       source: 'You take the order and share the job details.',
       match: 'Finds a shop that can print today.',
       result: 'Prints all 200. You keep the customer.',
     },
     capacity: {
-      problem: 'Another shop is booked. Your printer is free.',
+      problem: 'Another shop needs a printer today.',
       source: 'Shares the sticker specs and deadline.',
       match: 'Matches the job to your printer.',
       result: 'You print the stickers and get paid.',
@@ -90,6 +88,12 @@
   function caption(name, action) {
     return `<div class="handoff"><h4>${esc(name)}</h4><p>${esc(action)}</p></div>`;
   }
+  function schedule(state) {
+    return `<div class="schedule" data-state="${state}">
+      <span class="slots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>${state === 'full' ? 'Fully booked' : '1 slot open'}</span>
+    </div>`;
+  }
   function render() {
     const job = jobs[example];
     roles.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.roleExample === job.direction)));
@@ -99,21 +103,22 @@
       problem: job.sourceContext, source: job.tab, match: job.outputContext, result: job.targetContext,
     };
     const product = job.product.replace(/^a /, '').replace('vinyl stickers', 'stickers');
-    const title = ['rush', 'capacity'].includes(job.id) ? `${product} due ${job.deadline}` : product;
+    const showSchedule = ['rush', 'capacity'].includes(job.id);
+    const title = showSchedule ? `${product} due ${job.deadline}` : product;
     scene.innerHTML = `
       <div class="storyBrief"><div class="order">
         <img src="${productArt(job)}" alt="" width="84" height="68">
         <div><h3>${esc(title)}</h3><p>${esc(story.problem)}</p></div>
       </div></div>
       <div class="fleetStage">
-        <div class="shop">${caption(job.sourceShop, story.source)}${fleet(job.sourceMachines, false)}</div>
+        <div class="shop">${caption(job.sourceShop, story.source)}${fleet(job.sourceMachines, false)}${showSchedule ? schedule('full') : ''}</div>
         ${arrow()}
         <div class="output">
           ${caption('OUTPUT', story.match)}
           <div class="outputArt"><img src="output-art/print-v2/computer.png" width="112" height="112" alt=""></div>
         </div>
         ${arrow()}
-        <div class="shop">${caption(job.targetShop, story.result)}${fleet(job.targetMachines, true)}</div>
+        <div class="shop">${caption(job.targetShop, story.result)}${fleet(job.targetMachines, true)}${showSchedule ? schedule('ready') : ''}</div>
       </div>`;
     dotsByJob.forEach((dot, index) => dot.toggleAttribute('data-current', index === example));
     document.querySelector('.currentExample').textContent = job.tab;
@@ -135,6 +140,12 @@
       if (work === node.dataset.work) return;
       node.dataset.work = work;
       node.innerHTML = machineArt(machine, true, index, work);
+      const booking = destination.querySelector('.schedule');
+      if (booking && machine.allocation) {
+        booking.dataset.state = work;
+        booking.lastElementChild.textContent = work === 'printing'
+          ? `Printing ${machine.allocation}` : `${machine.allocation} printed`;
+      }
     });
     clearTimeout(timer);
     timer = null;

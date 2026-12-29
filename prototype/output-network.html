@@ -330,52 +330,36 @@ html,body{margin:0;background:transparent}.surface{min-height:0;--output-green:#
   .order>img{width:42px}
   .order{min-height:110px}
 }
-/* Only the moving parts and the small signals above them get the extra emphasis. */
-.fleetMachine{position:relative;--offset:0s;--cycle:1.45s}
-.fleetMachine:nth-child(2){--offset:.23s}
-.fleetMachine:nth-child(3){--offset:.46s}
-.machineArt>.machine{transform-origin:50% 80%}
-.workMark{position:absolute;pointer-events:none;z-index:1;top:-20px;left:50%;width:50px;height:37px;margin-left:-25px;overflow:visible;transform-origin:50% 100%}
-.workMark>g{transform-box:fill-box;transform-origin:center}
-[data-support=true] .workMark{top:3px;width:32px;height:25px;margin-left:-16px}
+/* Bookings belong to the shop, not to each of its machines. */
+.schedule{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:650;line-height:18px;letter-spacing:-.01em;color:#137348}
+.slots{display:grid;grid-template-columns:repeat(4,15px);gap:3px}
+.slots i{height:10px;border-radius:3px;background:#c4cfdc}
+.schedule[data-state=full]{color:#af431c}
+.schedule[data-state=full] i{background:#e56535}
+.schedule[data-state=ready] i:last-child{border:1.5px dashed currentColor;background:#eefaf2}
+.schedule[data-state=printing]{color:var(--output-blue-text)}
+.schedule:is([data-state=printing],[data-state=done]) i:last-child{background:currentColor}
+.schedule[data-state=printing] i:last-child{animation:bookSlot .4s ease-out both}
+@keyframes bookSlot{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+@media(min-width:800px){
+  .shop{position:relative}
+  .schedule{position:absolute;top:0;left:0;width:100%}
+  .shop:has(.schedule) .fleet{padding-top:12px}
+}
+@media(max-width:799px){
+  .shop:has(.schedule){display:grid;grid-template-columns:var(--art) minmax(0,1fr);gap:4px 14px}
+  .shop:has(.schedule) .fleet{grid-column:1;grid-row:1/3}
+  .schedule{grid-column:2;grid-row:1;justify-content:flex-start;align-self:end;font-size:12px;gap:6px}
+  .slots{grid-template-columns:repeat(4,10px);gap:2px}
+  .slots i{height:8px;border-radius:2px}
+  .shop:has(.schedule) .handoff{grid-column:2;grid-row:2;align-self:start}
+  .storyBrief{margin-bottom:12px}
+}
 [data-work=busy] .paper,[data-work=busy] .film{animation-duration:.88s}
 [data-work=busy] .roller{animation-duration:.62s}
 [data-work=busy] .cutterHead{animation-duration:.86s}
 [data-work=printing] .paper,[data-work=printing] .film{animation-duration:1.15s}
 [data-work=printing] .pressCard,[data-work=printing] .squeegee{animation-duration:1.25s}
-.shop[data-active=true] :is([data-work=busy],[data-work=printing]) .machineArt>.machine{
-  animation:machineKick var(--cycle) ease-in-out var(--offset) infinite;
-}
-.workMark.effort{opacity:0}
-.shop[data-active=true] .effort{animation:workBurst var(--cycle) ease-out var(--offset) infinite}
-.workMark.finished{animation:stamp .52s ease-out both}
-.finished .spark{animation:celebrate .86s ease-out both}
-@keyframes machineKick{
-  0%,34%,100%{transform:none}
-  5%,19%{transform:translate(-1.5px,-1px) rotate(-1.6deg)}
-  12%,26%{transform:translate(1.5px,0) rotate(1.4deg)}
-}
-@keyframes workBurst{
-  0%{transform:translateY(9px) scale(.45);opacity:0}
-  12%{transform:translateY(-2px) scale(1.12);opacity:1}
-  25%,53%{transform:scale(1);opacity:1}
-  75%,100%{transform:translateY(-7px) scale(.87);opacity:0}
-}
-@keyframes stamp{
-  0%{transform:translateY(8px) scale(.3);opacity:0}
-  50%{transform:scale(1.2);opacity:1}
-  75%{transform:scale(.92)}
-  100%{transform:scale(1)}
-}
-@keyframes celebrate{
-  0%{opacity:0;transform:scale(.45)}
-  42%{opacity:1}
-  100%{opacity:0;transform:scale(1.4)}
-}
-@media(max-width:799px){
-  .workMark{width:37px;height:28px;top:-9px;left:72%;margin-left:-18px}
-  .storyBrief{margin-bottom:14px}
-}
 @media(prefers-reduced-motion:reduce){
   .demo .fleetStage *{animation:none!important}
 }
@@ -392,25 +376,6 @@ html,body{margin:0;background:transparent}.surface{min-height:0;--output-green:#
     <strong>Bring work in</strong>
   </button>
 </div>
-<template id="power">
-  <svg class="workMark effort" viewBox="0 0 52 38" aria-hidden="true" fill="none" stroke="#192c49" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-    <path fill="#ffcb45" d="M26 3 14 21l10-1-4 15 18-22-11 2L34 3Z"/>
-    <path stroke="#eb8b20" stroke-width="2.8" d="M10 13 5 8m3 13-5-1m36 3 7 4m-4-12 7-2"/>
-  </svg>
-</template>
-<template id="hustle">
-  <svg class="workMark effort" viewBox="0 0 36 28" aria-hidden="true" fill="#93dbfc" stroke="#175589" stroke-width="1.8" stroke-linejoin="round">
-    <path d="M16 23C11 19 3 15 4 10c1-4 6-3 8 1 2 4 3 8 4 12Z"/>
-    <path d="M20 19C19 12 20 3 25 3s5 5 2 9l-7 7Z"/>
-  </svg>
-</template>
-<template id="finished">
-  <svg class="workMark finished" viewBox="0 0 52 38" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <g class="spark" stroke="#00985c" stroke-width="2.8"><path d="m7 6 4 4m-9 9h5m-1 12 5-4M45 6l-4 4m9 9h-5m1 12-5-4"/></g>
-    <circle cx="26" cy="19" r="14" stroke="#134933" stroke-width="1.8" fill="#16a468"/>
-    <path d="m19 19 5 5 9-10" stroke="white" stroke-width="3.2"/>
-  </svg>
-</template>
 <div class="scene" id="job-example"></div>
 <div class="storyControls"><button class="exampleArrow" type="button" data-direction="-1" aria-label="Previous example"><span aria-hidden="true">←</span></button><span class="currentExample"></span><span class="position" aria-hidden="true"></span><button class="exampleArrow" type="button" data-direction="1" aria-label="Next example"><span aria-hidden="true">→</span></button></div>
 <noscript><p>Send work to a partner with the right equipment, or get paid to produce work for other shops.</p></noscript>
@@ -446,10 +411,8 @@ const outputDemo = {"demoJobs":[{"id":"rush","tab":"A rush order","icon":"rush-i
     const id = `${target ? 'target' : 'source'}-${index}-`;
     // Keep mask references local to this machine in the same scene.
     const svg = drawings[`${machine.kind}-${working}`].replace(/id="([^"]+)"/g, `id="${id}$1"`).replace(/url\(#([^)]+)\)/g, `url(#${id}$1)`);
-    const mark = work === 'done' ? 'finished' : working ? (index ? 'hustle' : 'power') : null;
     const state = {busy:'busy', printing:'printing', done:'finished', ready:'idle', unsuited:'unsuitable'}[work];
-    return `<div class="machineArt" role="img" aria-label="${esc(machineNames[machine.kind])}, ${state}">${svg}</div>` +
-      (mark ? document.getElementById(mark).innerHTML : '');
+    return `<div class="machineArt" role="img" aria-label="${esc(machineNames[machine.kind])}, ${state}">${svg}</div>`;
   }
   function fleet(machines, target) {
     return `<div class="fleet" data-count="${machines.length}">${machines.map((machine, index) => {
@@ -460,13 +423,13 @@ const outputDemo = {"demoJobs":[{"id":"rush","tab":"A rush order","icon":"rush-i
   // Keep each handoff readable even if someone arrives halfway through a cycle.
   const stories = {
     rush: {
-      problem: 'Your printer is booked for two days.',
+      problem: 'Your next opening is in two days.',
       source: 'You take the order and share the job details.',
       match: 'Finds a shop that can print today.',
       result: 'Prints all 200. You keep the customer.',
     },
     capacity: {
-      problem: 'Another shop is booked. Your printer is free.',
+      problem: 'Another shop needs a printer today.',
       source: 'Shares the sticker specs and deadline.',
       match: 'Matches the job to your printer.',
       result: 'You print the stickers and get paid.',
@@ -508,6 +471,12 @@ const outputDemo = {"demoJobs":[{"id":"rush","tab":"A rush order","icon":"rush-i
   function caption(name, action) {
     return `<div class="handoff"><h4>${esc(name)}</h4><p>${esc(action)}</p></div>`;
   }
+  function schedule(state) {
+    return `<div class="schedule" data-state="${state}">
+      <span class="slots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>${state === 'full' ? 'Fully booked' : '1 slot open'}</span>
+    </div>`;
+  }
   function render() {
     const job = jobs[example];
     roles.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.roleExample === job.direction)));
@@ -517,21 +486,22 @@ const outputDemo = {"demoJobs":[{"id":"rush","tab":"A rush order","icon":"rush-i
       problem: job.sourceContext, source: job.tab, match: job.outputContext, result: job.targetContext,
     };
     const product = job.product.replace(/^a /, '').replace('vinyl stickers', 'stickers');
-    const title = ['rush', 'capacity'].includes(job.id) ? `${product} due ${job.deadline}` : product;
+    const showSchedule = ['rush', 'capacity'].includes(job.id);
+    const title = showSchedule ? `${product} due ${job.deadline}` : product;
     scene.innerHTML = `
       <div class="storyBrief"><div class="order">
         <img src="${productArt(job)}" alt="" width="84" height="68">
         <div><h3>${esc(title)}</h3><p>${esc(story.problem)}</p></div>
       </div></div>
       <div class="fleetStage">
-        <div class="shop">${caption(job.sourceShop, story.source)}${fleet(job.sourceMachines, false)}</div>
+        <div class="shop">${caption(job.sourceShop, story.source)}${fleet(job.sourceMachines, false)}${showSchedule ? schedule('full') : ''}</div>
         ${arrow()}
         <div class="output">
           ${caption('OUTPUT', story.match)}
           <div class="outputArt"><img src="output-art/print-v2/computer.png" width="112" height="112" alt=""></div>
         </div>
         ${arrow()}
-        <div class="shop">${caption(job.targetShop, story.result)}${fleet(job.targetMachines, true)}</div>
+        <div class="shop">${caption(job.targetShop, story.result)}${fleet(job.targetMachines, true)}${showSchedule ? schedule('ready') : ''}</div>
       </div>`;
     dotsByJob.forEach((dot, index) => dot.toggleAttribute('data-current', index === example));
     document.querySelector('.currentExample').textContent = job.tab;
@@ -553,6 +523,12 @@ const outputDemo = {"demoJobs":[{"id":"rush","tab":"A rush order","icon":"rush-i
       if (work === node.dataset.work) return;
       node.dataset.work = work;
       node.innerHTML = machineArt(machine, true, index, work);
+      const booking = destination.querySelector('.schedule');
+      if (booking && machine.allocation) {
+        booking.dataset.state = work;
+        booking.lastElementChild.textContent = work === 'printing'
+          ? `Printing ${machine.allocation}` : `${machine.allocation} printed`;
+      }
     });
     clearTimeout(timer);
     timer = null;
