@@ -72,6 +72,16 @@ class AgentContent(unittest.TestCase):
             self.assertIn(f"<h2>{label} <span>v{versions[platform]} ·", page)
         self.assertNotIn('support inbox is being set up', contact)
 
+    def test_visitor_can_download_without_joining_the_network(self):
+        page = (DIST / 'index.html').read_text(encoding='utf-8')
+        hero = page.split('class="hero-note"', 1)[1].split('</p>', 1)[0]
+        self.assertIn('href="https://github.com/ezdesigns/eznest">open source</a>', hero)
+        self.assertIn('No account needed', hero)
+        invite = page.split('class="output-cta"', 1)[1].split('</div>', 1)[0]
+        self.assertIn('href="https://output.jeezlabs.io/waitlist">Join the OUTPUT waitlist', invite)
+        self.assertNotIn('/outpost/', invite)
+        self.assertIn('inventory', invite)
+
     def test_release_links_match_the_pinned_platforms(self):
         versions = json.loads((DIST.parent / 'site.json').read_text())['downloads']
         page = (DIST / 'index.html').read_text()
