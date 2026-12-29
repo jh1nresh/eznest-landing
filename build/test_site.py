@@ -109,6 +109,13 @@ async def check_browser(base, channel, screenshots):
                 assert await dialog.is_visible()
                 assert await dialog.get_by_role('link', name='Download for Windows').is_visible()
                 assert await dialog.get_by_role('link', name='Download for Mac').is_visible()
+                sample = dialog.locator('a[download]')
+                assert await sample.is_visible()
+                async with page.expect_download() as first_nest:
+                    await sample.click()
+                download = await first_nest.value
+                assert download.suggested_filename == 'eznest-first-nest.pdf'
+                assert (await download.path()).read_bytes() == (DIST / download.suggested_filename).read_bytes()
                 assert await dialog.evaluate('(e)=>e.scrollWidth <= e.clientWidth'), width
                 await page.keyboard.press('Escape')
                 assert not await dialog.is_visible()
@@ -238,14 +245,14 @@ async def check_browser(base, channel, screenshots):
             await page.locator('#ai-setup > summary').click()
             await page.get_by_role('button', name='Copy setup prompt').click()
             await page.wait_for_function("document.getElementById('copy-status').textContent.startsWith('Copied.')")
-            assert await page.evaluate('navigator.clipboard.readText()') == expected_prompt
+            assert (await page.evaluate('navigator.clipboard.readText()')).replace('\r\n', '\n') == expected_prompt
             await page.locator('.download-trigger').click()
             await page.get_by_role('button', name='Copy instructions for your AI').click()
             await page.wait_for_function("document.getElementById('dialog-copy-status').textContent.startsWith('Copied.')")
-            assert await page.evaluate('navigator.clipboard.readText()') == expected_prompt
+            assert (await page.evaluate('navigator.clipboard.readText()')).replace('\r\n', '\n') == expected_prompt
             guide_response = await page.request.get(base.rstrip('/') + '/setup.txt')
             assert guide_response.status == 200
-            assert (await guide_response.text()).strip() == expected_prompt
+            assert (await guide_response.text()).replace('\r\n', '\n').strip() == expected_prompt
             await page.context.close()
 
             page = await new_page()

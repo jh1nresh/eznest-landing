@@ -54,6 +54,34 @@ class AgentContent(unittest.TestCase):
         self.assertEqual((DIST / 'setup.txt').read_text(encoding='utf-8').strip(), html.unescape(prompt).strip())
         self.assertIn('Preserve existing shop data', prompt)
 
+    def test_first_nest_and_support(self):
+        sample = (DIST / 'eznest-first-nest.pdf').read_bytes()
+        self.assertTrue(sample.startswith(b'%PDF-'))
+        for name in (b'CutContour_Kiss-cut', b'CutContour_Thru-cut'):
+            self.assertIn(name, sample)
+        page = (DIST / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('href="eznest-first-nest.pdf" download', page)
+        self.assertIn('Code signing policy', page)
+        contact = (DIST / 'contact.html').read_text(encoding='utf-8')
+        self.assertIn('GitHub sign-in required', contact)
+        feedback = contact.split('<h2>Send feedback.</h2>', 1)[1].split('</section>', 1)[0]
+        self.assertIn('/issues/new/choose', feedback)
+        self.assertNotIn('eznest-first-nest.pdf', feedback)
+        versions = json.loads((ROOT / 'site.json').read_text(encoding='utf-8'))['downloads']
+        for platform, label in [('windows', 'Windows'), ('mac', 'Mac')]:
+            self.assertIn(f"<h2>{label} <span>v{versions[platform]} ·", page)
+        self.assertNotIn('support inbox is being set up', contact)
+
+    def test_visitor_can_download_without_joining_the_network(self):
+        page = (DIST / 'index.html').read_text(encoding='utf-8')
+        hero = page.split('class="hero-note"', 1)[1].split('</p>', 1)[0]
+        self.assertIn('href="https://github.com/ezdesigns/eznest">open source</a>', hero)
+        self.assertIn('No account needed', hero)
+        invite = page.split('class="output-cta"', 1)[1].split('</div>', 1)[0]
+        self.assertIn('href="https://output.jeezlabs.io/waitlist">Join the OUTPUT waitlist', invite)
+        self.assertNotIn('/outpost/', invite)
+        self.assertIn('inventory', invite)
+
     def test_release_links_match_the_pinned_platforms(self):
         versions = json.loads((DIST.parent / 'site.json').read_text())['downloads']
         page = (DIST / 'index.html').read_text()
@@ -201,7 +229,7 @@ class AgentContent(unittest.TestCase):
             'about.html', 'about.md', 'contact.html', 'contact.md',
             'index.html', 'index.md', 'layout.css', 'llms.txt',
             'privacy.html', 'privacy.md', 'robots.txt', 'site.js',
-            'sitemap.xml', 'social-preview.webp', 'setup.txt',
+            'sitemap.xml', 'social-preview.webp', 'setup.txt', 'eznest-first-nest.pdf',
             'tokens/tokens.css', 'tokens/assets/Archivo.ttf', 'tokens/assets/OFL.txt',
             'prototype/nesting.html', 'prototype/output-handoff.html', 'prototype/output-network.html',
         }

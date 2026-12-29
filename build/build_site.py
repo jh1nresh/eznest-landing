@@ -49,6 +49,7 @@ def build_site(root=ROOT, dest=DEST, settings=None, rebuild_figures=True):
         build_figures(root)
     files = {
         'layout/index.html': 'index.html',
+        'layout/eznest-first-nest.pdf': 'eznest-first-nest.pdf',
         'layout/privacy.html': 'privacy.html',
         'layout/about.html': 'about.html',
         'layout/contact.html': 'contact.html',
