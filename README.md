@@ -1,13 +1,11 @@
 # EZNest landing
 
-**Published release target: Windows rc.11 public beta; Mac rc.11 evaluation preview.**
+**Windows and Mac downloads point to the rc.11 testing previews.**
 
-Both rc.11 packages were published on 2026-12-09 after Windows and signed Mac
-installed acceptance passed. Verify the production download after deployment.
-OUTPUT's waitlist still requires a production storage fix and persisted signup
-acceptance before promoting the Print Elsewhere launch. On 2026-12-09 the deployed landing still
-served rc.8 despite main pointing at rc.10; verify the actual production download
-after deployment, not only this repository.
+After each deployment, verify the public installer links and checksums, then
+download the sample PDF from the live site. Use a trusted test file on Windows
+and synthetic files only on Mac. Check the live OUTPUT waitlist separately.
+An HTTP success alone does not verify signup delivery or storage.
 
 Download versions now live in `site.json → downloads`. Change that one setting
 for a reviewed published release. The build creates the links, and CI checks
@@ -18,7 +16,7 @@ claim unsigned one-click installation or production job routing through OUTPUT.
 The design package now builds into a working static website. It preserves the
 OUTPUT visual style and Colorfigures illustrations, with responsive navigation,
 FAQ and privacy information. The landing links to the Windows and Mac installers on GitHub
-and the optional OUTPUT account → shop → host pairing flow. No signup data is collected
+and the optional OUTPUT early access waitlist. No signup data is collected
 by this static site. Source changes alone do not confirm release or deployment.
 
 The Mac shop client opens its own native desktop window from Applications.
@@ -28,9 +26,10 @@ and preservation of irregular source cut paths. It retains automatic startup aft
 sign-in for new local installs and the installer checks for shop identity, browser
 membership, stock and saved uploads. Windows remains an unsigned manual-install testing preview.
 
-The Sign in links use the existing OUTPUT workspace and its account. The planned
-Connected tools deep-link is deferred until the OUTPUT integration is deployed;
-setup continues to use the existing OUTPUT pairing page.
+Use the same [OUTPUT waitlist](https://output.jeezlabs.io/waitlist?from=eznest-site)
+link everywhere. The source label identifies this site only. Never append shop,
+installation or visitor IDs. Joining is separate from pairing a host, sharing
+inventory, placing an order or starting a print.
 
 ## Run locally
 
@@ -142,7 +141,7 @@ Format references: [content negotiation](https://acceptmarkdown.com/guides/accep
 
 ## Release boundaries
 
-- Download target: [Windows x64 beta 1.0.0-rc.11](https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.11/eznest-setup.exe).
+- Download target: [Windows x64 preview 1.0.0-rc.11](https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.11/eznest-setup.exe).
   [Release notes and checksums](https://github.com/ezdesigns/eznest/releases/tag/v1.0.0-rc.11)
   must be publicly accessible before deploying this landing change.
 - Windows is unsigned and uses manual upgrades. The Mac package must be Developer ID signed, notarized and accepted at its exact final checksum before publication.
