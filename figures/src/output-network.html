@@ -69,6 +69,55 @@
   .order>img{width:42px}
   .order{min-height:110px}
 }
+/* Only the moving parts and the small signals above them get the extra emphasis. */
+.fleetMachine{position:relative;--offset:0s;--cycle:1.45s}
+.fleetMachine:nth-child(2){--offset:.23s}
+.fleetMachine:nth-child(3){--offset:.46s}
+.machineArt>.machine{transform-origin:50% 80%}
+.workMark{position:absolute;pointer-events:none;z-index:1;top:-20px;left:50%;width:50px;height:37px;margin-left:-25px;overflow:visible;transform-origin:50% 100%}
+.workMark>g{transform-box:fill-box;transform-origin:center}
+[data-support=true] .workMark{top:3px;width:32px;height:25px;margin-left:-16px}
+[data-work=busy] .paper,[data-work=busy] .film{animation-duration:.88s}
+[data-work=busy] .roller{animation-duration:.62s}
+[data-work=busy] .cutterHead{animation-duration:.86s}
+[data-work=printing] .paper,[data-work=printing] .film{animation-duration:1.15s}
+[data-work=printing] .pressCard,[data-work=printing] .squeegee{animation-duration:1.25s}
+.shop[data-active=true] :is([data-work=busy],[data-work=printing]) .machineArt>.machine{
+  animation:machineKick var(--cycle) ease-in-out var(--offset) infinite;
+}
+.workMark.effort{opacity:0}
+.shop[data-active=true] .effort{animation:workBurst var(--cycle) ease-out var(--offset) infinite}
+.workMark.finished{animation:stamp .52s ease-out both}
+.finished .spark{animation:celebrate .86s ease-out both}
+@keyframes machineKick{
+  0%,34%,100%{transform:none}
+  5%,19%{transform:translate(-1.5px,-1px) rotate(-1.6deg)}
+  12%,26%{transform:translate(1.5px,0) rotate(1.4deg)}
+}
+@keyframes workBurst{
+  0%{transform:translateY(9px) scale(.45);opacity:0}
+  12%{transform:translateY(-2px) scale(1.12);opacity:1}
+  25%,53%{transform:scale(1);opacity:1}
+  75%,100%{transform:translateY(-7px) scale(.87);opacity:0}
+}
+@keyframes stamp{
+  0%{transform:translateY(8px) scale(.3);opacity:0}
+  50%{transform:scale(1.2);opacity:1}
+  75%{transform:scale(.92)}
+  100%{transform:scale(1)}
+}
+@keyframes celebrate{
+  0%{opacity:0;transform:scale(.45)}
+  42%{opacity:1}
+  100%{opacity:0;transform:scale(1.4)}
+}
+@media(max-width:799px){
+  .workMark{width:37px;height:28px;top:-9px;left:72%;margin-left:-18px}
+  .storyBrief{margin-bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .demo .fleetStage *{animation:none!important}
+}
 </style></head>
 <body class="surface"><main class="demo" id="fig" aria-label="OUTPUT example jobs">
 <button class="motionControl" type="button" aria-pressed="false">Pause animation</button>
@@ -82,6 +131,25 @@
     <strong>Bring work in</strong>
   </button>
 </div>
+<template id="power">
+  <svg class="workMark effort" viewBox="0 0 52 38" aria-hidden="true" fill="none" stroke="#192c49" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#ffcb45" d="M26 3 14 21l10-1-4 15 18-22-11 2L34 3Z"/>
+    <path stroke="#eb8b20" stroke-width="2.8" d="M10 13 5 8m3 13-5-1m36 3 7 4m-4-12 7-2"/>
+  </svg>
+</template>
+<template id="hustle">
+  <svg class="workMark effort" viewBox="0 0 36 28" aria-hidden="true" fill="#93dbfc" stroke="#175589" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M16 23C11 19 3 15 4 10c1-4 6-3 8 1 2 4 3 8 4 12Z"/>
+    <path d="M20 19C19 12 20 3 25 3s5 5 2 9l-7 7Z"/>
+  </svg>
+</template>
+<template id="finished">
+  <svg class="workMark finished" viewBox="0 0 52 38" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g class="spark" stroke="#00985c" stroke-width="2.8"><path d="m7 6 4 4m-9 9h5m-1 12 5-4M45 6l-4 4m9 9h-5m1 12-5-4"/></g>
+    <circle cx="26" cy="19" r="14" stroke="#134933" stroke-width="1.8" fill="#16a468"/>
+    <path d="m19 19 5 5 9-10" stroke="white" stroke-width="3.2"/>
+  </svg>
+</template>
 <div class="scene" id="job-example"></div>
 <div class="storyControls"><button class="exampleArrow" type="button" data-direction="-1" aria-label="Previous example"><span aria-hidden="true">←</span></button><span class="currentExample"></span><span class="position" aria-hidden="true"></span><button class="exampleArrow" type="button" data-direction="1" aria-label="Next example"><span aria-hidden="true">→</span></button></div>
 <noscript><p>Send work to a partner with the right equipment, or get paid to produce work for other shops.</p></noscript>

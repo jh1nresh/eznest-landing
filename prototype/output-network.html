@@ -330,6 +330,55 @@ html,body{margin:0;background:transparent}.surface{min-height:0;--output-green:#
   .order>img{width:42px}
   .order{min-height:110px}
 }
+/* Only the moving parts and the small signals above them get the extra emphasis. */
+.fleetMachine{position:relative;--offset:0s;--cycle:1.45s}
+.fleetMachine:nth-child(2){--offset:.23s}
+.fleetMachine:nth-child(3){--offset:.46s}
+.machineArt>.machine{transform-origin:50% 80%}
+.workMark{position:absolute;pointer-events:none;z-index:1;top:-20px;left:50%;width:50px;height:37px;margin-left:-25px;overflow:visible;transform-origin:50% 100%}
+.workMark>g{transform-box:fill-box;transform-origin:center}
+[data-support=true] .workMark{top:3px;width:32px;height:25px;margin-left:-16px}
+[data-work=busy] .paper,[data-work=busy] .film{animation-duration:.88s}
+[data-work=busy] .roller{animation-duration:.62s}
+[data-work=busy] .cutterHead{animation-duration:.86s}
+[data-work=printing] .paper,[data-work=printing] .film{animation-duration:1.15s}
+[data-work=printing] .pressCard,[data-work=printing] .squeegee{animation-duration:1.25s}
+.shop[data-active=true] :is([data-work=busy],[data-work=printing]) .machineArt>.machine{
+  animation:machineKick var(--cycle) ease-in-out var(--offset) infinite;
+}
+.workMark.effort{opacity:0}
+.shop[data-active=true] .effort{animation:workBurst var(--cycle) ease-out var(--offset) infinite}
+.workMark.finished{animation:stamp .52s ease-out both}
+.finished .spark{animation:celebrate .86s ease-out both}
+@keyframes machineKick{
+  0%,34%,100%{transform:none}
+  5%,19%{transform:translate(-1.5px,-1px) rotate(-1.6deg)}
+  12%,26%{transform:translate(1.5px,0) rotate(1.4deg)}
+}
+@keyframes workBurst{
+  0%{transform:translateY(9px) scale(.45);opacity:0}
+  12%{transform:translateY(-2px) scale(1.12);opacity:1}
+  25%,53%{transform:scale(1);opacity:1}
+  75%,100%{transform:translateY(-7px) scale(.87);opacity:0}
+}
+@keyframes stamp{
+  0%{transform:translateY(8px) scale(.3);opacity:0}
+  50%{transform:scale(1.2);opacity:1}
+  75%{transform:scale(.92)}
+  100%{transform:scale(1)}
+}
+@keyframes celebrate{
+  0%{opacity:0;transform:scale(.45)}
+  42%{opacity:1}
+  100%{opacity:0;transform:scale(1.4)}
+}
+@media(max-width:799px){
+  .workMark{width:37px;height:28px;top:-9px;left:72%;margin-left:-18px}
+  .storyBrief{margin-bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .demo .fleetStage *{animation:none!important}
+}
 </style></head>
 <body class="surface"><main class="demo" id="fig" aria-label="OUTPUT example jobs">
 <button class="motionControl" type="button" aria-pressed="false">Pause animation</button>
@@ -343,6 +392,25 @@ html,body{margin:0;background:transparent}.surface{min-height:0;--output-green:#
     <strong>Bring work in</strong>
   </button>
 </div>
+<template id="power">
+  <svg class="workMark effort" viewBox="0 0 52 38" aria-hidden="true" fill="none" stroke="#192c49" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#ffcb45" d="M26 3 14 21l10-1-4 15 18-22-11 2L34 3Z"/>
+    <path stroke="#eb8b20" stroke-width="2.8" d="M10 13 5 8m3 13-5-1m36 3 7 4m-4-12 7-2"/>
+  </svg>
+</template>
+<template id="hustle">
+  <svg class="workMark effort" viewBox="0 0 36 28" aria-hidden="true" fill="#93dbfc" stroke="#175589" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M16 23C11 19 3 15 4 10c1-4 6-3 8 1 2 4 3 8 4 12Z"/>
+    <path d="M20 19C19 12 20 3 25 3s5 5 2 9l-7 7Z"/>
+  </svg>
+</template>
+<template id="finished">
+  <svg class="workMark finished" viewBox="0 0 52 38" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g class="spark" stroke="#00985c" stroke-width="2.8"><path d="m7 6 4 4m-9 9h5m-1 12 5-4M45 6l-4 4m9 9h-5m1 12-5-4"/></g>
+    <circle cx="26" cy="19" r="14" stroke="#134933" stroke-width="1.8" fill="#16a468"/>
+    <path d="m19 19 5 5 9-10" stroke="white" stroke-width="3.2"/>
+  </svg>
+</template>
 <div class="scene" id="job-example"></div>
 <div class="storyControls"><button class="exampleArrow" type="button" data-direction="-1" aria-label="Previous example"><span aria-hidden="true">←</span></button><span class="currentExample"></span><span class="position" aria-hidden="true"></span><button class="exampleArrow" type="button" data-direction="1" aria-label="Next example"><span aria-hidden="true">→</span></button></div>
 <noscript><p>Send work to a partner with the right equipment, or get paid to produce work for other shops.</p></noscript>
@@ -350,7 +418,9 @@ html,body{margin:0;background:transparent}.surface{min-height:0;--output-green:#
 const outputDemo = {"demoJobs":[{"id":"rush","tab":"A rush order","icon":"rush-icon","orderIcon":"vinyl-stickers","product":"200 vinyl stickers","destination":"Austin","deadline":"tomorrow","quantity":200,"unit":"stickers","direction":"outgoing","sourceShop":"Your shop","sourceContext":"All three machines are booked for two days.","sourceMachines":[{"id":"printer","kind":"vinyl","state":"busy","note":"Booked 2 days"},{"id":"laminator","kind":"laminator","state":"busy","note":"Booked 2 days"},{"id":"cutter","kind":"cutter","state":"busy","note":"Booked 2 days"}],"outputContext":"OUTPUT finds a shop with time today.","targetShop":"A nearby shop","targetContext":"Your partner makes the stickers by tomorrow.","targetMachines":[{"id":"nearby-printer","kind":"vinyl","state":"ready","allocation":200}]},{"id":"wide","tab":"A bigger job","icon":"size-icon","orderIcon":"event-backdrop","product":"a 10-foot-wide backdrop","destination":"Austin","deadline":"Saturday","quantity":1,"unit":"backdrop","direction":"outgoing","sourceShop":"Your shop","sourceContext":"Your 54-inch printer is too narrow.","sourceMachines":[{"id":"printer","kind":"vinyl","state":"unsuited","note":"Too narrow"},{"id":"laminator","kind":"laminator","state":"ready"},{"id":"cutter","kind":"cutter","state":"ready"}],"outputContext":"OUTPUT finds a wider printer.","targetShop":"A partner shop","targetContext":"Your partner makes the seamless backdrop.","targetMachines":[{"id":"superwide","kind":"superwide","state":"ready","allocation":1}]},{"id":"local","tab":"A distant delivery","icon":"delivery-icon","orderIcon":"event-stickers","product":"200 event stickers","destination":"Los Angeles","deadline":"Friday","quantity":200,"unit":"stickers","direction":"outgoing","sourceShop":"Your shop · Austin","sourceContext":"Your customer’s event is across the country.","sourceMachines":[{"id":"printer","kind":"vinyl","state":"ready","note":"Available here"},{"id":"laminator","kind":"laminator","state":"ready"},{"id":"cutter","kind":"cutter","state":"ready"}],"outputContext":"OUTPUT finds a printer near the event.","targetShop":"A shop · Los Angeles","targetContext":"The LA shop makes and delivers the stickers.","targetMachines":[{"id":"la-printer","kind":"vinyl","state":"ready","allocation":200}]},{"id":"capacity","tab":"Your spare capacity","icon":"earn-icon","orderIcon":"vinyl-stickers","product":"300 vinyl stickers","destination":"Austin","deadline":"tomorrow","quantity":300,"unit":"stickers","direction":"incoming","sourceShop":"Another print shop","sourceContext":"The other shop’s printer is booked.","sourceMachines":[{"id":"busy-printer","kind":"vinyl","state":"busy","note":"Booked 2 days"}],"outputContext":"OUTPUT matches their job to your open time.","targetShop":"Your shop","targetContext":"You fill your idle time with paid work.","targetMachines":[{"id":"printer","kind":"vinyl","state":"ready","note":"Idle","allocation":300},{"id":"laminator","kind":"laminator","state":"ready"},{"id":"cutter","kind":"cutter","state":"ready"}]},{"id":"small","tab":"A smaller run","icon":"cards-icon","orderIcon":"cards-icon","product":"100 business cards","destination":"Austin","deadline":"Friday","quantity":100,"unit":"business cards","direction":"outgoing","sourceShop":"Your shop","sourceContext":"You design the cards and need a print partner.","sourceMachines":[{"id":"design-desk","kind":"design","state":"ready","note":"Artwork ready"}],"outputContext":"OUTPUT finds a digital press in Austin.","targetShop":"A partner shop · Austin","targetContext":"Your partner prints and trims the cards.","targetMachines":[{"id":"digital-press","kind":"sheetfed","state":"ready","allocation":100}]},{"id":"merch","tab":"A merch order","icon":"tshirts","orderIcon":"tshirts","product":"100 printed T-shirts","destination":"Austin","deadline":"Friday","quantity":100,"unit":"T-shirts","direction":"outgoing","sourceShop":"Your shop","sourceContext":"You have the design, but no T-shirt press.","sourceMachines":[{"id":"printer","kind":"vinyl","state":"unsuited","note":"Vinyl only"},{"id":"laminator","kind":"laminator","state":"ready"},{"id":"cutter","kind":"cutter","state":"ready"}],"outputContext":"OUTPUT finds a shop that prints T-shirts.","targetShop":"A screen-print shop","targetContext":"Your partner prints the shirts. You keep the customer.","targetMachines":[{"id":"shirt-press","kind":"screenpress","state":"ready","allocation":100}]}],"machineNames":{"vinyl":"Printer","superwide":"Superwide printer","cutter":"Flatbed cutter","laminator":"Laminator","sheetfed":"Digital press","design":"Design studio","screenpress":"Screen-print press"},"storyDurations":[5200,2500,3000,1000,2200,5000],"drawings":{"vinyl-false":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"vinyl\" data-working=\"false\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M252 440 L704 475 L668 643 L173 596 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v2/printer.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image></svg>","vinyl-true":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"vinyl\" data-working=\"true\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M252 440 L704 475 L668 643 L173 596 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v2/printer.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image><g clip-path=\"url(#«R0»-sheet)\"><path fill=\"#fbf9f0\" d=\"M140 430H750V690H140Z\"></path><g class=\"paper\" fill=\"none\" stroke=\"#28704b\" stroke-width=\"10\"><g transform=\"translate(0 -190)\"><path d=\"M269 488c-66 33-61 99-1 100 66 5 95-87 48-104-16-7-33-3-47 4Z\"></path><path d=\"M427 501c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path><path d=\"M586 514c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path></g><g transform=\"translate(0 0)\"><path d=\"M269 488c-66 33-61 99-1 100 66 5 95-87 48-104-16-7-33-3-47 4Z\"></path><path d=\"M427 501c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path><path d=\"M586 514c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path></g><g transform=\"translate(0 190)\"><path d=\"M269 488c-66 33-61 99-1 100 66 5 95-87 48-104-16-7-33-3-47 4Z\"></path><path d=\"M427 501c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path><path d=\"M586 514c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path></g></g></g></svg>","superwide-false":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"superwide\" data-working=\"false\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M252 440 L704 475 L668 643 L173 596 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v2/printer.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image></svg>","superwide-true":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"superwide\" data-working=\"true\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M252 440 L704 475 L668 643 L173 596 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v2/printer.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image><g clip-path=\"url(#«R0»-sheet)\"><path fill=\"#fbf9f0\" d=\"M140 430H750V690H140Z\"></path><g class=\"paper\" fill=\"none\" stroke=\"#28704b\" stroke-width=\"10\"><g transform=\"translate(0 -190)\"><path d=\"M269 488c-66 33-61 99-1 100 66 5 95-87 48-104-16-7-33-3-47 4Z\"></path><path d=\"M427 501c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path><path d=\"M586 514c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path></g><g transform=\"translate(0 0)\"><path d=\"M269 488c-66 33-61 99-1 100 66 5 95-87 48-104-16-7-33-3-47 4Z\"></path><path d=\"M427 501c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path><path d=\"M586 514c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path></g><g transform=\"translate(0 190)\"><path d=\"M269 488c-66 33-61 99-1 100 66 5 95-87 48-104-16-7-33-3-47 4Z\"></path><path d=\"M427 501c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path><path d=\"M586 514c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path></g></g></g></svg>","cutter-false":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"cutter\" data-working=\"false\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M284 444 L738 484 L654 662 L188 609 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v2/cutter.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image></svg>","cutter-true":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"cutter\" data-working=\"true\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M284 444 L738 484 L654 662 L188 609 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path><path fill=\"black\" d=\"M516 297 Q538 266 573 278 L647 279 L643 382 L580 402 L566 440 L535 438 L526 402 L510 385Z\"></path></mask></defs><g stroke=\"#182136\" stroke-width=\"10\" stroke-linejoin=\"round\"><path fill=\"#fff\" stroke=\"none\" d=\"M505 367L653 382V449H505Z\"></path><path fill=\"#fff\" d=\"M500 290L659 300L659 399L501 388Z\"></path><path d=\"M500 324L660 334M500 363L660 373\" stroke-width=\"22\"></path></g><image href=\"output-art/print-v2/cutter.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image><g class=\"cutterHead\"><image href=\"output-art/print-v2/cutter.png\" width=\"1000\" height=\"1000\" clip-path=\"url(#«R0»-head)\"></image></g></svg>","laminator-false":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"laminator\" data-working=\"false\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M284 444 L738 484 L654 662 L188 609 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v2/laminator.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image></svg>","laminator-true":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"laminator\" data-working=\"true\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M284 444 L738 484 L654 662 L188 609 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v2/laminator.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image><g clip-path=\"url(#«R0»-sheet)\"><path fill=\"#fffef8\" d=\"M140 430H750V690H140Z\"></path><g class=\"paper\" fill=\"none\" stroke=\"#b58d30\" stroke-width=\"10\"><g transform=\"translate(0 -190)\"><path d=\"M269 488c-66 33-61 99-1 100 66 5 95-87 48-104-16-7-33-3-47 4Z\"></path><path d=\"M427 501c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path><path d=\"M586 514c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path></g><g transform=\"translate(0 0)\"><path d=\"M269 488c-66 33-61 99-1 100 66 5 95-87 48-104-16-7-33-3-47 4Z\"></path><path d=\"M427 501c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path><path d=\"M586 514c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path></g><g transform=\"translate(0 190)\"><path d=\"M269 488c-66 33-61 99-1 100 66 5 95-87 48-104-16-7-33-3-47 4Z\"></path><path d=\"M427 501c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path><path d=\"M586 514c-65 33-60 99 0 100 66 5 95-87 48-104-16-7-33-3-48 4Z\"></path></g></g><path class=\"film\" d=\"M120 470L775 520L765 554L110 504Z\" fill=\"white\" fill-opacity=\".8\"></path></g><g clip-path=\"url(#«R0»-roller)\"><path class=\"roller\" d=\"M205 300L791 348M205 420L791 468\" fill=\"none\" stroke=\"#725822\" stroke-width=\"7\" opacity=\".55\"></path></g></svg>","sheetfed-false":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"sheetfed\" data-working=\"false\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M284 444 L738 484 L654 662 L188 609 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v2/press.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image></svg>","sheetfed-true":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"sheetfed\" data-working=\"true\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M284 444 L738 484 L654 662 L188 609 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v2/press.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image><g class=\"pressCard\"><path d=\"M798 506L903 509L940 550L835 549Z\" fill=\"#fff\" stroke=\"#182136\" stroke-width=\"6\" stroke-linejoin=\"round\"></path><path d=\"M836 519L890 523M847 534L906 537\" stroke=\"#28704b\" stroke-width=\"6\"></path></g></svg>","design-false":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"design\" data-working=\"false\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M284 444 L738 484 L654 662 L188 609 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v2/computer.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image></svg>","design-true":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"design\" data-working=\"true\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M284 444 L738 484 L654 662 L188 609 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v2/computer.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image></svg>","screenpress-false":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"screenpress\" data-working=\"false\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M284 444 L738 484 L654 662 L188 609 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path></mask></defs><image href=\"output-art/print-v3/screenpress.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image></svg>","screenpress-true":"<svg class=\"machine equipment\" viewBox=\"0 0 1000 1000\" aria-hidden=\"true\" focusable=\"false\" data-kind=\"screenpress\" data-working=\"true\" data-running=\"true\"><defs><clipPath id=\"«R0»-sheet\"><path d=\"M284 444 L738 484 L654 662 L188 609 Z\"></path></clipPath><clipPath id=\"«R0»-roller\"><path d=\"M226 277 L780 322 L775 445 L211 402 Q184 350 226 277Z\"></path></clipPath><clipPath id=\"«R0»-head\"><path d=\"M516 297 Q538 266 573 278 L645 281 L640 377 L579 397 L563 437 L539 432 L530 397 L513 385Z\"></path></clipPath><clipPath id=\"«R0»-squeegee\"><path d=\"M446 240L741 268L736 350L421 319Z\"></path></clipPath><mask id=\"«R0»-body\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"><path fill=\"white\" d=\"M0 0H1000V1000H0Z\"></path><path fill=\"black\" d=\"M446 240L741 268L736 350L421 319Z\"></path></mask></defs><path d=\"M445 237L743 266L738 352L420 322Z\" fill=\"#fffdf7\"></path><image href=\"output-art/print-v3/screenpress.png\" width=\"1000\" height=\"1000\" mask=\"url(#«R0»-body)\"></image><g class=\"squeegee\"><image href=\"output-art/print-v3/screenpress.png\" width=\"1000\" height=\"1000\" clip-path=\"url(#«R0»-squeegee)\"></image></g></svg>"}};
 </script><script>// OUTPUT's horizontal shop-to-shop walkthrough, adapted to a dependency-free iframe.
 (() => {
-  const {demoJobs, machineNames, storyDurations, drawings} = outputDemo;
+  const {demoJobs, machineNames, drawings} = outputDemo;
+  // Booked shop, two handoff steps, production, then completion.
+  const storyDurations = [3800, 1500, 1700, 1100, 2400, 2500];
   // Show both sides of the network before cycling through the other job types.
   const jobs = demoJobs.slice();
   const incoming = jobs.findIndex(job => job.direction === 'incoming');
@@ -363,16 +433,28 @@ const outputDemo = {"demoJobs":[{"id":"rush","tab":"A rush order","icon":"rush-i
   const scene = document.querySelector('.scene');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let example = 0, phase = reduced.matches ? 5 : 0, paused = false, visible = false, timer;
+  let remaining = storyDurations[phase], deadline = 0;
   const playing = () => !paused && !reduced.matches && visible && !document.hidden;
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const productArt = job => `output-art/${job.orderIcon === 'tshirts' ? 'print-v3/tshirts' : job.orderIcon === 'event-backdrop' ? 'print-v2/backdrop' : job.orderIcon === 'cards-icon' ? 'print-v2/cards' : 'print-v3/stickers'}.png`;
+  function machineState(machine, target) {
+    if (target && machine.allocation && phase >= 3) return phase === 5 ? 'done' : 'printing';
+    return machine.state;
+  }
+  function machineArt(machine, target, index, work) {
+    const working = work === 'busy' || work === 'printing';
+    const id = `${target ? 'target' : 'source'}-${index}-`;
+    // Keep mask references local to this machine in the same scene.
+    const svg = drawings[`${machine.kind}-${working}`].replace(/id="([^"]+)"/g, `id="${id}$1"`).replace(/url\(#([^)]+)\)/g, `url(#${id}$1)`);
+    const mark = work === 'done' ? 'finished' : working ? (index ? 'hustle' : 'power') : null;
+    const state = {busy:'busy', printing:'printing', done:'finished', ready:'idle', unsuited:'unsuitable'}[work];
+    return `<div class="machineArt" role="img" aria-label="${esc(machineNames[machine.kind])}, ${state}">${svg}</div>` +
+      (mark ? document.getElementById(mark).innerHTML : '');
+  }
   function fleet(machines, target) {
     return `<div class="fleet" data-count="${machines.length}">${machines.map((machine, index) => {
-      const assigned = target && phase >= 3 && machine.allocation;
-      const working = machine.state === 'busy' || (assigned && phase < 5);
-      // React-generated IDs must be unique for each machine in the same scene.
-      const svg = drawings[`${machine.kind}-${Boolean(working)}`].replace(/id="([^"]+)"/g, (_, id) => `id="${target ? 'target' : 'source'}-${index}-${id}"`).replace(/url\(#([^)]+)\)/g, (_, id) => `url(#${target ? 'target' : 'source'}-${index}-${id})`);
-      return `<div class="fleetMachine" data-support="${['laminator','cutter'].includes(machine.kind)}"><div class="machineArt" role="img" aria-label="${esc(machineNames[machine.kind])}">${svg}</div></div>`;
+      const work = machineState(machine, target);
+      return `<div class="fleetMachine" data-work="${work}" data-support="${['laminator','cutter'].includes(machine.kind)}">${machineArt(machine, target, index, work)}</div>`;
     }).join('')}</div>`;
   }
   // Keep each handoff readable even if someone arrives halfway through a cycle.
@@ -416,8 +498,8 @@ const outputDemo = {"demoJobs":[{"id":"rush","tab":"A rush order","icon":"rush-i
   };
   const position = document.querySelector('.position');
   const dotsByJob = jobs.map(() => position.appendChild(document.createElement('i')));
-  function arrow(active) {
-    return `<div class="transfer" data-active="${active}" aria-hidden="true">
+  function arrow() {
+    return `<div class="transfer" aria-hidden="true">
       <svg viewBox="0 0 44 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M2 8h39m-7-6 7 6-7 6"/>
       </svg>
@@ -429,7 +511,6 @@ const outputDemo = {"demoJobs":[{"id":"rush","tab":"A rush order","icon":"rush-i
   function render() {
     const job = jobs[example];
     roles.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.roleExample === job.direction)));
-    scene.dataset.phase = phase;
     scene.dataset.example = job.id;
     scene.dataset.flow = job.direction;
     const story = stories[job.id] || {
@@ -443,28 +524,56 @@ const outputDemo = {"demoJobs":[{"id":"rush","tab":"A rush order","icon":"rush-i
         <div><h3>${esc(title)}</h3><p>${esc(story.problem)}</p></div>
       </div></div>
       <div class="fleetStage">
-        <div class="shop" data-active="${phase === 0}">${caption(job.sourceShop, story.source)}${fleet(job.sourceMachines, false)}</div>
-        ${arrow(phase === 1)}
-        <div class="output" data-active="${phase === 1 || phase === 2}">
+        <div class="shop">${caption(job.sourceShop, story.source)}${fleet(job.sourceMachines, false)}</div>
+        ${arrow()}
+        <div class="output">
           ${caption('OUTPUT', story.match)}
           <div class="outputArt"><img src="output-art/print-v2/computer.png" width="112" height="112" alt=""></div>
         </div>
-        ${arrow(phase === 2 || phase === 3)}
-        <div class="shop" data-active="${phase >= 3}">${caption(job.targetShop, story.result)}${fleet(job.targetMachines, true)}</div>
+        ${arrow()}
+        <div class="shop">${caption(job.targetShop, story.result)}${fleet(job.targetMachines, true)}</div>
       </div>`;
     dotsByJob.forEach((dot, index) => dot.toggleAttribute('data-current', index === example));
     document.querySelector('.currentExample').textContent = job.tab;
+    setPhase();
+  }
+  // Update just the next step. Rebuilding every SVG would restart the busy rollers.
+  function setPhase() {
+    scene.dataset.phase = phase;
+    const [source, match, destination] = scene.querySelectorAll('.shop, .output');
+    source.dataset.active = phase === 0;
+    match.dataset.active = phase === 1 || phase === 2;
+    destination.dataset.active = phase >= 3;
+    const [send, receive] = scene.querySelectorAll('.transfer');
+    send.dataset.active = phase === 1;
+    receive.dataset.active = phase === 2;
+    destination.querySelectorAll('.fleetMachine').forEach((node, index) => {
+      const machine = jobs[example].targetMachines[index];
+      const work = machineState(machine, true);
+      if (work === node.dataset.work) return;
+      node.dataset.work = work;
+      node.innerHTML = machineArt(machine, true, index, work);
+    });
+    clearTimeout(timer);
+    timer = null;
+    remaining = storyDurations[phase];
     syncMotion();
   }
   function syncMotion() {
     root.dataset.running = playing();
     root.querySelectorAll('.machine').forEach(el => { el.dataset.running = playing(); });
-    clearTimeout(timer);
-    if (playing()) timer = setTimeout(() => {
-      if (phase === 5) { example = (example + 1) % jobs.length; phase = 0; }
-      else phase++;
-      render();
-    }, storyDurations[phase]);
+    if (!playing()) {
+      if (timer != null) remaining = Math.max(0, deadline - performance.now());
+      clearTimeout(timer);
+      timer = null;
+      return;
+    }
+    if (timer != null) return;
+    deadline = performance.now() + remaining;
+    timer = setTimeout(() => {
+      if (phase === 5) showExample((example + 1) % jobs.length);
+      else { phase++; setPhase(); }
+    }, remaining);
   }
   function showExample(index) {
     example = index;
