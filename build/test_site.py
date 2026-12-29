@@ -147,11 +147,18 @@ async def check_browser(base, channel, screenshots):
                         earn = frame.get_by_role('button', name=re.compile('Bring work in'))
                         assert await send.get_attribute('aria-pressed') == 'true'
                         assert await frame.locator('.order h3').inner_text() == '200 stickers due tomorrow'
-                        assert await frame.locator('.order p').inner_text() == 'A partner prints. You keep the customer.'
+                        assert await frame.locator('.order p').inner_text() == 'Your printer is booked for two days.'
+                        assert await frame.locator('.handoff p').all_inner_texts() == [
+                            'You take the order and share the job details.',
+                            'Finds a shop that can print today.',
+                            'Prints all 200. You keep the customer.',
+                        ]
+                        assert await frame.locator('.transfer svg').count() == 2
                         assert await frame.locator('.machineCaption, .machineName, .contextBubble').count() == 0
                         await earn.click()
-                        assert await frame.locator('.order h3').inner_text() == '300 stickers'
-                        assert await frame.locator('.order p').inner_text() == 'Get paid to print for another shop.'
+                        assert await frame.locator('.order h3').inner_text() == '300 stickers due tomorrow'
+                        assert await frame.locator('.order p').inner_text() == 'Another shop is booked. Your printer is free.'
+                        assert await frame.locator('.handoff p').last.inner_text() == 'You print the stickers and get paid.'
                         assert await earn.get_attribute('aria-pressed') == 'true'
                         assert await frame.locator('.currentExample').inner_text() == 'Your spare capacity'
                         assert await frame.locator('.shop h4').last.inner_text() == 'Your shop'
@@ -324,6 +331,8 @@ async def check_browser(base, channel, screenshots):
                         assert await frame.locator('.currentExample').inner_text() == label
                         assert await frame.locator('.position i[data-current]').count() == 1
                         assert await frame.locator('.order p').is_visible()
+                        assert await frame.locator('.handoff p:visible').count() == 3
+                        assert await frame.locator('.fleetStage [data-active=true]').count() == 1
                         assert await frame.locator('.scene').evaluate('(e) => e.scrollWidth <= e.clientWidth')
                 assert await frame.locator('.act:visible').count() == 0
             await page.context.close()

@@ -25,39 +25,82 @@
       return `<div class="fleetMachine" data-support="${['laminator','cutter'].includes(machine.kind)}"><div class="machineArt" role="img" aria-label="${esc(machineNames[machine.kind])}">${svg}</div></div>`;
     }).join('')}</div>`;
   }
-  const summary = {
-    rush: 'A partner prints. You keep the customer.',
-    capacity: 'Get paid to print for another shop.',
-    wide: 'A partner with a wider printer takes the job.',
-    local: 'A shop near the event prints and delivers.',
-    small: 'You design the cards. A partner prints them.',
-    merch: 'Offer shirts without buying a press.',
+  // Keep each handoff readable even if someone arrives halfway through a cycle.
+  const stories = {
+    rush: {
+      problem: 'Your printer is booked for two days.',
+      source: 'You take the order and share the job details.',
+      match: 'Finds a shop that can print today.',
+      result: 'Prints all 200. You keep the customer.',
+    },
+    capacity: {
+      problem: 'Another shop is booked. Your printer is free.',
+      source: 'Shares the sticker specs and deadline.',
+      match: 'Matches the job to your printer.',
+      result: 'You print the stickers and get paid.',
+    },
+    wide: {
+      problem: 'Your printer is only 54 inches wide.',
+      source: 'You handle the design and the customer.',
+      match: 'Finds a wider printer.',
+      result: 'Prints the backdrop in one piece.',
+    },
+    local: {
+      problem: 'Your customer needs them in Los Angeles by Friday.',
+      source: 'You send the artwork from Austin.',
+      match: 'Finds a printer near the event.',
+      result: 'Prints and delivers locally.',
+    },
+    small: {
+      problem: 'You designed the cards but don’t have a press.',
+      source: 'You get the customer’s approval.',
+      match: 'Finds a digital press nearby.',
+      result: 'Prints and trims the cards for you.',
+    },
+    merch: {
+      problem: 'Your customer wants shirts. You don’t have a press.',
+      source: 'You take the order and supply the art.',
+      match: 'Finds a screen printer.',
+      result: 'Prints the shirts for your shop.',
+    },
   };
   const position = document.querySelector('.position');
   const dotsByJob = jobs.map(() => position.appendChild(document.createElement('i')));
-  function dots(active) { return `<div class="transfer" data-active="${active}" aria-hidden="true"><i></i><i></i><i></i></div>`; }
+  function arrow(active) {
+    return `<div class="transfer" data-active="${active}" aria-hidden="true">
+      <svg viewBox="0 0 44 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 8h39m-7-6 7 6-7 6"/>
+      </svg>
+    </div>`;
+  }
+  function caption(name, action) {
+    return `<div class="handoff"><h4>${esc(name)}</h4><p>${esc(action)}</p></div>`;
+  }
   function render() {
     const job = jobs[example];
     roles.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.roleExample === job.direction)));
     scene.dataset.phase = phase;
     scene.dataset.example = job.id;
     scene.dataset.flow = job.direction;
+    const story = stories[job.id] || {
+      problem: job.sourceContext, source: job.tab, match: job.outputContext, result: job.targetContext,
+    };
     const product = job.product.replace(/^a /, '').replace('vinyl stickers', 'stickers');
-    const title = job.id === 'rush' ? `${product} due ${job.deadline}` : product;
+    const title = ['rush', 'capacity'].includes(job.id) ? `${product} due ${job.deadline}` : product;
     scene.innerHTML = `
       <div class="storyBrief"><div class="order">
         <img src="${productArt(job)}" alt="" width="84" height="68">
-        <div><h3>${esc(title)}</h3><p>${esc(summary[job.id] || job.targetContext)}</p></div>
+        <div><h3>${esc(title)}</h3><p>${esc(story.problem)}</p></div>
       </div></div>
       <div class="fleetStage">
-        <div class="shop" data-active="${phase === 0}"><h4>${esc(job.sourceShop)}</h4>${fleet(job.sourceMachines, false)}</div>
-        ${dots(phase === 1)}
+        <div class="shop" data-active="${phase === 0}">${caption(job.sourceShop, story.source)}${fleet(job.sourceMachines, false)}</div>
+        ${arrow(phase === 1)}
         <div class="output" data-active="${phase === 1 || phase === 2}">
-          <h4>OUTPUT</h4>
+          ${caption('OUTPUT', story.match)}
           <div class="outputArt"><img src="output-art/print-v2/computer.png" width="112" height="112" alt=""></div>
         </div>
-        ${dots(phase === 2 || phase === 3)}
-        <div class="shop" data-active="${phase >= 3}"><h4>${esc(job.targetShop)}</h4>${fleet(job.targetMachines, true)}</div>
+        ${arrow(phase === 2 || phase === 3)}
+        <div class="shop" data-active="${phase >= 3}">${caption(job.targetShop, story.result)}${fleet(job.targetMachines, true)}</div>
       </div>`;
     dotsByJob.forEach((dot, index) => dot.toggleAttribute('data-current', index === example));
     document.querySelector('.currentExample').textContent = job.tab;

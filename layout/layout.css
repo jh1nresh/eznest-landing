@@ -273,7 +273,7 @@ details.q a:hover{color:var(--output-blue)}
 /* The two shop roles and the example they control form one panel. */
 .output-walkthrough{border:1px solid var(--output-line);border-bottom:0;border-radius:18px 18px 0 0;overflow:hidden}
 .output-walkthrough .live{background:transparent}
-.output-walkthrough iframe{height:415px}
+.output-walkthrough iframe{height:455px}
 .output-fallback{grid-template-columns:repeat(3,minmax(0,1fr));padding:24px}
 .output-fallback img{max-width:150px;height:145px;object-fit:contain;margin:auto}
 .output-fallback figure{border:0;text-align:center}
@@ -287,7 +287,7 @@ details.q a:hover{color:var(--output-blue)}
 .output-cta .ez-btn:hover{background:var(--output-blue-shadow)}
 .output-cta .ez-btn span{font-size:19px;line-height:1}
 @media(max-width:881px){
-  .output-walkthrough iframe{height:470px}
+  .output-walkthrough iframe{height:505px}
 }
 @media(max-width:799px){
   #output{padding:30px 0 12px}
