@@ -78,7 +78,7 @@ class AgentContent(unittest.TestCase):
         self.assertIn('href="https://github.com/ezdesigns/eznest">open source</a>', hero)
         self.assertIn('No account needed', hero)
         invite = page.split('class="output-cta"', 1)[1].split('</div>', 1)[0]
-        self.assertIn('Join the early access waitlist', invite)
+        self.assertIn('Join the OUTPUT waitlist', invite)
         self.assertIn('>I’m in ', invite)
         self.assertIn('No account needed', invite)
         self.assertNotIn('/outpost/', invite)
