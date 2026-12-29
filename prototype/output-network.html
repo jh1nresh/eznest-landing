@@ -279,20 +279,25 @@ html,body{margin:0;background:transparent}.surface{min-height:0;--output-green:#
 .order h3{font-size:25px;font-weight:650;line-height:1.2;letter-spacing:-.04em}
 .order p{margin:5px 0 0;line-height:1.45;font-size:16px;color:var(--output-x-body);text-wrap:pretty}
 .shop,.output{display:flex;flex-direction:column-reverse;align-items:center}
-.shop h4,.output h4{color:var(--muted);font-weight:500;font-size:14px;letter-spacing:0;margin:2px 0 0;line-height:1.4}
+.handoff{min-width:0}
+.handoff p{font-size:14px;line-height:1.42;margin:5px auto 0;color:var(--muted);max-width:25ch;text-wrap:balance}
+.shop h4,.output h4{color:var(--ink);font-weight:620;font-size:15px;letter-spacing:-.018em;margin:4px 0 0;line-height:1.4}
 .fleetStage [data-active=true] h4{color:var(--flow);font-weight:650}
 .outputArt,.fleet{width:100%;min-height:126px;padding:0}
 .outputArt>img{width:112px;height:112px}
 .machineArt{height:96px}
-.transfer{margin:0 0 22px}
-.transfer i{background:var(--flow)}
-.storyControls{margin:18px auto 3px;gap:10px;width:fit-content}
+.transfer{color:#98a9bd;margin:50px 0 0}
+.transfer svg{height:16px;width:100%;display:block;overflow:visible}
+.transfer[data-active=true]{color:var(--flow)}
+.transfer[data-active=true] svg{animation:handoff 1s ease-in-out infinite}
+@keyframes handoff{50%{transform:translateX(5px)}}
+.storyControls{margin:12px auto 3px;gap:10px;width:fit-content}
 .position{display:flex;align-items:center;gap:6px}
 .position i{width:6px;height:6px;border-radius:6px;background:#d3dae1}
 .position i[data-current]{background:var(--ink);width:16px}
 .currentExample{position:absolute;width:1px;height:1px;min-height:0;min-width:0;overflow:hidden;clip-path:inset(50%);padding:0}
 @media(min-width:800px){
-  .fleetStage{grid-template-columns:minmax(0,1fr) 28px minmax(162px,.65fr) 28px minmax(0,1fr)}
+  .fleetStage{align-items:start;grid-template-columns:minmax(0,1fr) 40px minmax(180px,.75fr) 40px minmax(0,1fr)}
 }
 @media(max-width:799px){
   .scene{padding:14px 12px 0}
@@ -304,15 +309,18 @@ html,body{margin:0;background:transparent}.surface{min-height:0;--output-green:#
   .order h3{font-size:clamp(18px,4.7vw,22px);text-wrap:pretty}
   .order p{font-size:14px}
   .storyBrief{margin-bottom:6px}
-  .fleetStage{max-width:290px;--art:clamp(84px,28vw,112px)}
-  .shop,.output{flex-direction:row-reverse;justify-content:flex-end;gap:16px}
+  .fleetStage{max-width:355px;--art:clamp(68px,24vw,102px)}
+  .shop,.output{flex-direction:row-reverse;justify-content:flex-end;gap:14px}
+  .handoff{text-align:left}
+  .handoff p{font-size:13px;line-height:1.35;margin:2px 0 0;max-width:none;text-wrap:pretty}
   .shop h4,.output h4{font-size:15px;text-align:left;margin:0}
   .fleet,.outputArt,.fleet[data-count='1']{min-height:64px;width:var(--art);flex:none;margin:0}
   .fleet{grid-template-columns:1fr}
   .machineArt{height:64px}
   .outputArt>img{height:62px;width:62px}
-  .transfer{width:var(--art);height:18px;margin:2px 0;gap:3px}
-  .transfer i{width:4px;height:4px;flex-basis:4px}
+  .transfer{width:var(--art);height:22px;margin:2px 0}
+  .transfer svg{height:10px;width:26px;transform:rotate(90deg);flex:none}
+  @keyframes handoff{50%{transform:translateY(3px) rotate(90deg)}}
   .fleetMachine+.fleetMachine{display:none}
   .storyControls{margin-top:6px}
 }
@@ -367,39 +375,82 @@ const outputDemo = {"demoJobs":[{"id":"rush","tab":"A rush order","icon":"rush-i
       return `<div class="fleetMachine" data-support="${['laminator','cutter'].includes(machine.kind)}"><div class="machineArt" role="img" aria-label="${esc(machineNames[machine.kind])}">${svg}</div></div>`;
     }).join('')}</div>`;
   }
-  const summary = {
-    rush: 'A partner prints. You keep the customer.',
-    capacity: 'Get paid to print for another shop.',
-    wide: 'A partner with a wider printer takes the job.',
-    local: 'A shop near the event prints and delivers.',
-    small: 'You design the cards. A partner prints them.',
-    merch: 'Offer shirts without buying a press.',
+  // Keep each handoff readable even if someone arrives halfway through a cycle.
+  const stories = {
+    rush: {
+      problem: 'Your printer is booked for two days.',
+      source: 'You take the order and share the job details.',
+      match: 'Finds a shop that can print today.',
+      result: 'Prints all 200. You keep the customer.',
+    },
+    capacity: {
+      problem: 'Another shop is booked. Your printer is free.',
+      source: 'Shares the sticker specs and deadline.',
+      match: 'Matches the job to your printer.',
+      result: 'You print the stickers and get paid.',
+    },
+    wide: {
+      problem: 'Your printer is only 54 inches wide.',
+      source: 'You handle the design and the customer.',
+      match: 'Finds a wider printer.',
+      result: 'Prints the backdrop in one piece.',
+    },
+    local: {
+      problem: 'Your customer needs them in Los Angeles by Friday.',
+      source: 'You send the artwork from Austin.',
+      match: 'Finds a printer near the event.',
+      result: 'Prints and delivers locally.',
+    },
+    small: {
+      problem: 'You designed the cards but don’t have a press.',
+      source: 'You get the customer’s approval.',
+      match: 'Finds a digital press nearby.',
+      result: 'Prints and trims the cards for you.',
+    },
+    merch: {
+      problem: 'Your customer wants shirts. You don’t have a press.',
+      source: 'You take the order and supply the art.',
+      match: 'Finds a screen printer.',
+      result: 'Prints the shirts for your shop.',
+    },
   };
   const position = document.querySelector('.position');
   const dotsByJob = jobs.map(() => position.appendChild(document.createElement('i')));
-  function dots(active) { return `<div class="transfer" data-active="${active}" aria-hidden="true"><i></i><i></i><i></i></div>`; }
+  function arrow(active) {
+    return `<div class="transfer" data-active="${active}" aria-hidden="true">
+      <svg viewBox="0 0 44 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 8h39m-7-6 7 6-7 6"/>
+      </svg>
+    </div>`;
+  }
+  function caption(name, action) {
+    return `<div class="handoff"><h4>${esc(name)}</h4><p>${esc(action)}</p></div>`;
+  }
   function render() {
     const job = jobs[example];
     roles.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.roleExample === job.direction)));
     scene.dataset.phase = phase;
     scene.dataset.example = job.id;
     scene.dataset.flow = job.direction;
+    const story = stories[job.id] || {
+      problem: job.sourceContext, source: job.tab, match: job.outputContext, result: job.targetContext,
+    };
     const product = job.product.replace(/^a /, '').replace('vinyl stickers', 'stickers');
-    const title = job.id === 'rush' ? `${product} due ${job.deadline}` : product;
+    const title = ['rush', 'capacity'].includes(job.id) ? `${product} due ${job.deadline}` : product;
     scene.innerHTML = `
       <div class="storyBrief"><div class="order">
         <img src="${productArt(job)}" alt="" width="84" height="68">
-        <div><h3>${esc(title)}</h3><p>${esc(summary[job.id] || job.targetContext)}</p></div>
+        <div><h3>${esc(title)}</h3><p>${esc(story.problem)}</p></div>
       </div></div>
       <div class="fleetStage">
-        <div class="shop" data-active="${phase === 0}"><h4>${esc(job.sourceShop)}</h4>${fleet(job.sourceMachines, false)}</div>
-        ${dots(phase === 1)}
+        <div class="shop" data-active="${phase === 0}">${caption(job.sourceShop, story.source)}${fleet(job.sourceMachines, false)}</div>
+        ${arrow(phase === 1)}
         <div class="output" data-active="${phase === 1 || phase === 2}">
-          <h4>OUTPUT</h4>
+          ${caption('OUTPUT', story.match)}
           <div class="outputArt"><img src="output-art/print-v2/computer.png" width="112" height="112" alt=""></div>
         </div>
-        ${dots(phase === 2 || phase === 3)}
-        <div class="shop" data-active="${phase >= 3}"><h4>${esc(job.targetShop)}</h4>${fleet(job.targetMachines, true)}</div>
+        ${arrow(phase === 2 || phase === 3)}
+        <div class="shop" data-active="${phase >= 3}">${caption(job.targetShop, story.result)}${fleet(job.targetMachines, true)}</div>
       </div>`;
     dotsByJob.forEach((dot, index) => dot.toggleAttribute('data-current', index === example));
     document.querySelector('.currentExample').textContent = job.tab;
