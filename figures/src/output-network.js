@@ -1,6 +1,14 @@
 // OUTPUT's horizontal shop-to-shop walkthrough, adapted to a dependency-free iframe.
 (() => {
   const {demoJobs, machineNames, storyDurations, drawings} = outputDemo;
+  // Show both sides of the network before cycling through the other job types.
+  const jobs = demoJobs.slice();
+  const incoming = jobs.findIndex(job => job.direction === 'incoming');
+  if (incoming > 1) {
+    const [firstPaidJob] = jobs.splice(incoming, 1);
+    jobs.splice(1, 0, firstPaidJob);
+  }
+  const roles = document.querySelectorAll('[data-role-example]');
   const root = document.querySelector('#fig');
   const scene = document.querySelector('.scene');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -22,10 +30,11 @@
   function bubble(text, active) { return `<p class="contextBubble" data-active="${active}"><span>${esc(text)}</span></p>`; }
   function dots(active) { return `<div class="transfer" data-active="${active}" aria-hidden="true"><i></i><i></i><i></i></div>`; }
   function render() {
-    const job = demoJobs[example];
+    const job = jobs[example];
+    roles.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.roleExample === job.direction)));
     scene.dataset.phase = phase;
     scene.dataset.example = job.id;
-    scene.innerHTML = `<div class="storyBrief"><div class="order"><img src="${productArt(job)}" alt="" width="84" height="68"><h3>A customer needs <mark>${esc(job.product)}</mark> in <mark data-kind="where">${esc(job.destination)}</mark> by <mark data-kind="when">${esc(job.deadline)}</mark>.</h3></div></div><div class="fleetStage"><div class="shop"><h4>${esc(job.sourceShop)}</h4>${bubble(job.sourceContext, phase === 0)}${fleet(job.sourceMachines, false)}</div>${dots(phase === 1)}<div class="output" data-awake="${phase > 0}"><h4>OUTPUT</h4>${bubble(job.outputContext, phase === 1 || phase === 2)}<div class="outputArt"><img src="output-art/print-v3/output-square.png" width="180" height="180" alt=""></div></div>${dots(phase === 2 || phase === 3)}<div class="shop"><h4>${esc(job.targetShop)}</h4>${bubble(job.targetContext, phase >= 3)}${fleet(job.targetMachines, true)}</div></div>`;
+    scene.innerHTML = `<div class="storyBrief"><div class="order"><img src="${productArt(job)}" alt="" width="84" height="68"><h3>A customer needs <mark>${esc(job.product)}</mark> in <mark data-kind="where">${esc(job.destination)}</mark> by <mark data-kind="when">${esc(job.deadline)}</mark>.</h3></div></div><div class="fleetStage"><div class="shop"><h4>${esc(job.sourceShop)}</h4>${bubble(job.sourceContext, phase === 0)}${fleet(job.sourceMachines, false)}</div>${dots(phase === 1)}<div class="output" data-awake="${phase > 0}"><h4>OUTPUT</h4>${bubble(job.outputContext, phase === 1 || phase === 2)}<div class="outputArt"><img src="output-art/print-v2/computer.png" width="180" height="180" alt=""></div></div>${dots(phase === 2 || phase === 3)}<div class="shop"><h4>${esc(job.targetShop)}</h4>${bubble(job.targetContext, phase >= 3)}${fleet(job.targetMachines, true)}</div></div>`;
     document.querySelector('.currentExample').textContent = job.tab;
     syncMotion();
   }
@@ -34,15 +43,22 @@
     root.querySelectorAll('.machine').forEach(el => { el.dataset.running = playing(); });
     clearTimeout(timer);
     if (playing()) timer = setTimeout(() => {
-      if (phase === 5) { example = (example + 1) % demoJobs.length; phase = 0; }
+      if (phase === 5) { example = (example + 1) % jobs.length; phase = 0; }
       else phase++;
       render();
     }, storyDurations[phase]);
   }
-  document.querySelectorAll('[data-direction]').forEach(button => button.addEventListener('click', () => {
-    example = (example + Number(button.dataset.direction) + demoJobs.length) % demoJobs.length;
+  function showExample(index) {
+    example = index;
     phase = reduced.matches ? 5 : 0;
     render();
+  }
+  roles.forEach(button => button.addEventListener('click', () => {
+    const index = jobs.findIndex(job => job.direction === button.dataset.roleExample);
+    if (index >= 0) showExample(index);
+  }));
+  document.querySelectorAll('[data-direction]').forEach(button => button.addEventListener('click', () => {
+    showExample((example + Number(button.dataset.direction) + jobs.length) % jobs.length);
   }));
   const motion = document.querySelector('.motionControl');
   motion.addEventListener('click', () => {

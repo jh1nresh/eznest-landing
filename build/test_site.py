@@ -100,7 +100,13 @@ async def check_browser(base, channel, screenshots):
                 invite = page.locator('#output .output-cta a')
                 assert await invite.is_visible()
                 assert await invite.get_attribute('href') == 'https://output.jeezlabs.io/waitlist?from=eznest-site'
-                assert await invite.evaluate('(a) => a.getBoundingClientRect().right <= innerWidth && a.getBoundingClientRect().left >= 0 && a.getBoundingClientRect().bottom <= document.querySelector(".output-walkthrough").getBoundingClientRect().top')
+                assert await invite.evaluate('''a => {
+                    const button = a.getBoundingClientRect();
+                    const demo = document.querySelector('.output-walkthrough').getBoundingClientRect();
+                    const copy = document.querySelector('.output-cta p').getBoundingClientRect();
+                    return button.right <= innerWidth && button.left >= 0 && button.top >= demo.bottom
+                        && (innerWidth <= 620 ? button.top >= copy.bottom : button.left >= copy.right);
+                }'''), width
                 await page.keyboard.press('Tab')
                 assert await page.locator('.skip-link').evaluate('(e)=>e === document.activeElement')
                 await page.keyboard.press('Enter')
@@ -137,9 +143,20 @@ async def check_browser(base, channel, screenshots):
                     if 'output-network' in await element.get_attribute('data-src'):
                         assert await frame.locator('.fleetStage').is_visible()
                         assert await frame.locator('.fleetMachine').count() >= 2
+                        send = frame.get_by_role('button', name=re.compile('Send work out'))
+                        earn = frame.get_by_role('button', name=re.compile('Bring work in'))
+                        assert await send.get_attribute('aria-pressed') == 'true'
+                        await earn.click()
+                        assert await earn.get_attribute('aria-pressed') == 'true'
+                        assert await frame.locator('.currentExample').inner_text() == 'Your spare capacity'
+                        assert await frame.locator('.shop h4').last.inner_text() == 'Your shop'
+                        await send.press('Enter')
+                        assert await frame.locator('.shop h4').first.inner_text() == 'Your shop'
                         await frame.get_by_role('button', name='Next example').click()
-                        assert await frame.locator('.currentExample').inner_text() == 'A bigger job'
+                        assert await frame.locator('.currentExample').inner_text() == 'Your spare capacity'
+                        assert await earn.get_attribute('aria-pressed') == 'true'
                         await frame.get_by_role('button', name='Previous example').click()
+                        assert await send.get_attribute('aria-pressed') == 'true'
                         assert await frame.locator('.currentExample').inner_text() == 'A rush order'
                     await page.wait_for_timeout(250)
                     assert await element.evaluate('f => f.closest(".live").nextElementSibling.hidden'), 'Duplicate stills beside animation'
@@ -297,7 +314,7 @@ async def check_browser(base, channel, screenshots):
                     assert await frame.locator('#fig').get_attribute('data-running') == 'false'
                     await page.keyboard.press('Enter')
                     assert await frame.locator('#fig').get_attribute('data-running') == 'true'
-                    for label in ('A bigger job', 'A distant delivery', 'Your spare capacity', 'A smaller run', 'A merch order', 'A rush order'):
+                    for label in ('Your spare capacity', 'A bigger job', 'A distant delivery', 'A smaller run', 'A merch order', 'A rush order'):
                         await frame.get_by_role('button', name='Next example').click()
                         assert await frame.locator('.currentExample').inner_text() == label
                 assert await frame.locator('.act:visible').count() == 0

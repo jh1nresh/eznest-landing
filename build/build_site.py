@@ -118,7 +118,7 @@ def build_site(root=ROOT, dest=DEST, settings=None, rebuild_figures=True):
     for path in ('/', '/about', '/contact', '/privacy'):
         entry = ET.SubElement(sitemap, ns + 'url')
         ET.SubElement(entry, ns + 'loc').text = 'https://eznest.jeezlabs.io' + path
-        ET.SubElement(entry, ns + 'lastmod').text = '2026-12-10'
+        ET.SubElement(entry, ns + 'lastmod').text = '2026-12-29' if path == '/' else '2026-12-10'
     sitemap_out = dest / 'sitemap.xml'
     ET.ElementTree(sitemap).write(sitemap_out, encoding='utf-8', xml_declaration=True)
     written.add(sitemap_out.resolve())
