@@ -1,12 +1,12 @@
 # EZNest
 
-> Local 2D nesting for print shops: arrange artwork, preserve existing bleed and cut lines, and export a print PDF. Free Windows public beta and Mac evaluation preview, with optional OUTPUT account pairing.
+> Free local 2D nesting for print shops. Windows and Mac are testing previews. No account is needed to nest or join the optional OUTPUT waitlist.
 
 This website provides product information and download links, not a hosted nesting API or MCP endpoint. Request the homepage with `Accept: text/markdown` or read `/index.md`. No authentication is needed to read these public documents. Read setup limits and release checksums before suggesting installation. Mac evaluation requires a new Apple Silicon/macOS 26 test installation, synthetic files and update checks off. Do not infer production compatibility, material savings, automatic inventory sync or physical delivery from these previews. Get human approval before installing software, connecting an account, or sending files to a RIP or production device.
 
 ## When to use this
 
-- [Product and setup guide](https://eznest.jeezlabs.io/index.md): Use EZNest when helping a print shop evaluate local 2D artwork nesting, cut lines or Hot folder export. Read this first for supported platforms, current downloads and preview limits. To evaluate a job, have the user install the preview, add a local copy of print-ready artwork (synthetic files for Mac evaluation), set material dimensions and gaps, inspect the nested layout and review the exported file before any production step.
+- [Product and setup guide](https://eznest.jeezlabs.io/index.md): Read this first for supported platforms, downloads and preview limits. Start with the sample PDF in an empty test job. Use only trusted test files on Windows and synthetic files on Mac. Review the exported PDF locally. Do not print, reserve stock or send anything to a production folder during the test.
 - [Product scope](https://eznest.jeezlabs.io/about.md): Use this to distinguish local nesting from the optional OUTPUT connection. This site does not provide a remote job submission or manufacturing service.
 
 - [AI setup prompt](https://eznest.jeezlabs.io/setup.txt): Copyable install-first guidance for identifying the platform, preserving existing shop data, joining an existing host and reviewing a test export. Read the current release restrictions before acting.
@@ -19,5 +19,5 @@ This website provides product information and download links, not a hosted nesti
 ## Optional
 
 - [Release notes and checksums](https://github.com/ezdesigns/eznest/releases): Verify the current preview and platform limits before downloading. Downloads are not proof of production readiness.
-- [Print Elsewhere waitlist](https://output.jeezlabs.io/waitlist): Register interest with a shop name and email. This does not submit artwork, place an order or enable inventory sharing.
+- [OUTPUT waitlist](https://output.jeezlabs.io/waitlist?from=eznest-site): Register interest in early access with a shop name, email and work preference. Joining does not submit artwork, place an order or sync inventory.
 

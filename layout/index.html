@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#FFFFFF">
 <title>EZNest | Nesting for print shops on Mac and Windows</title>
-<meta name="description" content="Free nesting for print shops. Arrange artwork, keep bleed and cut lines, and export a print PDF. Windows public beta; Mac evaluation preview.">
+<meta name="description" content="Free, open-source nesting for print shops. Try the sample PDF in the Windows or Mac preview. No account needed.">
 <!-- Product preview based on the 2026-10-27 design package. Synthetic imagery only.
      Animations built with Colorfigures, https://april-zhu.com/colorfigures. MIT licence, see LICENSE-colorfigures.txt.
      Copyright 2026 April Zhu (Colorfigures, iso-glow) and Tolga Cohce (iso-figure).
@@ -23,7 +23,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://eznest.jeezlabs.io/#software",
   "name": "EZNest",
-  "description": "Free local 2D nesting for print shops: arrange artwork and export a print PDF while keeping existing bleed and cut lines. Windows public beta and Mac evaluation preview; validate each shop’s RIP and cutter.",
+  "description": "Free local 2D nesting for print shops. Arrange artwork with its bleed and cut lines, then export a PDF. Windows and Mac previews require local RIP and cutter checks.",
   "url": "https://eznest.jeezlabs.io/",
   "applicationCategory": "DesignApplication",
   "operatingSystem": ["Windows x64", "macOS 26 on Apple Silicon"],
@@ -79,7 +79,7 @@ Preserve existing shop data, saved jobs, stock and memberships. Do not uninstall
 Help me open Ez Nest and try https://eznest.jeezlabs.io/eznest-first-nest.pdf in an empty test job. Expect two panels with two through cuts and four kiss cuts in total. Use a test roll with 12 inches of printable width, start nesting and save locally. Never replace a draft, reserve stock or confirm usage for this test. Keep the original artwork and bleed untouched. Do not print or send anything to production. For the Mac evaluation preview, follow its separate-machine and synthetic-file restrictions. Tell me what you verified and what still needs checking.</pre></details>
       <a class="text-link" href="setup.txt">Open the agent setup guide</a></div>
     </details>
-    <p class="hero-note">Free and <a href="https://github.com/ezdesigns/eznest">open source</a>. No account needed.</p><p class="family-note">Part of the <a href="#output">OUTPUT family</a>.</p>
+    <p class="hero-note">Free and <a href="https://github.com/ezdesigns/eznest">open source</a>. No account needed.</p><p class="family-note">Busy week or idle printer? <a href="#output">Meet OUTPUT ↓</a></p>
   </div>
   <div id="nesting" class="nest hero-demo" role="group" aria-label="EZNest nesting demo">
     <div class="live" hidden><iframe title="Animated drawing: parts placed in rows, then nested, then cut lines are added, then the file goes to a Hot folder" data-src="../prototype/nesting.html?embed=1&autoplay=1&presentation=1"></iframe></div>
@@ -104,23 +104,23 @@ Help me open Ez Nest and try https://eznest.jeezlabs.io/eznest-first-nest.pdf in
 <section id="output"><div class="wrap"><div class="output"><div class="box">
   <h2 class="output-bridge">Make even more.<span>Without buying more equipment.</span></h2>
   <div class="output-heading"><a class="output-brand" href="https://output.jeezlabs.io/"><span class="meet-label">Meet</span><span class="output-wordmark">OUTPUT</span></a>
-    <div><p class="output-intro">We’re building a network to match print shops by equipment, materials and availability.</p><dl class="output-benefits">
-      <div><dt>Send work out.</dt><dd>Need a wider printer or a specialty roll? Find a partner and keep your customer.</dd></div>
-      <div><dt>Bring work in.</dt><dd>Have vinyl on hand and time on your printer? Get paid to print for other shops.</dd></div>
+    <div><p class="output-intro">We’re building a network where print shops can share work.</p><dl class="output-benefits">
+      <div><dt>Booked solid?</dt><dd>Let a partner print your overflow. You keep your customer.</dd></div>
+      <div><dt>Room for more?</dt><dd>Fill idle machines with paid work from other shops.</dd></div>
     </dl></div></div>
+  <div class="output-cta"><h3>Join the early access waitlist</h3><a class="ez-btn" href="https://output.jeezlabs.io/waitlist?from=eznest-site" aria-label="I’m in, join the OUTPUT waitlist">I’m in <span aria-hidden="true">↗</span></a><p class="small">No account needed. Choose which shop details to share. Your inventory stays local.</p></div>
   <div class="output-walkthrough"><div class="live" hidden><iframe title="OUTPUT walkthrough: send work to partner shops or earn from spare capacity" data-src="../prototype/output-network.html?embed=1" loading="lazy"></iframe></div>
     <div class="stills output-fallback" aria-label="How OUTPUT connects shops">
       <figure><img src="../prototype/output-art/print-v2/printer.png" width="180" height="180" alt="A print shop’s printer" loading="lazy"><figcaption><strong>Your shop</strong><br>A job beyond your equipment or available time.</figcaption></figure>
       <figure><img src="../prototype/output-art/print-v3/output-square.png" width="180" height="180" alt="OUTPUT" loading="lazy"><figcaption><strong>OUTPUT</strong><br>Find a print partner with the right equipment.</figcaption></figure>
       <figure><img src="../prototype/output-art/print-v2/press.png" width="180" height="180" alt="A partner shop’s digital press" loading="lazy"><figcaption><strong>A partner shop</strong><br>They produce the job. You keep the customer.</figcaption></figure>
     </div></div>
-  <div class="output-cta"><h3>Want an invite for your shop?</h3><a class="ez-btn" href="https://output.jeezlabs.io/waitlist">Join the OUTPUT waitlist <span aria-hidden="true">↗</span></a><p class="small">Tell us what you can print or where you need help. Joining doesn’t connect EZNest or sync inventory.</p></div>
 </div></div></div></section>
 
 <section id="faq" aria-labelledby="setup"><div class="wrap"><h2 id="setup">Questions?</h2>
  <div class="questions">
     <details class="q"><summary>What do I need to install it?</summary>
-      <p>EZNest works locally without an account. Run the installer with administrator permission. Python and Git are not needed. The Mac installer is signed and notarized. On Mac, use a separate test computer with no existing EZNest installation, then open EZNest from Applications. Intel Macs and earlier macOS versions are not supported.</p>
+      <p>EZNest works locally without an account. Run the installer with administrator permission. Python and Git are not needed. Start with the sample PDF. Use only trusted test files on Windows and synthetic files on Mac.</p><p>The signed and notarized Mac preview requires a separate Apple Silicon test computer running macOS 26 with no existing EZNest installation. Open EZNest from Applications.</p>
       <p>The Mac background service keeps running when you close the window or quit the app. Keep update checks off on this Mac evaluation build. Upgrades, rollback, reboot/logout behavior and normal uninstallation have not been verified. Windows upgrades are manual.</p>
       <p>Once running, you can also open <a href="http://127.0.0.1:8765/">EZNest on this computer</a>. Actual RIP, printing and cutting compatibility still needs shop validation. <a href="https://github.com/ezdesigns/eznest/releases/tag/v{{WINDOWS_VERSION}}">Release notes &amp; checksums</a>.</p>
     </details>
@@ -128,7 +128,7 @@ Help me open Ez Nest and try https://eznest.jeezlabs.io/eznest-first-nest.pdf in
   <details class="q"><summary>How do updates work?</summary><p>Check the <a href="https://github.com/ezdesigns/eznest/releases">published releases</a> for a new Windows installer. Finish active jobs, back up the shop data, then update the same host in place. Keep its existing data folder. Designers refresh their browsers. Changes to the source code alone do not update a shop.</p><p>The Mac evaluation is for fresh test installations only. Keep its update checks off.</p></details>
   <details class="q"><summary>Can my designers share materials?</summary><p>Yes. Install on one Windows shop host, enable access on your trusted shop network, and invite designers to its browser address. Their jobs stay separate; materials and stock are shared. Save your rolls once, reserve material for a job, then confirm its use to subtract it from stock. Uploading or nesting alone does not deduct material. Installing separate hosts creates separate shops.</p></details>
   <details class="q"><summary>What files can I use?</summary><p>Upload a PDF or PDF-compatible AI file with print-ready artwork and identifiable vector cut lines. EZNest preserves existing bleed and original cut names/colors; it does not invent missing trim decisions. Save AI files with “Create PDF Compatible File” enabled. Final settings and RIP compatibility still need shop validation.</p><dl class="set"><div><dt>Hot folder</dt><dd>The folder your RIP watches</dd></div><div><dt>Material width</dt><dd>The width of your roll</dd></div><div><dt>Minimum gap</dt><dd>Space between pieces, including their existing bleed</dd></div><div><dt>Cut line colour</dt><dd>Name used for the cut path</dd></div><div><dt>Units</dt><dd>Millimetres or inches</dd></div></dl></details>
-  <details class="q"><summary>Do I need OUTPUT to use EZNest?</summary><p>No. EZNest works locally without an account. If you want to send work out or print for other shops, <a href="https://output.jeezlabs.io/waitlist">join the OUTPUT waitlist</a>.</p><p>Already have access? <a href="https://output.jeezlabs.io/outpost/ez-nest">Sign in to OUTPUT</a> to connect your shop computer. Connecting alone does not send jobs or sync inventory. Activity and capacity sharing are separate opt-ins.</p></details>
+  <details class="q"><summary>Do I need OUTPUT to use EZNest?</summary><p>No. EZNest works locally without an account. You can <a href="https://output.jeezlabs.io/waitlist?from=eznest-site">join the OUTPUT waitlist</a> with your shop name, email and the kind of work you’re interested in. You choose which other details to share. The waitlist doesn’t place orders or reserve material.</p></details>
  </div></div></section>
 
 </main>
@@ -138,7 +138,7 @@ Help me open Ez Nest and try https://eznest.jeezlabs.io/eznest-first-nest.pdf in
 </footer>
 <dialog id="download-dialog" class="download-dialog" aria-labelledby="download-title" aria-describedby="download-intro">
   <div class="dialog-header"><h2 id="download-title">Download EZNest</h2><button type="button" class="dialog-close" aria-label="Close download window">×</button></div>
-  <p id="download-intro">Choose your computer.</p>
+  <p id="download-intro">Choose a preview. Start with the sample PDF below.</p>
   <div data-download-body></div>
   <div class="download-agent"><p>Or let your AI help.</p><button type="button" class="ez-btn ez-btn--secondary" data-copy-setup data-status="dialog-copy-status" hidden>Copy instructions for your AI</button><span id="dialog-copy-status" role="status"></span></div>
 </dialog>

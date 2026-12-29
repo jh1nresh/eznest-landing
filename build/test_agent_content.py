@@ -78,9 +78,20 @@ class AgentContent(unittest.TestCase):
         self.assertIn('href="https://github.com/ezdesigns/eznest">open source</a>', hero)
         self.assertIn('No account needed', hero)
         invite = page.split('class="output-cta"', 1)[1].split('</div>', 1)[0]
-        self.assertIn('href="https://output.jeezlabs.io/waitlist">Join the OUTPUT waitlist', invite)
+        self.assertIn('Join the early access waitlist', invite)
+        self.assertIn('>I’m in ', invite)
+        self.assertIn('No account needed', invite)
         self.assertNotIn('/outpost/', invite)
         self.assertIn('inventory', invite)
+
+    def test_waitlist_links_use_one_shared_site_label(self):
+        target = 'https://output.jeezlabs.io/waitlist?from=eznest-site'
+        for name in ('index.html', 'index.md', 'about.html', 'about.md', 'llms.txt'):
+            text = (DIST / name).read_text(encoding='utf-8')
+            links = re.findall(r'https://output\.jeezlabs\.io/waitlist[^"\s)<]*', text)
+            self.assertTrue(links, name)
+            self.assertEqual(set(links), {target}, name)
+        self.assertIn('from=eznest-site', (DIST / 'privacy.html').read_text(encoding='utf-8'))
 
     def test_release_links_match_the_pinned_platforms(self):
         versions = json.loads((DIST.parent / 'site.json').read_text())['downloads']
@@ -89,7 +100,7 @@ class AgentContent(unittest.TestCase):
             self.assertIn(f"https://github.com/ezdesigns/eznest/releases/download/v{versions[platform]}/{asset}", page)
         self.assertNotIn('{{WINDOWS_VERSION}}', page)
         self.assertNotIn('{{MAC_VERSION}}', page)
-        self.assertIn('https://output.jeezlabs.io/waitlist', page)
+        self.assertIn('https://output.jeezlabs.io/waitlist?from=eznest-site', page)
 
     def test_home_metadata_and_schema(self):
         text = (DIST / 'index.html').read_text()

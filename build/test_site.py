@@ -97,6 +97,10 @@ async def check_browser(base, channel, screenshots):
                 await page.goto(base)
                 await page.locator('[data-community-count]').wait_for(state='visible')
                 assert await page.locator('[data-community-total]').inner_text() == '1,234'
+                invite = page.locator('#output .output-cta a')
+                assert await invite.is_visible()
+                assert await invite.get_attribute('href') == 'https://output.jeezlabs.io/waitlist?from=eznest-site'
+                assert await invite.evaluate('(a) => a.getBoundingClientRect().right <= innerWidth && a.getBoundingClientRect().left >= 0 && a.getBoundingClientRect().bottom <= document.querySelector(".output-walkthrough").getBoundingClientRect().top')
                 await page.keyboard.press('Tab')
                 assert await page.locator('.skip-link').evaluate('(e)=>e === document.activeElement')
                 await page.keyboard.press('Enter')
