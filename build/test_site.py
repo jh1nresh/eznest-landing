@@ -319,16 +319,25 @@ async def check_browser(base, channel, screenshots):
                     await page.keyboard.press('Enter')
                     assert await frame.evaluate('ezSt.auto')
                 else:
+                    await frame.locator('[data-role-example="outgoing"]').click()
+                    assert await frame.locator('[data-work="busy"] .effort').count() == 3
+                    assert await frame.locator('[data-work="ready"] .workMark').count() == 0
+                    roller = await frame.locator('[data-work="busy"] .machineArt').first.element_handle()
                     await frame.wait_for_function('document.querySelector(".scene").dataset.phase === "1"', timeout=7500)
+                    assert await roller.evaluate('(e) => e.isConnected')
                     motion = frame.get_by_role('button', name='Pause animation', exact=True)
                     await motion.focus()
                     await page.keyboard.press('Enter')
                     assert await frame.locator('#fig').get_attribute('data-running') == 'false'
                     await page.keyboard.press('Enter')
                     assert await frame.locator('#fig').get_attribute('data-running') == 'true'
+                    await frame.locator('[data-work="printing"] .effort').wait_for(state='visible', timeout=9000)
+                    await frame.locator('[data-work="done"] .finished').wait_for(state='visible', timeout=6000)
                     for label in ('Your spare capacity', 'A bigger job', 'A distant delivery', 'A smaller run', 'A merch order', 'A rush order'):
                         await frame.get_by_role('button', name='Next example').click()
                         assert await frame.locator('.currentExample').inner_text() == label
+                        if label not in ('Your spare capacity', 'A rush order'):
+                            assert await frame.locator('[data-work="busy"]').count() == 0
                         assert await frame.locator('.position i[data-current]').count() == 1
                         assert await frame.locator('.order p').is_visible()
                         assert await frame.locator('.handoff p:visible').count() == 3

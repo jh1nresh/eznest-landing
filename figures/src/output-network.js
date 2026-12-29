@@ -1,6 +1,8 @@
 // OUTPUT's horizontal shop-to-shop walkthrough, adapted to a dependency-free iframe.
 (() => {
-  const {demoJobs, machineNames, storyDurations, drawings} = outputDemo;
+  const {demoJobs, machineNames, drawings} = outputDemo;
+  // Booked shop, two handoff steps, production, then completion.
+  const storyDurations = [3800, 1500, 1700, 1100, 2400, 2500];
   // Show both sides of the network before cycling through the other job types.
   const jobs = demoJobs.slice();
   const incoming = jobs.findIndex(job => job.direction === 'incoming');
@@ -13,16 +15,28 @@
   const scene = document.querySelector('.scene');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let example = 0, phase = reduced.matches ? 5 : 0, paused = false, visible = false, timer;
+  let remaining = storyDurations[phase], deadline = 0;
   const playing = () => !paused && !reduced.matches && visible && !document.hidden;
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const productArt = job => `output-art/${job.orderIcon === 'tshirts' ? 'print-v3/tshirts' : job.orderIcon === 'event-backdrop' ? 'print-v2/backdrop' : job.orderIcon === 'cards-icon' ? 'print-v2/cards' : 'print-v3/stickers'}.png`;
+  function machineState(machine, target) {
+    if (target && machine.allocation && phase >= 3) return phase === 5 ? 'done' : 'printing';
+    return machine.state;
+  }
+  function machineArt(machine, target, index, work) {
+    const working = work === 'busy' || work === 'printing';
+    const id = `${target ? 'target' : 'source'}-${index}-`;
+    // Keep mask references local to this machine in the same scene.
+    const svg = drawings[`${machine.kind}-${working}`].replace(/id="([^"]+)"/g, `id="${id}$1"`).replace(/url\(#([^)]+)\)/g, `url(#${id}$1)`);
+    const mark = work === 'done' ? 'finished' : working ? (index ? 'hustle' : 'power') : null;
+    const state = {busy:'busy', printing:'printing', done:'finished', ready:'idle', unsuited:'unsuitable'}[work];
+    return `<div class="machineArt" role="img" aria-label="${esc(machineNames[machine.kind])}, ${state}">${svg}</div>` +
+      (mark ? document.getElementById(mark).innerHTML : '');
+  }
   function fleet(machines, target) {
     return `<div class="fleet" data-count="${machines.length}">${machines.map((machine, index) => {
-      const assigned = target && phase >= 3 && machine.allocation;
-      const working = machine.state === 'busy' || (assigned && phase < 5);
-      // React-generated IDs must be unique for each machine in the same scene.
-      const svg = drawings[`${machine.kind}-${Boolean(working)}`].replace(/id="([^"]+)"/g, (_, id) => `id="${target ? 'target' : 'source'}-${index}-${id}"`).replace(/url\(#([^)]+)\)/g, (_, id) => `url(#${target ? 'target' : 'source'}-${index}-${id})`);
-      return `<div class="fleetMachine" data-support="${['laminator','cutter'].includes(machine.kind)}"><div class="machineArt" role="img" aria-label="${esc(machineNames[machine.kind])}">${svg}</div></div>`;
+      const work = machineState(machine, target);
+      return `<div class="fleetMachine" data-work="${work}" data-support="${['laminator','cutter'].includes(machine.kind)}">${machineArt(machine, target, index, work)}</div>`;
     }).join('')}</div>`;
   }
   // Keep each handoff readable even if someone arrives halfway through a cycle.
@@ -66,8 +80,8 @@
   };
   const position = document.querySelector('.position');
   const dotsByJob = jobs.map(() => position.appendChild(document.createElement('i')));
-  function arrow(active) {
-    return `<div class="transfer" data-active="${active}" aria-hidden="true">
+  function arrow() {
+    return `<div class="transfer" aria-hidden="true">
       <svg viewBox="0 0 44 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M2 8h39m-7-6 7 6-7 6"/>
       </svg>
@@ -79,7 +93,6 @@
   function render() {
     const job = jobs[example];
     roles.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.roleExample === job.direction)));
-    scene.dataset.phase = phase;
     scene.dataset.example = job.id;
     scene.dataset.flow = job.direction;
     const story = stories[job.id] || {
@@ -93,28 +106,56 @@
         <div><h3>${esc(title)}</h3><p>${esc(story.problem)}</p></div>
       </div></div>
       <div class="fleetStage">
-        <div class="shop" data-active="${phase === 0}">${caption(job.sourceShop, story.source)}${fleet(job.sourceMachines, false)}</div>
-        ${arrow(phase === 1)}
-        <div class="output" data-active="${phase === 1 || phase === 2}">
+        <div class="shop">${caption(job.sourceShop, story.source)}${fleet(job.sourceMachines, false)}</div>
+        ${arrow()}
+        <div class="output">
           ${caption('OUTPUT', story.match)}
           <div class="outputArt"><img src="output-art/print-v2/computer.png" width="112" height="112" alt=""></div>
         </div>
-        ${arrow(phase === 2 || phase === 3)}
-        <div class="shop" data-active="${phase >= 3}">${caption(job.targetShop, story.result)}${fleet(job.targetMachines, true)}</div>
+        ${arrow()}
+        <div class="shop">${caption(job.targetShop, story.result)}${fleet(job.targetMachines, true)}</div>
       </div>`;
     dotsByJob.forEach((dot, index) => dot.toggleAttribute('data-current', index === example));
     document.querySelector('.currentExample').textContent = job.tab;
+    setPhase();
+  }
+  // Update just the next step. Rebuilding every SVG would restart the busy rollers.
+  function setPhase() {
+    scene.dataset.phase = phase;
+    const [source, match, destination] = scene.querySelectorAll('.shop, .output');
+    source.dataset.active = phase === 0;
+    match.dataset.active = phase === 1 || phase === 2;
+    destination.dataset.active = phase >= 3;
+    const [send, receive] = scene.querySelectorAll('.transfer');
+    send.dataset.active = phase === 1;
+    receive.dataset.active = phase === 2;
+    destination.querySelectorAll('.fleetMachine').forEach((node, index) => {
+      const machine = jobs[example].targetMachines[index];
+      const work = machineState(machine, true);
+      if (work === node.dataset.work) return;
+      node.dataset.work = work;
+      node.innerHTML = machineArt(machine, true, index, work);
+    });
+    clearTimeout(timer);
+    timer = null;
+    remaining = storyDurations[phase];
     syncMotion();
   }
   function syncMotion() {
     root.dataset.running = playing();
     root.querySelectorAll('.machine').forEach(el => { el.dataset.running = playing(); });
-    clearTimeout(timer);
-    if (playing()) timer = setTimeout(() => {
-      if (phase === 5) { example = (example + 1) % jobs.length; phase = 0; }
-      else phase++;
-      render();
-    }, storyDurations[phase]);
+    if (!playing()) {
+      if (timer != null) remaining = Math.max(0, deadline - performance.now());
+      clearTimeout(timer);
+      timer = null;
+      return;
+    }
+    if (timer != null) return;
+    deadline = performance.now() + remaining;
+    timer = setTimeout(() => {
+      if (phase === 5) showExample((example + 1) % jobs.length);
+      else { phase++; setPhase(); }
+    }, remaining);
   }
   function showExample(index) {
     example = index;
