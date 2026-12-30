@@ -1,6 +1,6 @@
 # EZNest landing
 
-**Windows and Mac downloads point to the rc.11 testing previews.**
+**Windows and Mac downloads point to the rc.12 testing previews.**
 
 After each deployment, verify the public installer links and checksums, then
 download the sample PDF from the live site. Use a trusted test file on Windows
@@ -141,12 +141,12 @@ Format references: [content negotiation](https://acceptmarkdown.com/guides/accep
 
 ## Release boundaries
 
-- Download target: [Windows x64 preview 1.0.0-rc.11](https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.11/eznest-setup.exe).
-  [Release notes and checksums](https://github.com/ezdesigns/eznest/releases/tag/v1.0.0-rc.11)
+- Download target: [Windows x64 preview 1.0.0-rc.12](https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.12/eznest-setup.exe).
+  [Release notes and checksums](https://github.com/ezdesigns/eznest/releases/tag/v1.0.0-rc.12)
   must be publicly accessible before deploying this landing change.
 - Windows is unsigned and uses manual upgrades. The Mac package must be Developer ID signed, notarized and accepted at its exact final checksum before publication.
 - Mac preview is limited to new Apple Silicon/macOS 26 test installations, loopback access and synthetic files, with updates kept off. Reboot/logout, broader upgrades, rollback, interruption recovery, native updater handoff and normal uninstall remain unverified. The persistent system service is disclosed. The owner approved this reduced preview contract on 2026-10-30; no production-shop readiness is implied.
-- Mac asset: `eznest-shop-arm64-1.0.0-rc.11.pkg` in the rc.11 release. Do not deploy a link until that exact reviewed asset is publicly downloadable.
+- Mac asset: `eznest-shop-arm64-1.0.0-rc.12.pkg` in the rc.12 release. Do not deploy a link until that exact reviewed asset is publicly downloadable.
 - [Optional OUTPUT pairing](https://output.jeezlabs.io/outpost/ez-nest) binds the account,
   shop and host. Pair on the host computer; activity and capacity sharing remain separate
   opt-ins. Account pairing does not imply job handoff or automatic inventory sync.
