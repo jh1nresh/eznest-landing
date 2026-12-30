@@ -1,9 +1,6 @@
 # EZNest landing
 
-**Windows and Mac downloads are prepared for the rc.12 testing previews.**
-Hold merge and deployment until the official rc.12 Windows and Mac assets are
-published and their checksums are verified. Do not point the live site at
-unpublished installers.
+**Windows and Mac downloads point to the rc.12 testing previews.**
 
 After each deployment, verify the public installer links and checksums, then
 download the sample PDF from the live site. Use a trusted test file on Windows
@@ -146,8 +143,7 @@ Format references: [content negotiation](https://acceptmarkdown.com/guides/accep
 
 - Download target: [Windows x64 preview 1.0.0-rc.12](https://github.com/ezdesigns/eznest/releases/download/v1.0.0-rc.12/eznest-setup.exe).
   [Release notes and checksums](https://github.com/ezdesigns/eznest/releases/tag/v1.0.0-rc.12)
-  must be publicly accessible before deploying this landing change. Do not invent
-  checksums for an unpublished release.
+  must be publicly accessible before deploying this landing change.
 - Windows is unsigned and uses manual upgrades. The Mac package must be Developer ID signed, notarized and accepted at its exact final checksum before publication.
 - Mac preview is limited to new Apple Silicon/macOS 26 test installations, loopback access and synthetic files, with updates kept off. Reboot/logout, broader upgrades, rollback, interruption recovery, native updater handoff and normal uninstall remain unverified. The persistent system service is disclosed. The owner approved this reduced preview contract on 2026-10-30; no production-shop readiness is implied.
 - Mac asset: `eznest-shop-arm64-1.0.0-rc.12.pkg` in the rc.12 release. Do not deploy a link until that exact reviewed asset is publicly downloadable.
